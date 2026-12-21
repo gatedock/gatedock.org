@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GateDock — Live IT self-service console &amp; gateway</title>
+    <meta
+      name="description"
+      content="GateDock is an open-source live IT self-service console and gateway that unites modern React apps and lightly-adapted legacy apps behind one SSO, access-control, and audit layer."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="/" aria-label="GateDock home">
+          <img
+            src="/brand/gatedock-lockup-light.svg"
+            alt="GateDock"
+            width="168"
+            height="36"
+          />
+        </a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Open menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <nav id="site-nav" class="site-nav" aria-label="Primary">
+          <a href="#architecture">Architecture</a>
+          <a href="#glossary">Glossary</a>
+          <a href="#app-discovery">App Discovery</a>
+          <a
+            class="nav-github"
+            href="https://github.com/gatedock"
+            rel="noopener noreferrer"
+            >GitHub</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="container hero-inner">
+          <p class="eyebrow">Open source · Live IT self-service</p>
+          <h1>One console. One gateway. Every Docked App behind SSO.</h1>
+          <p class="hero-lede">
+            GateDock is an open-source live IT self-service console and gateway
+            that unites modern React apps and lightly-adapted legacy apps behind
+            one SSO, access-control, and audit layer — for browsers and scripts
+            alike.
+          </p>
+          <div class="hero-actions">
+            <a
+              class="btn btn-primary"
+              href="https://github.com/gatedock"
+              rel="noopener noreferrer"
+              >View on GitHub</a
+            >
+            <a class="btn btn-secondary" href="#architecture">See architecture</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="architecture" class="section architecture">
+        <div class="container">
+          <div class="section-heading">
+            <h2>Architecture</h2>
+            <p>
+              Browsers and scripts enter through GateDock. The Console and
+              Gateway handle SSO, access control, routing, and audit logging —
+              then proxy each Docked App according to its UI Mode.
+            </p>
+          </div>
+
+          <figure class="diagram" aria-label="GateDock architecture diagram">
+            <svg
+              viewBox="0 0 960 420"
+              role="img"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <title>
+                Browsers and Scripts connect to GateDock Console and Gateway,
+                which routes to three Docked Apps: Federated React,
+                Server-Rendered HTML/PHP/jQuery, and API-Only
+              </title>
+              <defs>
+                <marker
+                  id="arrow"
+                  viewBox="0 0 10 10"
+                  refX="9"
+                  refY="5"
+                  markerWidth="7"
+                  markerHeight="7"
+                  orient="auto-start-reverse"
+                >
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#94A3B8" />
+                </marker>
+              </defs>
+
+              <!-- Clients -->
+              <rect
+                x="24"
+                y="150"
+                width="180"
+                height="120"
+                rx="12"
+                fill="#F8FAFC"
+                stroke="#E2E8F0"
+                stroke-width="1.5"
+              />
+              <text
+                x="114"
+                y="198"
+                text-anchor="middle"
+                font-family="Inter, system-ui, sans-serif"
+                font-size="15"
+                font-weight="600"
+                fill="#0F172A"
+              >
+                Browsers
+              </text>
+              <text
+                x="114"
+                y="222"
+                text-anchor="middle"
+                font-family="Inter, system-ui, sans-serif"
+                font-size="15"
+                font-weight="600"
+                fill="#0F172A"
+              >
+                &amp; Scripts
+              </text>
+
+              <line
+                x1="204"
+                y1="210"
+                x2="268"
+                y2="210"
+                stroke="#94A3B8"
+                stroke-width="2"
+                marker-end="url(#arrow)"
+              />
+
+              <!-- GateDock -->
+              <rect
+                x="280"
+                y="88"
+                width="260"
+                height="244"
+                rx="14"
+                fill="#0F172A"
+              />
+              <text
+                x="410"
+                y="128"
+                text-anchor="middle"
+                font-family="Inter, system-ui, sans-serif"
+                font-size="16"
+                font-weight="700"
+                fill="#FFFFFF"
+              >
+                GateDock
+              </text>
+              <rect
+                x="304"
+                y="148"
+                width="212"
+                height="56"
+                rx="8"
+                fill="#1E293B"
+              />
+              <text
+                x="410"
+                y="172"
+                text-anchor="middle"
+                font-family="Inter, system-ui, sans-serif"
+                font-size="13"
+                font-weight="600"
+                fill="#FFFFFF"
+              >
+                Console
+              </text>
+              <text
+                x="410"
+                y="190"
+                text-anchor="middle"
+                font-family="Inter, system-ui, sans-serif"
+                font-size="11"
+                fill="#94A3B8"
+              >
+                Live web UI shell
+              </text>
+              <rect
+                x="304"
+                y="216"
+                width="212"
+                height="88"
+                rx="8"
+                fill="#1E293B"
+              />
+              <text
+                x="410"
+                y="242"
+                text-anchor="middle"
+                font-family="Inter, system-ui, sans-serif"
+                font-size="13"
+                font-weight="600"
+                fill="#FFFFFF"
+              >
+                Gateway
+              </text>
+              <text
+                x="410"
+                y="262"
+                text-anchor="middle"
+                font-family="Inter, system-ui, sans-serif"
+                font-size="11"
+                fill="#94A3B8"
+              >
+                SSO · Access Control
+              </text>
+              <text
+                x="410"
+                y="280"
+                text-anchor="middle"
+                font-family="Inter, system-ui, sans-serif"
+                font-size="11"
+                fill="#94A3B8"
+              >
+                Routing · Audit Log
+              </text>
+
+              <line
+                x1="540"
+                y1="160"
+                x2="604"
+                y2="118"
+                stroke="#94A3B8"
+                stroke-width="2"
+                marker-end="url(#arrow)"
+              />
+              <line
+                x1="540"
+                y1="210"
+                x2="604"
+                y2="210"
+                stroke="#94A3B8"
+                stroke-width="2"
+                marker-end="url(#arrow)"
+              />
+              <line
+                x1="540"
+                y1="260"
+                x2="604"
+                y2="302"
+                stroke="#94A3B8"
+                stroke-width="2"
+                marker-end="url(#arrow)"
+              />
+
+              <!-- Docked Apps -->
+              <rect
+                x="616"
+                y="56"
+                width="320"
+                height="72"
+                rx="12"
+                fill="#FFFFFF"
+                stroke="#0EA5E9"
+                stroke-width="1.75"
+              />
+              <text
+                x="776"
+                y="86"
+                text-anchor="middle"
+                font-family="Inter, system-ui, sans-serif"
+                font-size="13"
+                font-weight="600"
+                fill="#0F172A"
+              >
+                Docked App · Federated React
+              </text>
+              <text
+                x="776"
+                y="106"
+                text-anchor="middle"
+                font-family="Inter, system-ui, sans-serif"
+                font-size="11"
+                fill="#64748B"
+              >
+                UI Mode: federated
+              </text>
+
+              <rect
+                x="616"
+                y="174"
+                width="320"
+                height="72"
+                rx="12"
+                fill="#FFFFFF"
+                stroke="#0EA5E9"
+                stroke-width="1.75"
+              />
+              <text
+                x="776"
+                y="204"
+                text-anchor="middle"
+                font-family="Inter, system-ui, sans-serif"
+                font-size="13"
+                font-weight="600"
+                fill="#0F172A"
+              >
+                Docked App · Server-Rendered
+              </text>
+              <text
+                x="776"
+                y="224"
+                text-anchor="middle"
+                font-family="Inter, system-ui, sans-serif"
+                font-size="11"
+                fill="#64748B"
+              >
+                HTML / PHP / jQuery · UI Mode: server-rendered
+              </text>
+
+              <rect
+                x="616"
+                y="292"
+                width="320"
+                height="72"
+                rx="12"
+                fill="#FFFFFF"
+                stroke="#0EA5E9"
+                stroke-width="1.75"
+              />
+              <text
+                x="776"
+                y="322"
+                text-anchor="middle"
+                font-family="Inter, system-ui, sans-serif"
+                font-size="13"
+                font-weight="600"
+                fill="#0F172A"
+              >
+                Docked App · API-Only
+              </text>
+              <text
+                x="776"
+                y="342"
+                text-anchor="middle"
+                font-family="Inter, system-ui, sans-serif"
+                font-size="11"
+                fill="#64748B"
+              >
+                Headless APIs · UI Mode: api-only
+              </text>
+            </svg>
+          </figure>
+        </div>
+      </section>
+
+      <section id="pillars" class="section pillars">
+        <div class="container">
+          <div class="section-heading">
+            <h2>Core pillars</h2>
+            <p>
+              GateDock is built for operators who need a live console — not
+              another ticket portal — and who refuse to rewrite working apps.
+            </p>
+          </div>
+          <div class="card-grid pillars-grid">
+            <article class="card">
+              <h3>Live Console, Not a Ticket Portal</h3>
+              <p>
+                Operators work inside a unified live web UI shell — shared
+                navigation, top bar, and session chrome — instead of bouncing
+                through disconnected portals and queues.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Lightly Adapted, Not Rewritten</h3>
+              <p>
+                Keep existing PHP, HTML, and jQuery stacks intact. Add an App
+                Discovery endpoint, drop redundant nav and login chrome, and
+                dock the app — lightly adapted, not rewritten.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Browsers &amp; Scripts, One Gateway</h3>
+              <p>
+                Human UIs and automated scripts share the same Gateway: centralized
+                SSO for browsers, token auth for scripts and APIs, fine-grained
+                permissions, and central audit logging.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Dynamic App Discovery</h3>
+              <p>
+                An admin adds an app URL to GateDock’s inventory. GateDock queries
+                the app’s live App Discovery HTTP endpoint for UI Mode, routes,
+                nav, and permissions — no static YAML manifest files.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="glossary" class="section glossary">
+        <div class="container">
+          <div class="section-heading">
+            <h2>Glossary</h2>
+            <p>
+              Five official terms. Use them consistently across docs, APIs, and
+              Docked App integrations.
+            </p>
+          </div>
+          <div class="card-grid glossary-grid">
+            <article class="card term-card">
+              <h3>Console</h3>
+              <p>
+                The unified live web UI shell — shared navigation, top bar, and
+                session chrome — where operators work across Docked Apps.
+              </p>
+            </article>
+            <article class="card term-card">
+              <h3>Gateway</h3>
+              <p>
+                The central reverse proxy and API front door for browser traffic
+                and scripts: SSO, token auth, routing, and central audit logging.
+              </p>
+            </article>
+            <article class="card term-card">
+              <h3>Docked App</h3>
+              <p>
+                A domain backend and optional UI plugged into GateDock — proxied
+                through the Gateway and rendered in the Console according to its
+                UI Mode.
+              </p>
+            </article>
+            <article class="card term-card">
+              <h3>App Discovery</h3>
+              <p>
+                Each Docked App exposes a live HTTP endpoint. An admin adds the
+                app’s URL to inventory; GateDock queries App Discovery for UI
+                Mode, routes, nav, and permissions.
+              </p>
+            </article>
+            <article class="card term-card term-card-wide">
+              <h3>UI Mode</h3>
+              <p>
+                How a Docked App’s interface renders in the Console after being
+                proxied through the Gateway:
+              </p>
+              <ul class="mode-list">
+                <li>
+                  <code>federated</code> — React micro-frontend
+                </li>
+                <li>
+                  <code>server-rendered</code> — lightly-adapted legacy HTML /
+                  PHP / jQuery content panes
+                </li>
+                <li>
+                  <code>api-only</code> — headless APIs for scripts &amp;
+                  automation
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="app-discovery" class="section discovery">
+        <div class="container">
+          <div class="section-heading">
+            <h2>How a Docked App connects</h2>
+            <p>
+              GateDock discovers each Docked App at runtime over HTTP. The
+              response below is an early illustrative example — not a frozen
+              schema.
+            </p>
+          </div>
+          <div class="code-panel">
+            <div class="code-panel-header">
+              <span class="code-badge">Illustrative example</span>
+              <span class="code-meta">GET /discovery · App Discovery response</span>
+            </div>
+            <pre><code>{
+  "name": "inventory",
+  "uiMode": "server-rendered",
+  "nav": {
+    "label": "Inventory",
+    "href": "/apps/inventory",
+    "icon": "box"
+  },
+  "routes": [
+    { "path": "/apps/inventory", "upstream": "/" },
+    { "path": "/apps/inventory/api/*", "upstream": "/api/*" }
+  ],
+  "permissions": [
+    "inventory.read",
+    "inventory.write"
+  ]
+}</code></pre>
+            <p class="code-note">
+              Permissions here are high-level labels only. Centralized SSO,
+              script/API token auth, fine-grained permissions, and central audit
+              logging are part of GateDock — detailed auth syntax is still being
+              designed.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="status" class="section status">
+        <div class="container status-inner">
+          <h2>Status</h2>
+          <p>
+            GateDock is early-stage open source. Architecture and core specs are
+            in active development. Follow along on GitHub and help shape the
+            foundation.
+          </p>
+          <div class="hero-actions">
+            <a
+              class="btn btn-primary"
+              href="https://github.com/gatedock"
+              rel="noopener noreferrer"
+              >github.com/gatedock</a
+            >
+            <a
+              class="btn btn-secondary"
+              href="https://github.com/gatedock/gatedock.org"
+              rel="noopener noreferrer"
+              >This website repo</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a class="footer-logo" href="/" aria-label="GateDock home">
+          <img
+            src="/brand/gatedock-lockup-dark.svg"
+            alt="GateDock"
+            width="152"
+            height="32"
+          />
+        </a>
+        <p class="footer-copy">
+          Open-source live IT self-service console &amp; gateway.
+          <a href="https://github.com/gatedock" rel="noopener noreferrer"
+            >GitHub</a
+          >
+          ·
+          <a
+            href="https://github.com/gatedock/gatedock.org"
+            rel="noopener noreferrer"
+            >gatedock.org</a
+          >
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var toggle = document.querySelector(".nav-toggle");
+        var nav = document.getElementById("site-nav");
+        if (!toggle || !nav) return;
+
+        function setOpen(open) {
+          toggle.setAttribute("aria-expanded", open ? "true" : "false");
+          toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+          nav.classList.toggle("is-open", open);
+          document.body.classList.toggle("nav-open", open);
+        }
+
+        toggle.addEventListener("click", function () {
+          setOpen(toggle.getAttribute("aria-expanded") !== "true");
+        });
+
+        nav.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            setOpen(false);
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
