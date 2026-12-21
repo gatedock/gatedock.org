@@ -1,6 +1,6 @@
 # gatedock.org
 
-Static marketing site for [GateDock](https://github.com/gatedock) — an open-source live IT self-service console and gateway.
+Static marketing site for [GateDock](https://github.com/gatedock) — an open-source web app portal and API gateway.
 
 This repository is intentionally **zero-build**: plain HTML, CSS, and brand assets at the repo root so [Cloudflare Pages](https://developers.cloudflare.com/pages/) can deploy directly from `main`.
 
