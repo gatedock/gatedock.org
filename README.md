@@ -37,3 +37,7 @@ Deploy from this repository with:
 - **Build output directory:** `/` (repository root)
 
 No Node toolchain, bundler, or static-site generator is required.
+
+## License
+
+Apache License 2.0 — see [LICENSE](./LICENSE).
