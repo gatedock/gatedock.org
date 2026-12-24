@@ -89,63 +89,77 @@
 
     <main id="main">
       <section class="hero">
-        <div class="container hero-layout">
-          <div class="hero-inner">
-            <p class="eyebrow">Open source · Web app portal &amp; API gateway</p>
-            <h1>Safe harbor for every tool.</h1>
-            <p class="hero-subhead">
-              One web console. One API gateway. Build the tool, not the plumbing.
-            </p>
-            <p class="hero-accent">Come in from the storm!</p>
-            <p class="hero-lede">
-              Spin up a new internal tool or API in any language your team prefers,
-              and get SSO, access control, and audit logging without writing any of
-              it. Dock your legacy apps too, so you can use code you already have
-              with modern security. One front door for browsers and scripts.
-            </p>
-            <div class="hero-actions">
-              <a
-                class="btn btn-primary"
-                href="https://github.com/gatedock"
-                rel="noopener noreferrer"
-                >View on GitHub</a
-              >
-              <a class="btn btn-secondary" href="#architecture">See architecture</a>
-            </div>
+        <div class="hero-media" aria-hidden="true">
+          <video
+            class="hero-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster="/assets/hero/hero-poster-1280.jpg"
+            width="1280"
+            height="720"
+            aria-hidden="true"
+          >
+            <source src="/assets/hero/hero-loop.webm" type="video/webm" />
+            <source src="/assets/hero/hero-loop.mp4" type="video/mp4" />
+          </video>
+          <picture class="hero-poster">
+            <source
+              type="image/avif"
+              srcset="
+                /assets/hero/hero-poster-800.avif 800w,
+                /assets/hero/hero-poster-1280.avif 1280w
+              "
+              sizes="100vw"
+            />
+            <source
+              type="image/webp"
+              srcset="
+                /assets/hero/hero-poster-800.webp 800w,
+                /assets/hero/hero-poster-1280.webp 1280w
+              "
+              sizes="100vw"
+            />
+            <img
+              src="/assets/hero/hero-poster-1280.jpg"
+              srcset="
+                /assets/hero/hero-poster-800.jpg 800w,
+                /assets/hero/hero-poster-1280.jpg 1280w
+              "
+              sizes="100vw"
+              width="1280"
+              height="720"
+              alt=""
+              decoding="async"
+              fetchpriority="high"
+            />
+          </picture>
+        </div>
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="container hero-inner">
+          <p class="eyebrow">Open source · Web app portal &amp; API gateway</p>
+          <h1>Safe harbor for every tool.</h1>
+          <p class="hero-subhead">
+            One web console. One API gateway. Build the tool, not the plumbing.
+          </p>
+          <p class="hero-accent">Come in from the storm!</p>
+          <p class="hero-lede">
+            Spin up a new internal tool or API in any language your team prefers,
+            and get SSO, access control, and audit logging without writing any of
+            it. Dock your legacy apps too, so you can use code you already have
+            with modern security. One front door for browsers and scripts.
+          </p>
+          <div class="hero-actions">
+            <a
+              class="btn btn-primary"
+              href="https://github.com/gatedock"
+              rel="noopener noreferrer"
+              >View on GitHub</a
+            >
+            <a class="btn btn-secondary" href="#architecture">See architecture</a>
           </div>
-          <figure class="hero-visual">
-            <picture>
-              <source
-                type="image/avif"
-                srcset="
-                  /assets/hero/hero-800.avif 800w,
-                  /assets/hero/hero-1280.avif 1280w
-                "
-                sizes="(max-width: 1120px) min(100vw - 2.5rem, 1080px), 1080px"
-              />
-              <source
-                type="image/webp"
-                srcset="
-                  /assets/hero/hero-800.webp 800w,
-                  /assets/hero/hero-1280.webp 1280w
-                "
-                sizes="(max-width: 1120px) min(100vw - 2.5rem, 1080px), 1080px"
-              />
-              <img
-                src="/assets/hero/hero-1280.jpg"
-                srcset="
-                  /assets/hero/hero-800.jpg 800w,
-                  /assets/hero/hero-1280.jpg 1280w
-                "
-                sizes="(max-width: 1120px) min(100vw - 2.5rem, 1080px), 1080px"
-                width="1280"
-                height="720"
-                alt="Cartoon sailboat leaving a stormy sea for a sunny tropical harbor with a lighthouse, dock, and boats"
-                decoding="async"
-                fetchpriority="high"
-              />
-            </picture>
-          </figure>
         </div>
       </section>
 
@@ -672,6 +686,52 @@
             setOpen(false);
           });
         });
+      })();
+
+      (function () {
+        var hero = document.querySelector(".hero");
+        var video = document.querySelector(".hero-video");
+        if (!hero || !video) return;
+
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+        var saveData = navigator.connection && navigator.connection.saveData;
+
+        function useStatic() {
+          return reduce.matches || saveData;
+        }
+
+        function syncPlayback() {
+          if (useStatic()) {
+            video.pause();
+            video.removeAttribute("autoplay");
+            hero.classList.add("hero-static");
+            return;
+          }
+          hero.classList.remove("hero-static");
+        }
+
+        syncPlayback();
+        if (reduce.addEventListener) {
+          reduce.addEventListener("change", syncPlayback);
+        }
+
+        if ("IntersectionObserver" in window) {
+          var observer = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (useStatic()) return;
+                if (entry.isIntersecting) {
+                  var play = video.play();
+                  if (play && play.catch) play.catch(function () {});
+                } else {
+                  video.pause();
+                }
+              });
+            },
+            { threshold: 0.2 }
+          );
+          observer.observe(hero);
+        }
       })();
     </script>
   </body>

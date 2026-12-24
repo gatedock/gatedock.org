@@ -24,3 +24,5 @@ assets/**/src/
 assets/**/originals/
 *_src.*
 *-original.*
+gatedock-hero-loop*.mp4
+assets/**/*-source.*
