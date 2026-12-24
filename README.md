@@ -2,7 +2,7 @@
 
 Static marketing site for [GateDock](https://github.com/gatedock) — an open-source web app portal and API gateway.
 
-This repository is intentionally **zero-build**: plain HTML, CSS, and brand assets at the repo root so [Cloudflare Pages](https://developers.cloudflare.com/pages/) can deploy directly from `main`.
+This repository is intentionally **zero-build**: plain HTML, CSS, and brand assets at the repo root, served as [Worker static assets](https://developers.cloudflare.com/workers/static-assets/).
 
 ## Structure
 
@@ -28,15 +28,11 @@ python3 -m http.server 8080
 
 Open `http://localhost:8080`.
 
-## Cloudflare Pages
+## Deploys
 
-Deploy from this repository with:
-
-- **Framework preset:** None
-- **Build command:** *(leave empty)*
-- **Build output directory:** `/` (repository root)
-
-No Node toolchain, bundler, or static-site generator is required.
+Deployed with Cloudflare Workers Builds (`gatedock-site`): merges to `main`
+go to production; other branches and PRs get preview URLs. No build step —
+Wrangler publishes the repository-root static assets.
 
 ## License
 
