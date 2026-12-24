@@ -1,0 +1,8 @@
+{
+  "name": "gatedock-site",
+  // Assets-only Worker (no Worker script). Set to today's deploy-ready date.
+  "compatibility_date": "2026-12-24",
+  "assets": {
+    "directory": "."
+  }
+}
