@@ -91,7 +91,9 @@
       <section class="hero">
         <div class="hero-media" aria-hidden="true">
           <!--
-            Swap the hero loop by replacing these two files (keep the names):
+            Swap the hero loop by replacing these files (keep the names):
+            /assets/hero/hero-loop-1080.webm
+            /assets/hero/hero-loop-1080.mp4
             /assets/hero/hero-loop.webm
             /assets/hero/hero-loop.mp4
             Also refresh the hero-poster-* stills and hero-og.jpg from the new first frame.
@@ -108,6 +110,16 @@
             height="720"
             aria-hidden="true"
           >
+            <source
+              src="/assets/hero/hero-loop-1080.webm"
+              type="video/webm"
+              media="(min-width: 1024px)"
+            />
+            <source
+              src="/assets/hero/hero-loop-1080.mp4"
+              type="video/mp4"
+              media="(min-width: 1024px)"
+            />
             <source src="/assets/hero/hero-loop.webm" type="video/webm" />
             <source src="/assets/hero/hero-loop.mp4" type="video/mp4" />
           </video>
@@ -704,6 +716,35 @@
 
         var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
         var saveData = navigator.connection && navigator.connection.saveData;
+        var desktop = window.matchMedia("(min-width: 1024px)");
+
+        function pickHeroSources() {
+          var webm = desktop.matches
+            ? "/assets/hero/hero-loop-1080.webm"
+            : "/assets/hero/hero-loop.webm";
+          var mp4 = desktop.matches
+            ? "/assets/hero/hero-loop-1080.mp4"
+            : "/assets/hero/hero-loop.mp4";
+          var sources = video.querySelectorAll("source");
+          if (
+            sources.length === 2 &&
+            sources[0].getAttribute("src") === webm &&
+            sources[1].getAttribute("src") === mp4
+          ) {
+            return;
+          }
+          video.pause();
+          video.innerHTML =
+            '<source src="' +
+            webm +
+            '" type="video/webm" />' +
+            '<source src="' +
+            mp4 +
+            '" type="video/mp4" />';
+          video.load();
+        }
+
+        pickHeroSources();
 
         function useStatic() {
           return reduce.matches || saveData;
@@ -722,6 +763,16 @@
         syncPlayback();
         if (reduce.addEventListener) {
           reduce.addEventListener("change", syncPlayback);
+        }
+        if (desktop.addEventListener) {
+          desktop.addEventListener("change", function () {
+            pickHeroSources();
+            syncPlayback();
+            if (!useStatic()) {
+              var play = video.play();
+              if (play && play.catch) play.catch(function () {});
+            }
+          });
         }
 
         if ("IntersectionObserver" in window) {
