@@ -12,6 +12,7 @@ This repository is intentionally **zero-build**: plain HTML, CSS, and brand asse
 | `styles.css` | Layout and brand palette |
 | `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Root favicons |
 | `brand/` | Official GateDock brand pack |
+| `assets/hero/` | Hero illustration (AVIF/WebP/JPG + OG image) |
 
 ### Brand assets (`brand/`)
 

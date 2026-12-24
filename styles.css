@@ -162,19 +162,46 @@ code {
 
 /* Hero */
 .hero {
-  padding: 5.5rem 0 4.5rem;
+  padding: 4.5rem 0 3.5rem;
   background:
     radial-gradient(
-      1200px 420px at 80% -10%,
-      rgba(14, 165, 233, 0.12),
-      transparent 60%
+      1000px 380px at 12% -20%,
+      rgba(14, 165, 233, 0.1),
+      transparent 55%
     ),
-    linear-gradient(180deg, var(--slate-50) 0%, var(--white) 100%);
+    linear-gradient(180deg, #eef6fb 0%, var(--slate-50) 42%, var(--white) 100%);
   border-bottom: 1px solid var(--slate-200);
+}
+
+.hero-layout {
+  display: grid;
+  gap: 2.25rem;
 }
 
 .hero-inner {
   max-width: 760px;
+}
+
+.hero-visual {
+  margin: 0;
+  width: 100%;
+  border-radius: calc(var(--radius) + 2px);
+  overflow: hidden;
+  /* Soft placeholder while the LCP image loads (storm → harbor palette) */
+  background: linear-gradient(90deg, #2a3a6e 0%, #7ec8e8 45%, #4fa8d8 100%);
+  aspect-ratio: 16 / 9;
+}
+
+.hero-visual picture,
+.hero-visual img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hero-visual img {
+  object-fit: cover;
+  object-position: center;
 }
 
 .eyebrow {
@@ -544,7 +571,15 @@ code {
   }
 
   .hero {
-    padding: 3.5rem 0 3rem;
+    padding: 3rem 0 2.5rem;
+  }
+
+  .hero-layout {
+    gap: 1.75rem;
+  }
+
+  .hero-visual {
+    border-radius: var(--radius);
   }
 
   .section {
