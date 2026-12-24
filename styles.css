@@ -196,12 +196,22 @@ code {
 }
 
 .hero-subhead {
-  margin: 0 0 1.25rem;
+  margin: 0 0 0.65rem;
   font-size: clamp(1.25rem, 2.4vw, 1.5rem);
   line-height: 1.35;
   letter-spacing: -0.015em;
   font-weight: 600;
   color: var(--slate-700);
+  max-width: 36rem;
+}
+
+.hero-accent {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.05rem, 2vw, 1.2rem);
+  line-height: 1.4;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--sky-600);
   max-width: 36rem;
 }
 
@@ -562,6 +572,10 @@ code {
 
   .hero-subhead {
     font-size: 1.15rem;
+  }
+
+  .hero-accent {
+    font-size: 1.05rem;
   }
 
   .hero-lede {
