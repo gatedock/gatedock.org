@@ -36,25 +36,8 @@ generator is required.
 
 ## Deploys
 
-Published to the Cloudflare Pages project `gatedock-org` via **Direct Upload**
-(the project is not Git-connected). GitHub Actions
-(`.github/workflows/deploy.yml`) handles continuous deploys:
-
-- **Push to `main`** → production
-- **Pull request** (same repository only; forks are skipped) → preview for the
-  PR branch, with a PR comment that posts/updates the preview URL
-
-### Required repository secrets
-
-1. Create an API token: Cloudflare dashboard → **My Profile** → **API Tokens**
-   → **Create Token** → **Custom token**, with permission **Account** →
-   **Cloudflare Pages** → **Edit**, scoped to your account.
-2. In this GitHub repo: **Settings** → **Secrets and variables** → **Actions**,
-   add:
-   - `CLOUDFLARE_API_TOKEN` — the token from step 1
-   - `CLOUDFLARE_ACCOUNT_ID` — your Cloudflare account ID
-
-Until both secrets exist, the workflow will fail — that is expected.
+The site deploys via Cloudflare Pages Git integration: merges to `main` deploy
+production, and every PR gets an automatic preview link from Cloudflare.
 
 ## License
 
