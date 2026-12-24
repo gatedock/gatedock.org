@@ -258,7 +258,11 @@ code {
   letter-spacing: -0.03em;
   font-weight: 700;
   color: var(--white);
-  max-width: 16.5em;
+  max-width: none;
+}
+
+.hero-title-line {
+  display: block;
 }
 
 .hero-subhead {
@@ -707,7 +711,7 @@ code {
   }
 
   .hero h1 {
-    font-size: clamp(1.7rem, 7.2vw, 2rem);
+    font-size: clamp(1.35rem, 6.4vw, 1.7rem);
     max-width: none;
   }
 
