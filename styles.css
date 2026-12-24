@@ -18,6 +18,8 @@
   --radius: 12px;
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
   --header-h: 68px;
+  /* Deep storm-sea sampled from the bottom edge of the hero loop */
+  --hero-sea: #0b3d70;
 }
 
 *,
@@ -162,19 +164,82 @@ code {
 
 /* Hero */
 .hero {
-  padding: 5.5rem 0 4.5rem;
-  background:
-    radial-gradient(
-      1200px 420px at 80% -10%,
-      rgba(14, 165, 233, 0.12),
-      transparent 60%
-    ),
-    linear-gradient(180deg, var(--slate-50) 0%, var(--white) 100%);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: min(calc(100svh - var(--header-h)), 52rem);
+  padding: 3.5rem 0 4rem;
+  overflow: hidden;
+  color: var(--white);
+  background: #1b3a5a;
   border-bottom: 1px solid var(--slate-200);
 }
 
+.hero-media,
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-media {
+  z-index: 0;
+}
+
+.hero-video,
+.hero-poster,
+.hero-poster img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hero-video,
+.hero-poster {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-video,
+.hero-poster img {
+  object-fit: cover;
+  /* Keep the storm-to-harbor story in frame; sky stays in the upper band */
+  object-position: 50% 42%;
+}
+
+.hero-poster {
+  display: none;
+}
+
+.hero-scrim {
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(8, 18, 38, 0.9) 0%,
+      rgba(8, 18, 38, 0.82) 38%,
+      rgba(8, 18, 38, 0.62) 56%,
+      rgba(8, 18, 38, 0.28) 74%,
+      rgba(8, 18, 38, 0.08) 88%,
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(8, 18, 38, 0.42) 0%,
+      rgba(8, 18, 38, 0.18) 34%,
+      transparent 58%,
+      rgba(8, 18, 38, 0.32) 100%
+    );
+}
+
 .hero-inner {
-  max-width: 760px;
+  position: relative;
+  z-index: 2;
+  max-width: 36rem;
+  margin-left: max(1.25rem, calc((100% - var(--container)) / 2));
+  margin-right: auto;
+  text-shadow: 0 1px 2px rgba(8, 18, 38, 0.45);
 }
 
 .eyebrow {
@@ -183,7 +248,7 @@ code {
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--sky-600);
+  color: #e0f2fe;
 }
 
 .hero h1 {
@@ -192,7 +257,7 @@ code {
   line-height: 1.12;
   letter-spacing: -0.03em;
   font-weight: 700;
-  color: var(--slate-950);
+  color: var(--white);
 }
 
 .hero-subhead {
@@ -201,7 +266,7 @@ code {
   line-height: 1.35;
   letter-spacing: -0.015em;
   font-weight: 600;
-  color: var(--slate-700);
+  color: #e2e8f0;
   max-width: 36rem;
 }
 
@@ -211,15 +276,37 @@ code {
   line-height: 1.4;
   font-weight: 600;
   font-style: italic;
-  color: var(--sky-600);
+  color: #e0f2fe;
   max-width: 36rem;
 }
 
 .hero-lede {
   margin: 0 0 2rem;
   font-size: 1.125rem;
-  color: var(--slate-700);
+  color: #e2e8f0;
   max-width: 42rem;
+}
+
+.hero .btn-secondary {
+  background: rgba(255, 255, 255, 0.94);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-video {
+    display: none;
+  }
+
+  .hero-poster {
+    display: block;
+  }
+}
+
+.hero.hero-static .hero-video {
+  display: none;
+}
+
+.hero.hero-static .hero-poster {
+  display: block;
 }
 
 .hero-actions {
@@ -543,10 +630,6 @@ code {
     margin-top: 0.35rem;
   }
 
-  .hero {
-    padding: 3.5rem 0 3rem;
-  }
-
   .section {
     padding: 3.5rem 0;
   }
@@ -561,9 +644,69 @@ code {
   }
 }
 
+/* Small screens and portrait: scene on top, copy below on sampled sea blue */
+@media (max-width: 767px), ((orientation: portrait) and (max-width: 1024px)) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+    background: var(--hero-sea);
+  }
+
+  .hero-media {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--hero-sea);
+  }
+
+  .hero-video,
+  .hero-poster img {
+    object-fit: cover;
+    object-position: 50% 50%;
+  }
+
+  .hero-scrim {
+    inset: auto;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: calc(100vw * 9 / 16);
+    background: linear-gradient(
+      180deg,
+      transparent 58%,
+      rgba(11, 61, 112, 0.45) 82%,
+      var(--hero-sea) 100%
+    );
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: none;
+    width: min(100% - 2.5rem, var(--container));
+    margin: 0 auto;
+    padding: 1.25rem 0 2.25rem;
+    text-shadow: none;
+  }
+}
+
 @media (max-width: 480px) {
   .container {
     width: min(100% - 1.5rem, var(--container));
+  }
+
+  .hero-inner {
+    width: min(100% - 1.5rem, var(--container));
+  }
+
+  .hero-lede {
+    margin-bottom: 1.35rem;
   }
 
   .hero h1 {

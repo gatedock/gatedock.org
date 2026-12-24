@@ -8,6 +8,36 @@
       name="description"
       content="Spin up a new internal tool or API in any language your team prefers, and get SSO, access control, and audit logging without writing any of it."
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GateDock" />
+    <meta
+      property="og:title"
+      content="GateDock — Open-source web app portal &amp; API gateway"
+    />
+    <meta
+      property="og:description"
+      content="Spin up a new internal tool or API in any language your team prefers, and get SSO, access control, and audit logging without writing any of it."
+    />
+    <meta
+      property="og:image"
+      content="https://gatedock.org/assets/hero/hero-og.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sailboat leaving a storm for a sunny harbor with a lighthouse, dock, and two children playing volleyball on the beach" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="GateDock — Open-source web app portal &amp; API gateway"
+    />
+    <meta
+      name="twitter:description"
+      content="Spin up a new internal tool or API in any language your team prefers, and get SSO, access control, and audit logging without writing any of it."
+    />
+    <meta
+      name="twitter:image"
+      content="https://gatedock.org/assets/hero/hero-og.jpg"
+    />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -59,6 +89,61 @@
 
     <main id="main">
       <section class="hero">
+        <div class="hero-media" aria-hidden="true">
+          <!--
+            Swap the hero loop by replacing these two files (keep the names):
+            /assets/hero/hero-loop.webm
+            /assets/hero/hero-loop.mp4
+            Also refresh the hero-poster-* stills and hero-og.jpg from the new first frame.
+          -->
+          <video
+            class="hero-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster="/assets/hero/hero-poster-1280.jpg"
+            width="1280"
+            height="720"
+            aria-hidden="true"
+          >
+            <source src="/assets/hero/hero-loop.webm" type="video/webm" />
+            <source src="/assets/hero/hero-loop.mp4" type="video/mp4" />
+          </video>
+          <picture class="hero-poster">
+            <source
+              type="image/avif"
+              srcset="
+                /assets/hero/hero-poster-800.avif 800w,
+                /assets/hero/hero-poster-1280.avif 1280w
+              "
+              sizes="100vw"
+            />
+            <source
+              type="image/webp"
+              srcset="
+                /assets/hero/hero-poster-800.webp 800w,
+                /assets/hero/hero-poster-1280.webp 1280w
+              "
+              sizes="100vw"
+            />
+            <img
+              src="/assets/hero/hero-poster-1280.jpg"
+              srcset="
+                /assets/hero/hero-poster-800.jpg 800w,
+                /assets/hero/hero-poster-1280.jpg 1280w
+              "
+              sizes="100vw"
+              width="1280"
+              height="720"
+              alt=""
+              decoding="async"
+              fetchpriority="high"
+            />
+          </picture>
+        </div>
+        <div class="hero-scrim" aria-hidden="true"></div>
         <div class="container hero-inner">
           <p class="eyebrow">Open source · Web app portal &amp; API gateway</p>
           <h1>Safe harbor for every tool.</h1>
@@ -607,6 +692,52 @@
             setOpen(false);
           });
         });
+      })();
+
+      (function () {
+        var hero = document.querySelector(".hero");
+        var video = document.querySelector(".hero-video");
+        if (!hero || !video) return;
+
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+        var saveData = navigator.connection && navigator.connection.saveData;
+
+        function useStatic() {
+          return reduce.matches || saveData;
+        }
+
+        function syncPlayback() {
+          if (useStatic()) {
+            video.pause();
+            video.removeAttribute("autoplay");
+            hero.classList.add("hero-static");
+            return;
+          }
+          hero.classList.remove("hero-static");
+        }
+
+        syncPlayback();
+        if (reduce.addEventListener) {
+          reduce.addEventListener("change", syncPlayback);
+        }
+
+        if ("IntersectionObserver" in window) {
+          var observer = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (useStatic()) return;
+                if (entry.isIntersecting) {
+                  var play = video.play();
+                  if (play && play.catch) play.catch(function () {});
+                } else {
+                  video.pause();
+                }
+              });
+            },
+            { threshold: 0.2 }
+          );
+          observer.observe(hero);
+        }
       })();
     </script>
   </body>

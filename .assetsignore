@@ -18,3 +18,12 @@ NOTICE
 .env
 .env.*
 .dev.vars
+
+# Source / working originals (optimized assets under assets/ are published)
+assets/**/src/
+assets/**/originals/
+*_src.*
+*-original.*
+gatedock-hero-loop*.mp4
+gatedock-hero-volleyball*.mp4
+assets/**/*-source.*
