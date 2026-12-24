@@ -30,9 +30,10 @@ Open `http://localhost:8080`.
 
 ## Deploys
 
-Deployed with Cloudflare Workers Builds (`gatedock-site`): merges to `main`
-go to production; other branches and PRs get preview URLs. No build step —
-Wrangler publishes the repository-root static assets.
+Deployed with Cloudflare Workers Builds (`gatedock-org`): merges to `main`
+go to production; other branches and PRs get preview URLs (e.g.
+`*.gatedock-org.ferrerok.workers.dev`). No build step — Wrangler publishes
+the repository-root static assets.
 
 ## License
 
