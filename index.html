@@ -203,7 +203,7 @@
             >
               <title>
                 Browsers and Scripts connect to GateDock Console and Gateway,
-                which routes to three Docked Apps: Federated React,
+                which routes to three Docked Apps: Mounted,
                 Server-Rendered HTML, and API-Only
               </title>
               <defs>
@@ -401,7 +401,7 @@
                 font-weight="600"
                 fill="#0F172A"
               >
-                Docked App · Federated React
+                Docked App · Mounted
               </text>
               <text
                 x="776"
@@ -411,7 +411,7 @@
                 font-size="11"
                 fill="#64748B"
               >
-                UI Mode: federated
+                UI Mode: mounted
               </text>
 
               <rect
@@ -541,8 +541,8 @@
             <article class="card term-card">
               <h3>Console</h3>
               <p>
-                The unified live web UI shell — shared navigation, top bar, and
-                session chrome — where operators work across Docked Apps.
+                The unified live web UI shell — shared web portal, navigation, and
+                session handling — where operators work across Docked Apps.
               </p>
             </article>
             <article class="card term-card">
@@ -576,7 +576,9 @@
               </p>
               <ul class="mode-list">
                 <li>
-                  <code>federated</code> — React micro-frontend
+                  <code>mounted</code> — a mounted app is an ES module the
+                  browser loads with <code>import()</code>; it exports
+                  <code>mount(el, ctx)</code> and <code>unmount(el)</code>
                 </li>
                 <li>
                   <code>server-rendered</code> — server-rendered HTML from any
