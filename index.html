@@ -462,8 +462,19 @@
             <h2>Legacy as-is. API-first going forward.</h2>
             <p>
               You don't have to rewrite old tools to bring them under GateDock.
-              Legacy web apps dock as-is—no API required—and immediately
-              inherit SSO, access control, and central audit logging.
+              Legacy web apps dock without a major rewrite—keep whatever
+              architecture they already use, and GateDock reverse-proxies their
+              web UIs behind SSO, access control, and central audit logging.
+              When you're ready to modernize, you can replace individual pages
+              one at a time as their APIs come online, following the
+              <button
+                type="button"
+                class="inline-link"
+                id="strangler-fig-open"
+                aria-haspopup="dialog"
+                aria-controls="strangler-fig-dialog"
+              >
+                strangler fig pattern</button>.
             </p>
           </div>
           <p class="api-first-copy">
@@ -486,13 +497,48 @@
         </div>
       </section>
 
+      <dialog
+        class="pattern-dialog"
+        id="strangler-fig-dialog"
+        aria-labelledby="strangler-fig-title"
+        aria-describedby="strangler-fig-body"
+      >
+        <div class="pattern-dialog-panel">
+          <div class="pattern-dialog-head">
+            <h2 id="strangler-fig-title">Strangler Fig Pattern</h2>
+            <button
+              type="button"
+              class="pattern-dialog-close"
+              id="strangler-fig-close"
+              aria-label="Close"
+            >
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <p id="strangler-fig-body">
+            Instead of a risky big-bang rewrite, you put a gateway in front of
+            a legacy app and gradually replace individual screens with new
+            API-backed versions—routing traffic to the new pieces one page at a
+            time until the old app can be retired.
+          </p>
+          <p class="pattern-dialog-link">
+            <a
+              href="https://martinfowler.com/bliki/StranglerFigApplication.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Read Martin Fowler's Strangler Fig write-up</a
+            >
+          </p>
+        </div>
+      </dialog>
+
       <section id="architecture" class="section architecture">
         <div class="container">
           <div class="section-heading">
             <h2>Architecture</h2>
             <p>
-              Browsers and scripts enter through GateDock. The Console and
-              Gateway handle SSO, access control, routing, and audit logging —
+              Browsers and scripts enter through GateDock. The web console and
+              API gateway handle SSO, access control, routing, and audit logging —
               then proxy each Docked App according to its UI Mode.
             </p>
           </div>
@@ -1010,6 +1056,38 @@
           link.addEventListener("click", function () {
             setOpen(false);
           });
+        });
+      })();
+
+      (function () {
+        var openBtn = document.getElementById("strangler-fig-open");
+        var dialog = document.getElementById("strangler-fig-dialog");
+        var closeBtn = document.getElementById("strangler-fig-close");
+        if (!openBtn || !dialog || !closeBtn || !dialog.showModal) return;
+
+        function closeDialog() {
+          if (dialog.open) dialog.close();
+        }
+
+        openBtn.addEventListener("click", function () {
+          dialog.showModal();
+          closeBtn.focus();
+        });
+
+        closeBtn.addEventListener("click", closeDialog);
+
+        dialog.addEventListener("click", function (event) {
+          var rect = dialog.getBoundingClientRect();
+          var inside =
+            event.clientX >= rect.left &&
+            event.clientX <= rect.right &&
+            event.clientY >= rect.top &&
+            event.clientY <= rect.bottom;
+          if (!inside) closeDialog();
+        });
+
+        dialog.addEventListener("close", function () {
+          openBtn.focus();
         });
       })();
 
