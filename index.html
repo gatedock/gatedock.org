@@ -74,6 +74,7 @@
           <span></span>
         </button>
         <nav id="site-nav" class="site-nav" aria-label="Primary">
+          <a href="#why">Why GateDock</a>
           <a href="#architecture">Architecture</a>
           <a href="#glossary">Glossary</a>
           <a href="#app-discovery">App Discovery</a>
@@ -164,13 +165,13 @@
             <span class="hero-title-line">A safe place to dock every tool.</span>
           </h1>
           <p class="hero-subhead">
-            <span class="hero-accent">Come in from the storm!</span> Build the tools you need, not a whole new platform.
+            <span class="hero-accent">Come in from the storm!</span> Build the tools you need, not a new platform every time.
           </p>
           <p class="hero-lede">
             Spin up a new internal tool or API in whichever language your team prefers,
             and get SSO, access control, and audit logging without reinventing the
             wheel. Dock your legacy apps too, so you can use code you already have
-            with modern security. One front door for browsers and scripts.
+            with modern security. One front door for people, scripts, and AI.
           </p>
           <div class="hero-actions">
             <a
@@ -181,6 +182,307 @@
             >
             <a class="btn btn-secondary" href="#architecture">See architecture</a>
           </div>
+        </div>
+      </section>
+
+      <section id="why" class="section why">
+        <div class="container">
+          <div class="section-heading why-heading">
+            <p class="section-kicker">For IT teams</p>
+            <h2>Why GateDock</h2>
+            <p>
+              Most IT organizations run a mix of internal systems and external
+              cloud services. The pain shows up when people, scripts,
+              workflows, and AI agents each wire directly into those services.
+            </p>
+          </div>
+
+          <div class="card-grid why-grid">
+            <article class="card">
+              <h3>Lock-in by a thousand scripts</h3>
+              <p>
+                When people, scripts, workflows, and AI agents connect
+                directly to cloud vendors, swapping providers later means
+                hunting down and rewriting every caller.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Vendor key sprawl &amp; blind spots</h3>
+              <p>
+                Scattered API keys across teams and cron jobs mean no single
+                audit log and no clean kill switch when someone leaves.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Missing vendor RBAC &amp; admin seat costs</h3>
+              <p>
+                Many cloud APIs only offer coarse admin keys. A thin Docked App
+                wrapper behind GateDock lets you delegate narrow, audited
+                actions safely. The vendor’s master key and admin console stay
+                with the few people who already hold them.
+              </p>
+            </article>
+          </div>
+
+          <p class="why-close">
+            Wrap cloud service APIs where you want narrow delegation, one audit
+            trail, or a clean demarcation point —
+            <strong>so you own the auth, the audit trail, and the exit door.</strong>
+            Handle vendor API deprecations, breaking version changes, or full
+            provider swaps in one place, without finding and rewriting every
+            downstream script.
+          </p>
+
+          <article class="card why-logic">
+            <h3>Business-logic APIs, not just pass-through proxies.</h3>
+            <p>
+              The Docked Apps your teams develop can combine calls across
+              multiple internal and cloud backends and enforce your own domain
+              rules in one place.
+            </p>
+            <p class="why-example">
+              <strong>Example:</strong> A local IT admin can reset a mailbox
+              passcode only if that mailbox belongs to their org—even when the
+              underlying vendor has no concept of org-scoped delegation—and
+              automatically trigger an email to the phone number's owner so
+              they're aware of the change.
+            </p>
+          </article>
+
+          <div class="story-diagram">
+            <div
+              class="story-tabs"
+              role="tablist"
+              aria-label="Before and after GateDock"
+            >
+              <button
+                class="story-tab"
+                type="button"
+                role="tab"
+                id="tab-before"
+                aria-controls="panel-before"
+                aria-selected="true"
+              >
+                Before
+              </button>
+              <button
+                class="story-tab"
+                type="button"
+                role="tab"
+                id="tab-after"
+                aria-controls="panel-after"
+                aria-selected="false"
+              >
+                After
+              </button>
+            </div>
+
+            <figure
+              class="story-panel is-active"
+              id="panel-before"
+              role="tabpanel"
+              aria-labelledby="tab-before"
+            >
+              <figcaption class="story-panel-head">
+                <span class="story-badge story-badge-before">Before</span>
+                <div>
+                  <h3>Without GateDock</h3>
+                  <p>
+                    Callers reach internal systems and cloud vendors directly.
+                    Keys, auth, and audit live in too many places.
+                  </p>
+                </div>
+              </figcaption>
+
+              <div class="flow flow-before">
+                <svg
+                  class="flow-tangle"
+                  viewBox="0 0 220 320"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path d="M0 28 C 80 28, 140 28, 220 42" />
+                  <path d="M0 28 C 70 70, 150 120, 220 118" />
+                  <path d="M0 28 C 90 90, 40 210, 220 196" />
+                  <path d="M0 108 C 60 108, 150 42, 220 42" />
+                  <path d="M0 108 C 90 108, 130 118, 220 118" />
+                  <path d="M0 108 C 50 160, 170 250, 220 268" />
+                  <path d="M0 188 C 80 188, 140 118, 220 118" />
+                  <path d="M0 188 C 70 188, 150 196, 220 196" />
+                  <path d="M0 188 C 100 140, 40 42, 220 42" />
+                  <path d="M0 268 C 80 268, 140 196, 220 196" />
+                  <path d="M0 268 C 60 220, 160 268, 220 268" />
+                  <path d="M0 268 C 110 200, 50 118, 220 118" />
+                  <path d="M0 108 C 120 40, 90 268, 220 268" />
+                  <path d="M0 188 C 40 250, 180 70, 220 42" />
+                </svg>
+                <div class="flow-col">
+                  <p class="flow-label">Callers</p>
+                  <div class="node">Internal Users</div>
+                  <div class="node">Internal Scripts</div>
+                  <div class="node">Internal workflows</div>
+                  <div class="node">Enterprise AI</div>
+                </div>
+
+                <div class="flow-col">
+                  <p class="flow-label">Targets</p>
+                  <div class="node-group">
+                    <p class="node-group-title">Internal Systems</p>
+                    <div class="node node-muted">Legacy PHP/SQL</div>
+                    <div class="node node-muted">On-Prem Tools</div>
+                  </div>
+                  <div class="node-group">
+                    <p class="node-group-title">Cloud Services</p>
+                    <div class="node node-muted">Cloud Vendor A</div>
+                    <div class="node node-muted">Cloud Vendor B</div>
+                    <div class="node node-muted">SaaS APIs</div>
+                  </div>
+                </div>
+              </div>
+
+              <ul class="callout-list">
+                <li>Scattered API keys</li>
+                <li>Inconsistent auth</li>
+                <li>No central audit</li>
+                <li>Every caller breaks if a vendor changes</li>
+              </ul>
+            </figure>
+
+            <figure
+              class="story-panel"
+              id="panel-after"
+              role="tabpanel"
+              aria-labelledby="tab-after"
+            >
+              <figcaption class="story-panel-head">
+                <span class="story-badge story-badge-after">After</span>
+                <div>
+                  <h3>With GateDock</h3>
+                  <p>
+                    Every caller enters through one front door. Docked Apps sit
+                    behind the Gateway, including a Vendor Wrapper API for the
+                    cloud services you choose to put behind that boundary.
+                  </p>
+                </div>
+              </figcaption>
+
+              <div class="flow flow-after">
+                <div class="flow-col">
+                  <p class="flow-label">Callers</p>
+                  <div class="node">
+                    <strong>Internal Users</strong>
+                    <span>SSO</span>
+                  </div>
+                  <div class="node">
+                    <strong>Internal Scripts</strong>
+                    <span>PATs</span>
+                  </div>
+                  <div class="node">
+                    <strong>Internal workflows</strong>
+                    <span>Service Tokens</span>
+                  </div>
+                  <div class="node">
+                    <strong>Enterprise AI</strong>
+                    <span>MCP / Scoped Tokens</span>
+                  </div>
+                </div>
+
+                <div class="flow-join" aria-hidden="true"></div>
+
+                <div class="flow-col flow-hub-col">
+                  <p class="flow-label">Front door</p>
+                  <div class="hub">
+                    <strong>GateDock</strong>
+                    <span>Console + Gateway</span>
+                    <span class="hub-meta"
+                      >SSO · Fine-Grained RBAC · Central Audit Log</span
+                    >
+                  </div>
+                </div>
+
+                <div class="flow-join" aria-hidden="true"></div>
+
+                <div class="flow-col">
+                  <p class="flow-label">Docked Apps</p>
+                  <div class="node node-app">
+                    <strong>New tool</strong>
+                    <span>UI Mode: mounted</span>
+                  </div>
+                  <div class="node node-app">
+                    <strong>Legacy app</strong>
+                    <span>UI Mode: server-rendered</span>
+                  </div>
+                  <div class="node node-app node-wrapper">
+                    <strong>Vendor Wrapper API</strong>
+                    <span>UI Mode: api-only</span>
+                    <code>/apps/telecom/api/...</code>
+                  </div>
+                </div>
+
+                <div class="flow-join" aria-hidden="true"></div>
+
+                <div class="flow-col">
+                  <p class="flow-label">Behind the apps</p>
+                  <div class="node-group">
+                    <p class="node-group-title">Internal Systems</p>
+                    <div class="node node-muted">Legacy PHP/SQL</div>
+                    <div class="node node-muted">On-Prem Tools</div>
+                  </div>
+                  <div class="node-group">
+                    <p class="node-group-title">Cloud Services</p>
+                    <div class="vendor-swap">
+                      <div class="node node-vendor-old">
+                        <strong>Cloud Vendor A</strong>
+                        <span>Previous vendor</span>
+                      </div>
+                      <div class="swap-arrow" aria-hidden="true">↓ swap</div>
+                      <div class="node node-vendor-new">
+                        <strong>Cloud Vendor B</strong>
+                        <span>same GateDock API</span>
+                      </div>
+                    </div>
+                    <div class="node node-muted">SaaS APIs</div>
+                  </div>
+                </div>
+              </div>
+
+              <p class="swap-caption">
+                Swap the cloud vendor underneath—people, scripts, workflows,
+                and AI agents keep calling the exact same GateDock API.
+              </p>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="api-first" class="section api-first">
+        <div class="container">
+          <div class="section-heading api-first-heading">
+            <h2>Legacy as-is. API-first going forward.</h2>
+            <p>
+              You don't have to rewrite old tools to bring them under GateDock.
+              Legacy web apps dock as-is—no API required—and immediately
+              inherit SSO, access control, and central audit logging.
+            </p>
+          </div>
+          <p class="api-first-copy">
+            For everything new, build the action as an API first and put a
+            clean web UI on top for everyday lookups and one-off changes. When
+            you need bulk updates or ongoing automation, the exact same API is
+            already waiting.
+          </p>
+          <article class="card api-first-callout">
+            <h3>If you can click it, you can script it.</h3>
+            <p>
+              Every user with web UI access gets API access under the exact
+              same permissions and audit log. Why click through 1,000 screens
+              when an admin—or an AI assistant—can write a 10-line PowerShell
+              script to do the same job? Power users would reverse-engineer it
+              from browser DevTools anyway; GateDock makes it official, scoped,
+              and audited.
+            </p>
+          </article>
         </div>
       </section>
 
@@ -707,6 +1009,28 @@
         nav.querySelectorAll("a").forEach(function (link) {
           link.addEventListener("click", function () {
             setOpen(false);
+          });
+        });
+      })();
+
+      (function () {
+        var tabs = document.querySelectorAll(".story-tab");
+        var panels = document.querySelectorAll(".story-panel");
+        if (!tabs.length || !panels.length) return;
+
+        function activate(id) {
+          tabs.forEach(function (tab) {
+            var selected = tab.getAttribute("aria-controls") === id;
+            tab.setAttribute("aria-selected", selected ? "true" : "false");
+          });
+          panels.forEach(function (panel) {
+            panel.classList.toggle("is-active", panel.id === id);
+          });
+        }
+
+        tabs.forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            activate(tab.getAttribute("aria-controls"));
           });
         });
       })();
