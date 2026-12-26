@@ -106,10 +106,6 @@ button:focus-visible,
   outline-color: var(--sky-700);
 }
 
-.why .story-tab[aria-selected="true"]:focus-visible {
-  outline-color: #7dd3fc;
-}
-
 .container {
   width: min(100% - 2.5rem, var(--container));
   margin-inline: auto;
