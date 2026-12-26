@@ -231,6 +231,37 @@
             <strong>so you own the auth, the audit trail, and the exit door.</strong>
           </p>
 
+          <article class="card why-logic">
+            <p class="section-kicker">Business-logic APIs</p>
+            <h3>Compose backends. Enforce your own rules.</h3>
+            <p>
+              Docked Apps can be more than thin pass-through wrappers. Build
+              business-logic APIs that call several backend APIs together and
+              apply domain rules the vendors do not offer.
+            </p>
+            <p class="why-example">
+              <strong>Example:</strong> A local IT admin can reset a mailbox
+              passcode from a script or a web UI — but only if that mailbox
+              belongs to her org. Your Docked App and GateDock’s scoped
+              permissions enforce that check, even when the underlying vendor
+              has no org-scoped delegation.
+            </p>
+            <div class="why-surfaces">
+              <div>
+                <strong>Script the API</strong>
+                <span>Power users automate the same actions.</span>
+              </div>
+              <div>
+                <strong>Use a web UI</strong>
+                <span>One-off changes and exploration stay easy.</span>
+              </div>
+            </div>
+            <p class="why-surfaces-note">
+              Both surfaces flow through the same SSO and token auth,
+              fine-grained permissions, and central audit log.
+            </p>
+          </article>
+
           <div class="story-diagram">
             <div
               class="story-tabs"
