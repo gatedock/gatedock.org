@@ -173,7 +173,6 @@ code {
   overflow: hidden;
   color: var(--white);
   background: #1b3a5a;
-  border-bottom: 1px solid var(--slate-200);
 }
 
 .hero-media,
@@ -375,8 +374,31 @@ code {
 }
 
 .why {
+  position: relative;
+  isolation: isolate;
   background: var(--slate-50);
   border-bottom: 1px solid var(--slate-200);
+}
+
+.why::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 17.5rem;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(
+    180deg,
+    #9ec6de 0%,
+    #c5dced 18%,
+    #e4f0f7 42%,
+    rgba(248, 250, 252, 0) 100%
+  );
+}
+
+.why > .container {
+  position: relative;
+  z-index: 1;
 }
 
 .section-kicker {
@@ -390,6 +412,10 @@ code {
 
 .why-heading {
   max-width: 44rem;
+}
+
+.why-heading p {
+  color: var(--slate-700);
 }
 
 .why-grid {
@@ -1108,6 +1134,10 @@ code {
 
   .section {
     padding: 3.5rem 0;
+  }
+
+  .why::before {
+    height: 15.5rem;
   }
 
   .diagram {
