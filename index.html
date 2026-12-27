@@ -191,9 +191,10 @@
             <p class="section-kicker">For IT teams</p>
             <h2>Why GateDock</h2>
             <p>
-              Most IT organizations run a mix of internal systems and external
-              cloud services. The pain shows up when people, scripts,
-              workflows, and AI agents each wire directly into those services.
+              Most IT organizations support a mix of homegrown web apps,
+              microservice APIs, and cloud services. The pain shows up when
+              people, scripts, workflows, and AI agents each wire directly
+              into them.
             </p>
           </div>
 
@@ -214,23 +215,24 @@
               </p>
             </article>
             <article class="card">
-              <h3>Missing vendor RBAC &amp; admin seat costs</h3>
+              <h3>Missing vendor RBAC</h3>
               <p>
-                Many cloud APIs only offer coarse admin keys. A thin Docked App
-                wrapper behind GateDock lets you delegate narrow, audited
-                actions safely. The vendor’s master key and admin console stay
-                with the few people who already hold them.
+                Many cloud APIs don't offer granular enough access control.
+                Routing requests through a small Docked App in GateDock allows
+                you to delegate narrow, audited actions safely. The vendor’s
+                admin keys and console stay with the few people who already
+                hold them.
               </p>
             </article>
           </div>
 
           <p class="why-close">
-            Wrap cloud service APIs where you want narrow delegation, one audit
-            trail, or a clean demarcation point —
+            Wrap cloud service APIs when you need fine-grained access control,
+            a reliable audit log, and a clean demarcation point —
             <strong>so you own the auth, the audit trail, and the exit door.</strong>
-            Handle vendor API deprecations, breaking version changes, or full
-            provider swaps in one place, without finding and rewriting every
-            downstream script.
+            Handle vendor API deprecations and breaking version changes—or even
+            replace whole service providers—in one place, without finding and
+            rewriting every downstream script.
           </p>
 
           <article class="card why-logic">
@@ -241,13 +243,27 @@
               rules in one place.
             </p>
             <p class="why-example">
-              <strong>Example:</strong> A local IT admin can reset a mailbox
+              <strong>Example:</strong> A local IT admin can reset a voicemail
               passcode only if that mailbox belongs to their org—even when the
               underlying vendor has no concept of org-scoped delegation—and
-              automatically trigger an email to the phone number's owner so
-              they're aware of the change.
+              automatically trigger an email to the phone number's owner
+              notifying them of the change.
             </p>
           </article>
+
+        </div>
+      </section>
+
+      <section id="architecture" class="section architecture">
+        <div class="container">
+          <div class="section-heading">
+            <h2>Architecture</h2>
+            <p>
+              Browsers and scripts enter through GateDock. The web console and
+              API gateway handle SSO, access control, routing, and audit logging —
+              then proxy requests to each Docked App accordingly.
+            </p>
+          </div>
 
           <div class="story-diagram">
             <div
@@ -282,6 +298,7 @@
               id="panel-before"
               role="tabpanel"
               aria-labelledby="tab-before"
+              aria-hidden="false"
             >
               <figcaption class="story-panel-head">
                 <span class="story-badge story-badge-before">Before</span>
@@ -294,59 +311,60 @@
                 </div>
               </figcaption>
 
+              <div class="flow-scroll-wrap">
+                <p class="flow-scroll-hint">Swipe horizontally to explore →</p>
+                <div class="flow-scroll">
               <div class="flow flow-before">
                 <svg
                   class="flow-tangle"
-                  viewBox="0 0 220 320"
-                  preserveAspectRatio="none"
                   aria-hidden="true"
                   xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path d="M0 28 C 80 28, 140 28, 220 42" />
-                  <path d="M0 28 C 70 70, 150 120, 220 118" />
-                  <path d="M0 28 C 90 90, 40 210, 220 196" />
-                  <path d="M0 108 C 60 108, 150 42, 220 42" />
-                  <path d="M0 108 C 90 108, 130 118, 220 118" />
-                  <path d="M0 108 C 50 160, 170 250, 220 268" />
-                  <path d="M0 188 C 80 188, 140 118, 220 118" />
-                  <path d="M0 188 C 70 188, 150 196, 220 196" />
-                  <path d="M0 188 C 100 140, 40 42, 220 42" />
-                  <path d="M0 268 C 80 268, 140 196, 220 196" />
-                  <path d="M0 268 C 60 220, 160 268, 220 268" />
-                  <path d="M0 268 C 110 200, 50 118, 220 118" />
-                  <path d="M0 108 C 120 40, 90 268, 220 268" />
-                  <path d="M0 188 C 40 250, 180 70, 220 42" />
-                </svg>
+                ></svg>
                 <div class="flow-col">
                   <p class="flow-label">Callers</p>
-                  <div class="node">Internal Users</div>
-                  <div class="node">Internal Scripts</div>
-                  <div class="node">Internal workflows</div>
-                  <div class="node">Enterprise AI</div>
+                  <div class="node node-caller node-caller-users" data-caller="users">
+                    Internal Web Users
+                  </div>
+                  <div class="node node-caller node-caller-scripts" data-caller="scripts">
+                    Scripts &amp; Workflows
+                  </div>
+                  <div class="node node-caller node-caller-ai" data-caller="ai">
+                    Enterprise AI
+                  </div>
                 </div>
 
                 <div class="flow-col">
                   <p class="flow-label">Targets</p>
                   <div class="node-group">
                     <p class="node-group-title">Internal Systems</p>
-                    <div class="node node-muted">Legacy PHP/SQL</div>
-                    <div class="node node-muted">On-Prem Tools</div>
+                    <div class="node node-muted" data-target="homegrown">Homegrown Web App</div>
+                    <div class="node node-muted" data-target="onprem">On-Prem Scripts</div>
                   </div>
                   <div class="node-group">
                     <p class="node-group-title">Cloud Services</p>
-                    <div class="node node-muted">Cloud Vendor A</div>
-                    <div class="node node-muted">Cloud Vendor B</div>
-                    <div class="node node-muted">SaaS APIs</div>
+                    <div class="node node-muted" data-target="vendor-a" data-target-group="cloud">
+                      Cloud Vendor A
+                    </div>
+                    <div class="node node-muted" data-target="vendor-b" data-target-group="cloud">
+                      Cloud Vendor B
+                    </div>
+                    <div class="node node-muted" data-target="saas" data-target-group="cloud">
+                      SaaS APIs
+                    </div>
                   </div>
                 </div>
               </div>
+                </div>
+              </div>
 
-              <ul class="callout-list">
-                <li>Scattered API keys</li>
-                <li>Inconsistent auth</li>
-                <li>No central audit</li>
-                <li>Every caller breaks if a vendor changes</li>
-              </ul>
+              <div class="callout-group">
+                <p class="callout-heading callout-heading-limitations">Limitations</p>
+                <ul class="callout-list callout-list-limitations">
+                  <li>Scattered API keys</li>
+                  <li>No central audit</li>
+                  <li>Every script breaks when a vendor changes</li>
+                </ul>
+              </div>
             </figure>
 
             <figure
@@ -354,6 +372,7 @@
               id="panel-after"
               role="tabpanel"
               aria-labelledby="tab-after"
+              aria-hidden="true"
             >
               <figcaption class="story-panel-head">
                 <span class="story-badge story-badge-after">After</span>
@@ -367,37 +386,75 @@
                 </div>
               </figcaption>
 
+              <div class="flow-scroll-wrap">
+                <p class="flow-scroll-hint">Swipe horizontally to explore →</p>
+                <div class="flow-scroll">
               <div class="flow flow-after">
+                <svg
+                  class="flow-fan"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <defs>
+                    <marker
+                      id="after-arrow"
+                      viewBox="0 0 8 8"
+                      refX="7"
+                      refY="4"
+                      markerWidth="6"
+                      markerHeight="6"
+                      orient="auto"
+                    >
+                      <path d="M0 0 L8 4 L0 8 Z" fill="#0284c7"></path>
+                    </marker>
+                    <marker
+                      id="after-arrow-green"
+                      viewBox="0 0 8 8"
+                      refX="7"
+                      refY="4"
+                      markerWidth="6"
+                      markerHeight="6"
+                      orient="auto"
+                    >
+                      <path d="M0 0 L8 4 L0 8 Z" fill="#16a34a"></path>
+                    </marker>
+                  </defs>
+                </svg>
                 <div class="flow-col">
                   <p class="flow-label">Callers</p>
-                  <div class="node">
-                    <strong>Internal Users</strong>
+                  <div class="node node-caller node-caller-users" data-caller="users">
+                    <strong>Internal Web Users</strong>
                     <span>SSO</span>
                   </div>
-                  <div class="node">
-                    <strong>Internal Scripts</strong>
-                    <span>PATs</span>
+                  <div class="node node-caller node-caller-scripts" data-caller="scripts">
+                    <strong>Scripts &amp; Workflows</strong>
+                    <span>PATs / Service Tokens</span>
                   </div>
-                  <div class="node">
-                    <strong>Internal workflows</strong>
-                    <span>Service Tokens</span>
-                  </div>
-                  <div class="node">
+                  <div class="node node-caller node-caller-ai" data-caller="ai">
                     <strong>Enterprise AI</strong>
                     <span>MCP / Scoped Tokens</span>
                   </div>
                 </div>
 
-                <div class="flow-join" aria-hidden="true"></div>
+                <div class="flow-join flow-join-fan" aria-hidden="true"></div>
 
                 <div class="flow-col flow-hub-col">
-                  <p class="flow-label">Front door</p>
-                  <div class="hub">
-                    <strong>GateDock</strong>
-                    <span>Console + Gateway</span>
-                    <span class="hub-meta"
-                      >SSO · Fine-Grained RBAC · Central Audit Log</span
-                    >
+                  <p class="flow-label">Gateway</p>
+                  <div class="hub-stack">
+                    <div class="hub">
+                      <strong>GateDock</strong>
+                      <span>Web Console + API Gateway</span>
+                      <span class="hub-meta"
+                        >SSO · Fine-Grained RBAC · Central Audit Log</span
+                      >
+                    </div>
+                    <div class="hub-log">
+                      <span class="hub-log-arrow" aria-hidden="true">↓</span>
+                      <div class="node node-muted hub-log-node">
+                        <strong>Immutable Logging</strong>
+                        <span>External SIEM</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
@@ -405,15 +462,19 @@
 
                 <div class="flow-col">
                   <p class="flow-label">Docked Apps</p>
-                  <div class="node node-app">
-                    <strong>New tool</strong>
+                  <div class="node node-app" data-app="homegrown">
+                    <strong>Homegrown Web App</strong>
                     <span>UI Mode: mounted</span>
                   </div>
-                  <div class="node node-app">
+                  <div class="node node-app" data-app="legacy">
                     <strong>Legacy app</strong>
                     <span>UI Mode: server-rendered</span>
                   </div>
-                  <div class="node node-app node-wrapper">
+                  <div class="node node-app" data-app="domain">
+                    <strong>Domain API</strong>
+                    <span>UI Mode: api-only</span>
+                  </div>
+                  <div class="node node-app node-wrapper" data-app="wrapper">
                     <strong>Vendor Wrapper API</strong>
                     <span>UI Mode: api-only</span>
                     <code>/apps/telecom/api/...</code>
@@ -426,8 +487,9 @@
                   <p class="flow-label">Behind the apps</p>
                   <div class="node-group">
                     <p class="node-group-title">Internal Systems</p>
-                    <div class="node node-muted">Legacy PHP/SQL</div>
-                    <div class="node node-muted">On-Prem Tools</div>
+                    <div class="node node-muted" data-behind="dns">DNS</div>
+                    <div class="node node-muted" data-behind="billing">Billing</div>
+                    <div class="node node-muted" data-behind="cmdb">Inventory / CMDB</div>
                   </div>
                   <div class="node-group">
                     <p class="node-group-title">Cloud Services</p>
@@ -437,19 +499,36 @@
                         <span>Previous vendor</span>
                       </div>
                       <div class="swap-arrow" aria-hidden="true">↓ swap</div>
-                      <div class="node node-vendor-new">
+                      <div class="node node-vendor-new" data-behind="vendor-b">
                         <strong>Cloud Vendor B</strong>
-                        <span>same GateDock API</span>
+                        <span>same GateDock endpoint</span>
                       </div>
                     </div>
-                    <div class="node node-muted">SaaS APIs</div>
+                    <div class="node node-muted" data-behind="saas">SaaS APIs</div>
                   </div>
                 </div>
+              </div>
+                </div>
+              </div>
+
+              <p class="after-legend">
+                <span class="after-legend-swatch" aria-hidden="true"></span>
+                App-to-app calls route back through the Gateway so every request stays authorized and logged.
+              </p>
+
+              <div class="callout-group">
+                <p class="callout-heading callout-heading-solutions">Solutions</p>
+                <ul class="callout-list callout-list-solutions">
+                  <li>Scoped tokens, no scattered keys</li>
+                  <li>Unified SSO &amp; fine-grained RBAC</li>
+                  <li>Central SIEM audit log</li>
+                  <li>Swap vendors without rewriting scripts</li>
+                </ul>
               </div>
 
               <p class="swap-caption">
                 Swap the cloud vendor underneath—people, scripts, workflows,
-                and AI agents keep calling the exact same GateDock API.
+                and AI agents keep calling the exact same endpoint.
               </p>
             </figure>
           </div>
@@ -481,15 +560,17 @@
             For everything new, build the action as an API first and put a
             clean web UI on top for everyday lookups and one-off changes. When
             you need bulk updates or ongoing automation, the exact same API is
-            already waiting.
+            <strong>ready and waiting.</strong>
           </p>
           <article class="card api-first-callout">
             <h3>If you can click it, you can script it.</h3>
             <p>
-              Every user with web UI access gets API access under the exact
-              same permissions and audit log. Why click through 1,000 screens
-              when an admin—or an AI assistant—can write a 10-line PowerShell
-              script to do the same job? Power users would reverse-engineer it
+              Authorized users can create scoped Personal Access Tokens (PATs)
+              for API access—limited to a subset of their own permissions,
+              revocable anytime, and recorded in the exact same audit log. Why
+              click through 1,000 screens
+              when an admin—or an AI assistant—can do it in a few lines of
+              code that run in seconds? Power users would reverse-engineer it
               from browser DevTools anyway; GateDock makes it official, scoped,
               and audited.
             </p>
@@ -532,316 +613,18 @@
         </div>
       </dialog>
 
-      <section id="architecture" class="section architecture">
-        <div class="container">
-          <div class="section-heading">
-            <h2>Architecture</h2>
-            <p>
-              Browsers and scripts enter through GateDock. The web console and
-              API gateway handle SSO, access control, routing, and audit logging —
-              then proxy each Docked App according to its UI Mode.
-            </p>
-          </div>
-
-          <figure class="diagram" aria-label="GateDock architecture diagram">
-            <svg
-              viewBox="0 0 960 420"
-              role="img"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <title>
-                Browsers and Scripts connect to GateDock Console and Gateway,
-                which routes to three Docked Apps: Mounted,
-                Server-Rendered HTML, and API-Only
-              </title>
-              <defs>
-                <marker
-                  id="arrow"
-                  viewBox="0 0 10 10"
-                  refX="9"
-                  refY="5"
-                  markerWidth="7"
-                  markerHeight="7"
-                  orient="auto-start-reverse"
-                >
-                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#94A3B8" />
-                </marker>
-              </defs>
-
-              <!-- Clients -->
-              <rect
-                x="24"
-                y="150"
-                width="180"
-                height="120"
-                rx="12"
-                fill="#F8FAFC"
-                stroke="#E2E8F0"
-                stroke-width="1.5"
-              />
-              <text
-                x="114"
-                y="198"
-                text-anchor="middle"
-                font-family="Inter, system-ui, sans-serif"
-                font-size="15"
-                font-weight="600"
-                fill="#0F172A"
-              >
-                Browsers
-              </text>
-              <text
-                x="114"
-                y="222"
-                text-anchor="middle"
-                font-family="Inter, system-ui, sans-serif"
-                font-size="15"
-                font-weight="600"
-                fill="#0F172A"
-              >
-                &amp; Scripts
-              </text>
-
-              <line
-                x1="204"
-                y1="210"
-                x2="268"
-                y2="210"
-                stroke="#94A3B8"
-                stroke-width="2"
-                marker-end="url(#arrow)"
-              />
-
-              <!-- GateDock -->
-              <rect
-                x="280"
-                y="88"
-                width="260"
-                height="244"
-                rx="14"
-                fill="#0F172A"
-              />
-              <text
-                x="410"
-                y="128"
-                text-anchor="middle"
-                font-family="Inter, system-ui, sans-serif"
-                font-size="16"
-                font-weight="700"
-                fill="#FFFFFF"
-              >
-                GateDock
-              </text>
-              <rect
-                x="304"
-                y="148"
-                width="212"
-                height="56"
-                rx="8"
-                fill="#1E293B"
-              />
-              <text
-                x="410"
-                y="172"
-                text-anchor="middle"
-                font-family="Inter, system-ui, sans-serif"
-                font-size="13"
-                font-weight="600"
-                fill="#FFFFFF"
-              >
-                Console
-              </text>
-              <text
-                x="410"
-                y="190"
-                text-anchor="middle"
-                font-family="Inter, system-ui, sans-serif"
-                font-size="11"
-                fill="#94A3B8"
-              >
-                Live web UI shell
-              </text>
-              <rect
-                x="304"
-                y="216"
-                width="212"
-                height="88"
-                rx="8"
-                fill="#1E293B"
-              />
-              <text
-                x="410"
-                y="242"
-                text-anchor="middle"
-                font-family="Inter, system-ui, sans-serif"
-                font-size="13"
-                font-weight="600"
-                fill="#FFFFFF"
-              >
-                Gateway
-              </text>
-              <text
-                x="410"
-                y="262"
-                text-anchor="middle"
-                font-family="Inter, system-ui, sans-serif"
-                font-size="11"
-                fill="#94A3B8"
-              >
-                SSO · Access Control
-              </text>
-              <text
-                x="410"
-                y="280"
-                text-anchor="middle"
-                font-family="Inter, system-ui, sans-serif"
-                font-size="11"
-                fill="#94A3B8"
-              >
-                Routing · Audit Log
-              </text>
-
-              <line
-                x1="540"
-                y1="160"
-                x2="604"
-                y2="118"
-                stroke="#94A3B8"
-                stroke-width="2"
-                marker-end="url(#arrow)"
-              />
-              <line
-                x1="540"
-                y1="210"
-                x2="604"
-                y2="210"
-                stroke="#94A3B8"
-                stroke-width="2"
-                marker-end="url(#arrow)"
-              />
-              <line
-                x1="540"
-                y1="260"
-                x2="604"
-                y2="302"
-                stroke="#94A3B8"
-                stroke-width="2"
-                marker-end="url(#arrow)"
-              />
-
-              <!-- Docked Apps -->
-              <rect
-                x="616"
-                y="56"
-                width="320"
-                height="72"
-                rx="12"
-                fill="#FFFFFF"
-                stroke="#0EA5E9"
-                stroke-width="1.75"
-              />
-              <text
-                x="776"
-                y="86"
-                text-anchor="middle"
-                font-family="Inter, system-ui, sans-serif"
-                font-size="13"
-                font-weight="600"
-                fill="#0F172A"
-              >
-                Docked App · Mounted
-              </text>
-              <text
-                x="776"
-                y="106"
-                text-anchor="middle"
-                font-family="Inter, system-ui, sans-serif"
-                font-size="11"
-                fill="#64748B"
-              >
-                UI Mode: mounted
-              </text>
-
-              <rect
-                x="616"
-                y="174"
-                width="320"
-                height="72"
-                rx="12"
-                fill="#FFFFFF"
-                stroke="#0EA5E9"
-                stroke-width="1.75"
-              />
-              <text
-                x="776"
-                y="204"
-                text-anchor="middle"
-                font-family="Inter, system-ui, sans-serif"
-                font-size="13"
-                font-weight="600"
-                fill="#0F172A"
-              >
-                Docked App · Server-Rendered
-              </text>
-              <text
-                x="776"
-                y="224"
-                text-anchor="middle"
-                font-family="Inter, system-ui, sans-serif"
-                font-size="11"
-                fill="#64748B"
-              >
-                Any stack · UI Mode: server-rendered
-              </text>
-
-              <rect
-                x="616"
-                y="292"
-                width="320"
-                height="72"
-                rx="12"
-                fill="#FFFFFF"
-                stroke="#0EA5E9"
-                stroke-width="1.75"
-              />
-              <text
-                x="776"
-                y="322"
-                text-anchor="middle"
-                font-family="Inter, system-ui, sans-serif"
-                font-size="13"
-                font-weight="600"
-                fill="#0F172A"
-              >
-                Docked App · API-Only
-              </text>
-              <text
-                x="776"
-                y="342"
-                text-anchor="middle"
-                font-family="Inter, system-ui, sans-serif"
-                font-size="11"
-                fill="#64748B"
-              >
-                Headless APIs · UI Mode: api-only
-              </text>
-            </svg>
-          </figure>
-        </div>
-      </section>
-
       <section id="pillars" class="section pillars">
         <div class="container">
           <div class="section-heading">
             <h2>Core pillars</h2>
             <p>
-              GateDock is built for operators who need a live console — not
-              another ticket portal — and who refuse to rewrite working apps.
+              GateDock is built for operators who need a live web console — not
+              another ticket portal — and who refuse to throw away working apps.
             </p>
           </div>
           <div class="card-grid pillars-grid">
             <article class="card">
-              <h3>Live Console, Not a Ticket Portal</h3>
+              <h3>Live Web Console, Not a Ticket Portal</h3>
               <p>
                 Operators work inside a unified live web UI shell — shared
                 web portal, navigation, and session handling — instead of
@@ -887,7 +670,7 @@
           </div>
           <div class="card-grid glossary-grid">
             <article class="card term-card">
-              <h3>Console</h3>
+              <h3>Web Console</h3>
               <p>
                 The unified live web UI shell — shared web portal, navigation, and
                 session handling — where operators work across Docked Apps.
@@ -904,7 +687,7 @@
               <h3>Docked App</h3>
               <p>
                 A domain backend and optional UI plugged into GateDock — proxied
-                through the Gateway and rendered in the Console according to its
+                through the Gateway and rendered in the Web Console according to its
                 UI Mode.
               </p>
             </article>
@@ -919,7 +702,7 @@
             <article class="card term-card term-card-wide">
               <h3>UI Mode</h3>
               <p>
-                How a Docked App’s interface renders in the Console after being
+                How a Docked App’s interface renders in the Web Console after being
                 proxied through the Gateway:
               </p>
               <ul class="mode-list">
@@ -999,12 +782,6 @@
               rel="noopener noreferrer"
               >github.com/gatedock</a
             >
-            <a
-              class="btn btn-secondary"
-              href="https://github.com/gatedock/gatedock.org"
-              rel="noopener noreferrer"
-              >This website repo</a
-            >
           </div>
         </div>
       </section>
@@ -1022,15 +799,6 @@
         </a>
         <p class="footer-copy">
           An open-source web app portal and API gateway.
-          <a href="https://github.com/gatedock" rel="noopener noreferrer"
-            >GitHub</a
-          >
-          ·
-          <a
-            href="https://github.com/gatedock/gatedock.org"
-            rel="noopener noreferrer"
-            >gatedock.org</a
-          >
         </p>
       </div>
     </footer>
@@ -1094,23 +862,399 @@
       (function () {
         var tabs = document.querySelectorAll(".story-tab");
         var panels = document.querySelectorAll(".story-panel");
-        if (!tabs.length || !panels.length) return;
+        var diagram = document.querySelector(".story-diagram");
+        if (!tabs.length || !panels.length || !diagram) return;
+
+        var manual = false;
+        var activeId = "panel-before";
+        var ticking = false;
 
         function activate(id) {
+          if (id === activeId) {
+            if (id === "panel-before" && window.drawBeforeTangle) {
+              window.requestAnimationFrame(window.drawBeforeTangle);
+            }
+            if (id === "panel-after" && window.drawAfterFan) {
+              window.requestAnimationFrame(window.drawAfterFan);
+            }
+            return;
+          }
+          activeId = id;
           tabs.forEach(function (tab) {
             var selected = tab.getAttribute("aria-controls") === id;
             tab.setAttribute("aria-selected", selected ? "true" : "false");
           });
           panels.forEach(function (panel) {
-            panel.classList.toggle("is-active", panel.id === id);
+            var selected = panel.id === id;
+            panel.classList.toggle("is-active", selected);
+            panel.setAttribute("aria-hidden", selected ? "false" : "true");
           });
+          if (id === "panel-before" && window.drawBeforeTangle) {
+            window.requestAnimationFrame(window.drawBeforeTangle);
+          }
+          if (id === "panel-after" && window.drawAfterFan) {
+            window.requestAnimationFrame(window.drawAfterFan);
+          }
+          if (window.syncFlowScrollHints) {
+            window.requestAnimationFrame(window.syncFlowScrollHints);
+          }
+        }
+
+        function syncFromScroll() {
+          ticking = false;
+          if (manual) return;
+
+          var rect = diagram.getBoundingClientRect();
+          var vh = window.innerHeight || document.documentElement.clientHeight;
+          var afterLine = vh * 0.08;
+          var beforeLine = vh * 0.12;
+
+          if (activeId !== "panel-after" && rect.top <= afterLine) {
+            activate("panel-after");
+          } else if (activeId !== "panel-before" && rect.top >= beforeLine) {
+            activate("panel-before");
+          }
+        }
+
+        function requestSync() {
+          if (ticking) return;
+          ticking = true;
+          window.requestAnimationFrame(syncFromScroll);
         }
 
         tabs.forEach(function (tab) {
           tab.addEventListener("click", function () {
+            manual = true;
             activate(tab.getAttribute("aria-controls"));
           });
         });
+
+        window.addEventListener("scroll", requestSync, { passive: true });
+        window.addEventListener("resize", requestSync);
+        syncFromScroll();
+      })();
+
+      (function () {
+        var wraps = document.querySelectorAll(".flow-scroll-wrap");
+        if (!wraps.length) return;
+
+        function syncHints() {
+          wraps.forEach(function (wrap) {
+            var scroller = wrap.querySelector(".flow-scroll");
+            if (!scroller) return;
+            wrap.classList.toggle(
+              "is-overflowing",
+              scroller.scrollWidth > scroller.clientWidth + 1
+            );
+          });
+        }
+
+        window.syncFlowScrollHints = syncHints;
+        syncHints();
+        window.addEventListener("resize", syncHints);
+        if ("ResizeObserver" in window) {
+          var observer = new ResizeObserver(syncHints);
+          wraps.forEach(function (wrap) {
+            observer.observe(wrap);
+            var scroller = wrap.querySelector(".flow-scroll");
+            if (scroller) observer.observe(scroller);
+          });
+        }
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(syncHints);
+        }
+      })();
+
+      (function () {
+        var flow = document.querySelector(".flow-before");
+        var svg = flow && flow.querySelector(".flow-tangle");
+        if (!flow || !svg) return;
+
+        var connections = [
+          { caller: "users", targets: "all" },
+          { caller: "scripts", targets: "all" },
+          { caller: "ai", targets: "cloud" },
+        ];
+
+        function drawBeforeTangle() {
+          var panel = flow.closest(".story-panel");
+          if (!flow.offsetParent || (panel && !panel.classList.contains("is-active"))) {
+            svg.innerHTML = "";
+            return;
+          }
+
+          var flowRect = flow.getBoundingClientRect();
+          var width = flow.scrollWidth;
+          var height = flow.scrollHeight;
+          if (!width || !height) return;
+
+          svg.setAttribute("viewBox", "0 0 " + width + " " + height);
+          svg.setAttribute("width", String(width));
+          svg.setAttribute("height", String(height));
+
+          var callers = {};
+          flow.querySelectorAll("[data-caller]").forEach(function (node) {
+            callers[node.getAttribute("data-caller")] = node;
+          });
+          var targets = Array.prototype.slice.call(
+            flow.querySelectorAll("[data-target]")
+          );
+
+          var paths = [];
+          connections.forEach(function (connection) {
+            var caller = callers[connection.caller];
+            if (!caller) return;
+            var callerRect = caller.getBoundingClientRect();
+            var x1 = callerRect.right - flowRect.left;
+            var y1 = callerRect.top + callerRect.height / 2 - flowRect.top;
+
+            targets.forEach(function (target) {
+              if (
+                connection.targets === "cloud" &&
+                target.getAttribute("data-target-group") !== "cloud"
+              ) {
+                return;
+              }
+              var targetRect = target.getBoundingClientRect();
+              var x2 = targetRect.left - flowRect.left;
+              var y2 = targetRect.top + targetRect.height / 2 - flowRect.top;
+              var dx = Math.max(36, (x2 - x1) * 0.45);
+              paths.push(
+                '<path class="flow-tangle-' +
+                  connection.caller +
+                  '" d="M' +
+                  x1.toFixed(1) +
+                  " " +
+                  y1.toFixed(1) +
+                  " C" +
+                  (x1 + dx).toFixed(1) +
+                  " " +
+                  y1.toFixed(1) +
+                  ", " +
+                  (x2 - dx).toFixed(1) +
+                  " " +
+                  y2.toFixed(1) +
+                  ", " +
+                  x2.toFixed(1) +
+                  " " +
+                  y2.toFixed(1) +
+                  '" />'
+              );
+            });
+          });
+
+          svg.innerHTML = paths.join("");
+        }
+
+        window.drawBeforeTangle = drawBeforeTangle;
+        drawBeforeTangle();
+        window.addEventListener("resize", drawBeforeTangle);
+        if ("ResizeObserver" in window) {
+          new ResizeObserver(drawBeforeTangle).observe(flow);
+        }
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(drawBeforeTangle);
+        }
+      })();
+
+      (function () {
+        var flow = document.querySelector(".flow-after");
+        var svg = flow && flow.querySelector(".flow-fan");
+        var hub = flow && flow.querySelector(".hub");
+        if (!flow || !svg || !hub) return;
+
+        var callers = ["users", "scripts", "ai"];
+
+        function clearAfterPaths() {
+          svg.querySelectorAll("path.flow-tangle-users, path.flow-tangle-scripts, path.flow-tangle-ai, path.flow-after-link, path.flow-after-app").forEach(function (path) {
+            path.remove();
+          });
+        }
+
+        function box(el, flowRect) {
+          var rect = el.getBoundingClientRect();
+          return {
+            left: rect.left - flowRect.left,
+            right: rect.right - flowRect.left,
+            top: rect.top - flowRect.top,
+            bottom: rect.bottom - flowRect.top,
+            midY: rect.top + rect.height / 2 - flowRect.top,
+          };
+        }
+
+        function curve(x1, y1, x2, y2, className, arrow) {
+          var dx = Math.max(22, Math.abs(x2 - x1) * 0.5);
+          return (
+            '<path class="' +
+            className +
+            '"' +
+            (arrow ? ' marker-end="url(#after-arrow)"' : "") +
+            ' d="M' +
+            x1.toFixed(1) +
+            " " +
+            y1.toFixed(1) +
+            " C" +
+            (x1 + dx).toFixed(1) +
+            " " +
+            y1.toFixed(1) +
+            ", " +
+            (x2 - dx).toFixed(1) +
+            " " +
+            y2.toFixed(1) +
+            ", " +
+            x2.toFixed(1) +
+            " " +
+            y2.toFixed(1) +
+            '" />'
+          );
+        }
+
+        function drawAfterFan() {
+          var panel = flow.closest(".story-panel");
+          if (!flow.offsetParent || (panel && !panel.classList.contains("is-active"))) {
+            clearAfterPaths();
+            return;
+          }
+
+          var flowRect = flow.getBoundingClientRect();
+          var width = flow.scrollWidth;
+          var height = flow.scrollHeight;
+          if (!width || !height) return;
+
+          svg.setAttribute("viewBox", "0 0 " + width + " " + height);
+          svg.setAttribute("width", String(width));
+          svg.setAttribute("height", String(height));
+
+          var hubBox = box(hub, flowRect);
+          var spread = Math.min(12, Math.max(8, hub.getBoundingClientRect().height * 0.12));
+          var ends = [hubBox.midY - spread, hubBox.midY, hubBox.midY + spread];
+          var paths = [];
+
+          callers.forEach(function (callerId, index) {
+            var caller = flow.querySelector('[data-caller="' + callerId + '"]');
+            if (!caller) return;
+            var callerBox = box(caller, flowRect);
+            paths.push(curve(callerBox.right, callerBox.midY, hubBox.left, ends[index], "flow-tangle-" + callerId, false));
+          });
+
+          var apps = {
+            homegrown: flow.querySelector('[data-app="homegrown"]'),
+            legacy: flow.querySelector('[data-app="legacy"]'),
+            domain: flow.querySelector('[data-app="domain"]'),
+            wrapper: flow.querySelector('[data-app="wrapper"]'),
+          };
+          var behind = {
+            dns: flow.querySelector('[data-behind="dns"]'),
+            billing: flow.querySelector('[data-behind="billing"]'),
+            cmdb: flow.querySelector('[data-behind="cmdb"]'),
+            vendorB: flow.querySelector('[data-behind="vendor-b"]'),
+            saas: flow.querySelector('[data-behind="saas"]'),
+          };
+          if (!apps.homegrown || !apps.legacy || !apps.domain || !apps.wrapper) {
+            clearAfterPaths();
+            return;
+          }
+
+          var appBoxes = {
+            homegrown: box(apps.homegrown, flowRect),
+            legacy: box(apps.legacy, flowRect),
+            domain: box(apps.domain, flowRect),
+            wrapper: box(apps.wrapper, flowRect),
+          };
+          var appIds = ["homegrown", "legacy", "domain", "wrapper"];
+
+          appIds.forEach(function (appId, index) {
+            var appBox = appBoxes[appId];
+            var startY = hubBox.midY + (index - (appIds.length - 1) / 2) * spread;
+            paths.push(curve(hubBox.right, startY, appBox.left, appBox.midY, "flow-after-link", true));
+          });
+
+          var gap = Math.max(28, appBoxes.homegrown.left - hubBox.right);
+          var topLane = Math.min(hubBox.top, appBoxes.homegrown.top) - 18;
+          var hubInX = hubBox.right - 16;
+          paths.push(
+            '<path class="flow-after-app" marker-end="url(#after-arrow-green)" d="M' +
+              appBoxes.homegrown.left.toFixed(1) +
+              " " +
+              (appBoxes.homegrown.top + 10).toFixed(1) +
+              " C" +
+              (appBoxes.homegrown.left - gap * 0.5).toFixed(1) +
+              " " +
+              topLane.toFixed(1) +
+              ", " +
+              hubInX.toFixed(1) +
+              " " +
+              topLane.toFixed(1) +
+              ", " +
+              hubInX.toFixed(1) +
+              " " +
+              hubBox.top.toFixed(1) +
+              '" />'
+          );
+          paths.push(
+            '<path class="flow-after-app" marker-end="url(#after-arrow-green)" d="M' +
+              hubBox.right.toFixed(1) +
+              " " +
+              (hubBox.midY - 8).toFixed(1) +
+              " C" +
+              (hubBox.right + gap * 0.48).toFixed(1) +
+              " " +
+              (hubBox.midY - 22).toFixed(1) +
+              ", " +
+              (appBoxes.domain.left - gap * 0.32).toFixed(1) +
+              " " +
+              (appBoxes.domain.top + 2).toFixed(1) +
+              ", " +
+              appBoxes.domain.left.toFixed(1) +
+              " " +
+              (appBoxes.domain.top + 10).toFixed(1) +
+              '" />'
+          );
+
+          function link(fromBox, toEl) {
+            if (!toEl) return;
+            var toBox = box(toEl, flowRect);
+            var gapX = fromBox.right + Math.max(16, (toBox.left - fromBox.right) * 0.55);
+            paths.push(
+              '<path class="flow-after-link" marker-end="url(#after-arrow)" d="M' +
+                fromBox.right.toFixed(1) +
+                " " +
+                fromBox.midY.toFixed(1) +
+                " C" +
+                gapX.toFixed(1) +
+                " " +
+                fromBox.midY.toFixed(1) +
+                ", " +
+                gapX.toFixed(1) +
+                " " +
+                toBox.midY.toFixed(1) +
+                ", " +
+                toBox.left.toFixed(1) +
+                " " +
+                toBox.midY.toFixed(1) +
+                '" />'
+            );
+          }
+
+          link(appBoxes.legacy, behind.dns);
+          link(appBoxes.domain, behind.billing);
+          link(appBoxes.domain, behind.cmdb);
+          link(appBoxes.wrapper, behind.vendorB);
+          link(appBoxes.wrapper, behind.saas);
+
+          clearAfterPaths();
+          svg.insertAdjacentHTML("beforeend", paths.join(""));
+        }
+
+        window.drawAfterFan = drawAfterFan;
+        drawAfterFan();
+        window.addEventListener("resize", drawAfterFan);
+        if ("ResizeObserver" in window) {
+          new ResizeObserver(drawAfterFan).observe(flow);
+        }
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(drawAfterFan);
+        }
       })();
 
       (function () {
