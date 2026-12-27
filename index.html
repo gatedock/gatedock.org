@@ -77,7 +77,7 @@
           <a href="#why">Why GateDock</a>
           <a href="#architecture">Architecture</a>
           <a href="#compare">Compare</a>
-          <a href="#glossary">Glossary</a>
+          <a href="#concepts">Concepts</a>
           <a href="#app-discovery">App Discovery</a>
           <a
             class="nav-github"
@@ -734,15 +734,15 @@
         </div>
       </section>
 
-      <section id="glossary" class="section glossary">
+      <section id="concepts" class="section concepts">
         <div class="container">
           <div class="section-heading">
-            <h2>Glossary</h2>
+            <h2>Core Concepts</h2>
             <p>
-              Know these five terms and the rest of GateDock makes sense.
+              Know these concepts and the rest of GateDock makes sense.
             </p>
           </div>
-          <div class="card-grid glossary-grid">
+          <div class="card-grid concepts-grid">
             <article class="card term-card">
               <h3>Web Console</h3>
               <p>
@@ -793,6 +793,29 @@
                 <li>
                   <code>api-only</code> — headless APIs for scripts &amp;
                   automation
+                </li>
+              </ul>
+            </article>
+            <article class="card term-card term-card-wide">
+              <h3>Trust Model</h3>
+              <p>
+                Docked Apps are trusted, vetted internal apps with clear
+                boundaries between browser UI and backend services:
+              </p>
+              <ul class="mode-list">
+                <li>
+                  <strong>Frontend (browser UI)</strong> — mounted React apps
+                  and same-origin iframes run in the signed-in user's browser
+                  session, so client-side actions and browser calls to other
+                  Docked Apps stay bounded by the current user's permissions.
+                </li>
+                <li>
+                  <strong>Backend (server-to-server)</strong> — backends never
+                  see the user's raw session cookie or PAT. Cross-app backend
+                  calls route through the Gateway using user-scoped
+                  on-behalf-of tokens (avoiding confused-deputy escalation) or
+                  tightly scoped service tokens for explicit system-level
+                  actions, all linked in the central audit log.
                 </li>
               </ul>
             </article>
