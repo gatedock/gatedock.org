@@ -810,12 +810,13 @@
                   Docked Apps stay bounded by the current user's permissions.
                 </li>
                 <li>
-                  <strong>Backend (server-to-server)</strong> — backends never
-                  see the user's raw session cookie or PAT. Cross-app backend
-                  calls route through the Gateway using user-scoped
-                  on-behalf-of tokens (avoiding confused-deputy escalation) or
-                  tightly scoped service tokens for explicit system-level
-                  actions, all linked in the central audit log.
+                  <strong>Backend (app-to-app)</strong> — backends never see
+                  the user's raw session cookie or PAT. User-initiated
+                  app-to-app calls route through the Gateway using delegated
+                  on-behalf-of tokens (keeping calls within the user's
+                  permissions), while non-user workflows use tightly scoped
+                  service account tokens created for that workflow—all linked
+                  in the central audit log.
                 </li>
               </ul>
             </article>
