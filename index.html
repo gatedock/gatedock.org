@@ -845,11 +845,12 @@
                 <p class="protocol-step-kicker">Step 1</p>
                 <h3>Expose a metadata endpoint</h3>
                 <p>
-                  Your Docked App serves a JSON metadata endpoint. A minimal
+                  Your Docked App serves JSON at
+                  <code>/.well-known/gatedock/metadata.json</code>. A minimal
                   app manifest only requires a <code>name</code>—routes under
                   its <code>app-id</code> automatically proxy to the app’s URL,
                   with sensible defaults you can override by adding optional
-                  metadata and sub-endpoints as needed.
+                  metadata as needed.
                 </p>
               </li>
               <li class="card protocol-step">
@@ -857,15 +858,17 @@
                 <h3>Register the URL in GateDock</h3>
                 <p>
                   An admin pastes the app’s URL into GateDock’s App Inventory.
-                  GateDock pulls <code>nav</code> (menu items, required
+                  GateDock reads <code>navigation</code> (menu items, required
                   permissions, and optional per-Page <code>uiMode</code> falling
                   back to <code>defaultUIMode</code>), <code>permissions</code>
                   (route grants—even a simple slug wildcard—plus custom/dynamic
-                  domain lists), and optional <code>openapi</code> specs. Health
-                  defaults to whether the metadata endpoint responds OK; an
-                  optional <code>health</code> URL can run deeper DB/upstream
-                  checks—if an app goes unhealthy, its sidebar nav links turn
-                  disabled and red.
+                  domain lists), and optional <code>openapi</code> specs. Those
+                  keys can be inline JSON or a path to a static
+                  <code>.json</code> file or a dynamic endpoint. Health defaults
+                  to whether the metadata endpoint responds OK; an optional
+                  <code>health</code> URL can run deeper DB/upstream checks—if
+                  an app goes unhealthy, its sidebar nav links turn disabled
+                  and red.
                 </p>
               </li>
               <li class="card protocol-step">
@@ -920,7 +923,7 @@
                 >
                   <div class="code-panel-header">
                     <span class="code-badge">Illustrative example</span>
-                    <span class="code-meta">GET / · minimal manifest</span>
+                    <span class="code-meta">GET /<wbr />.well-known/<wbr />gatedock/<wbr />metadata.json</span>
                   </div>
                   <pre><code>{
   "name": "Internal Wiki"
@@ -942,7 +945,7 @@
                 >
                   <div class="code-panel-header">
                     <span class="code-badge">Illustrative example</span>
-                    <span class="code-meta">GET / · DNS app metadata</span>
+                    <span class="code-meta">GET /<wbr />.well-known/<wbr />gatedock/<wbr />metadata.json</span>
                   </div>
                   <pre><code>{
   "name": "dns",
@@ -957,13 +960,11 @@
     "bind": "9.18.28",
     "php": "8.3.12"
   },
-  "endpoints": {
-    "nav": "/nav.json",
-    "permissions": "/permissions.json",
-    "health": "/health.json",
-    "openapi": "/openapi.json",
-    "roles": "/roles.json"
-  }
+  "navigation": "nav.json",
+  "permissions": "/api/permissions.php",
+  "roles": "roles.json",
+  "openapi": "/api/openapi.json",
+  "health": "/healthz"
 }</code></pre>
                 </div>
               </div>

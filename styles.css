@@ -1473,9 +1473,11 @@ button:focus-visible,
 }
 
 .code-meta {
+  min-width: 0;
   color: var(--slate-400);
   font-size: 0.8rem;
   font-family: var(--font-mono);
+  overflow-wrap: break-word;
 }
 
 .code-panel pre {
