@@ -367,23 +367,28 @@
               </figcaption>
 
               <div class="flow flow-after">
+                <svg
+                  class="flow-fan"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                ></svg>
                 <div class="flow-col">
                   <p class="flow-label">Callers</p>
-                  <div class="node node-caller node-caller-users">
+                  <div class="node node-caller node-caller-users" data-caller="users">
                     <strong>Internal Web Users</strong>
                     <span>SSO</span>
                   </div>
-                  <div class="node node-caller node-caller-scripts">
+                  <div class="node node-caller node-caller-scripts" data-caller="scripts">
                     <strong>Scripts &amp; Workflows</strong>
                     <span>PATs / Service Tokens</span>
                   </div>
-                  <div class="node node-caller node-caller-ai">
+                  <div class="node node-caller node-caller-ai" data-caller="ai">
                     <strong>Enterprise AI</strong>
                     <span>MCP / Scoped Tokens</span>
                   </div>
                 </div>
 
-                <div class="flow-join" aria-hidden="true"></div>
+                <div class="flow-join flow-join-fan" aria-hidden="true"></div>
 
                 <div class="flow-col flow-hub-col">
                   <p class="flow-label">Gateway</p>
@@ -1114,6 +1119,9 @@
           if (id === "panel-before" && window.drawBeforeTangle) {
             window.requestAnimationFrame(window.drawBeforeTangle);
           }
+          if (id === "panel-after" && window.drawAfterFan) {
+            window.requestAnimationFrame(window.drawAfterFan);
+          }
         }
 
         tabs.forEach(function (tab) {
@@ -1213,6 +1221,83 @@
         }
         if (document.fonts && document.fonts.ready) {
           document.fonts.ready.then(drawBeforeTangle);
+        }
+      })();
+
+      (function () {
+        var flow = document.querySelector(".flow-after");
+        var svg = flow && flow.querySelector(".flow-fan");
+        var hub = flow && flow.querySelector(".hub");
+        if (!flow || !svg || !hub) return;
+
+        var callers = ["users", "scripts", "ai"];
+
+        function stacked() {
+          return window.matchMedia("(max-width: 980px)").matches;
+        }
+
+        function drawAfterFan() {
+          if (stacked() || !flow.offsetParent) {
+            svg.innerHTML = "";
+            return;
+          }
+
+          var flowRect = flow.getBoundingClientRect();
+          if (!flowRect.width || !flowRect.height) return;
+
+          svg.setAttribute("viewBox", "0 0 " + flowRect.width + " " + flowRect.height);
+          svg.setAttribute("width", String(flowRect.width));
+          svg.setAttribute("height", String(flowRect.height));
+
+          var hubRect = hub.getBoundingClientRect();
+          var x2 = hubRect.left - flowRect.left;
+          var hubMid = hubRect.top + hubRect.height / 2 - flowRect.top;
+          var spread = Math.min(12, Math.max(8, hubRect.height * 0.12));
+          var ends = [hubMid - spread, hubMid, hubMid + spread];
+          var paths = [];
+
+          callers.forEach(function (callerId, index) {
+            var caller = flow.querySelector('[data-caller="' + callerId + '"]');
+            if (!caller) return;
+            var callerRect = caller.getBoundingClientRect();
+            var x1 = callerRect.right - flowRect.left;
+            var y1 = callerRect.top + callerRect.height / 2 - flowRect.top;
+            var y2 = ends[index];
+            var dx = Math.max(28, (x2 - x1) * 0.55);
+            paths.push(
+              '<path class="flow-tangle-' +
+                callerId +
+                '" d="M' +
+                x1.toFixed(1) +
+                " " +
+                y1.toFixed(1) +
+                " C" +
+                (x1 + dx).toFixed(1) +
+                " " +
+                y1.toFixed(1) +
+                ", " +
+                (x2 - dx).toFixed(1) +
+                " " +
+                y2.toFixed(1) +
+                ", " +
+                x2.toFixed(1) +
+                " " +
+                y2.toFixed(1) +
+                '" />'
+            );
+          });
+
+          svg.innerHTML = paths.join("");
+        }
+
+        window.drawAfterFan = drawAfterFan;
+        drawAfterFan();
+        window.addEventListener("resize", drawAfterFan);
+        if ("ResizeObserver" in window) {
+          new ResizeObserver(drawAfterFan).observe(flow);
+        }
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(drawAfterFan);
         }
       })();
 

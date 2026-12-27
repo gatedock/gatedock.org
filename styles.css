@@ -712,8 +712,9 @@ button:focus-visible,
 }
 
 .flow-after {
+  position: relative;
   grid-template-columns:
-    minmax(0, 1.05fr) 22px minmax(0, 1.15fr) 22px minmax(0, 1.15fr) 22px
+    minmax(0, 1.05fr) 56px minmax(0, 1.15fr) 22px minmax(0, 1.15fr) 22px
     minmax(0, 1.15fr);
 }
 
@@ -733,7 +734,8 @@ button:focus-visible,
   color: var(--slate-500);
 }
 
-.flow-tangle {
+.flow-tangle,
+.flow-fan {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -743,17 +745,21 @@ button:focus-visible,
   overflow: visible;
 }
 
-.flow-before .flow-col {
+.flow-before .flow-col,
+.flow-after .flow-col {
   position: relative;
   z-index: 1;
 }
 
-.flow-before .node {
+.flow-before .node,
+.flow-after .node,
+.flow-after .hub {
   position: relative;
   z-index: 3;
 }
 
-.flow-tangle path {
+.flow-tangle path,
+.flow-fan path {
   fill: none;
   stroke-width: 1.7;
   stroke-linecap: round;
@@ -905,6 +911,15 @@ button:focus-visible,
     top: 0;
     left: 0;
     right: 0;
+  }
+
+  .flow-join-fan {
+    width: 56px;
+    background: transparent;
+  }
+
+  .flow-join-fan::after {
+    display: none;
   }
 }
 
@@ -1226,6 +1241,10 @@ button:focus-visible,
 
   .flow-after {
     grid-template-columns: 1fr;
+  }
+
+  .flow-fan {
+    display: none;
   }
 
   .flow-join {
