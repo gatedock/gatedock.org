@@ -251,6 +251,20 @@
             </p>
           </article>
 
+        </div>
+      </section>
+
+      <section id="architecture" class="section architecture">
+        <div class="container">
+          <div class="section-heading">
+            <h2>Architecture</h2>
+            <p>
+              Browsers and scripts enter through GateDock. The web console and
+              API gateway handle SSO, access control, routing, and audit logging —
+              then proxy each Docked App according to its UI Mode.
+            </p>
+          </div>
+
           <div class="story-diagram">
             <div
               class="story-tabs"
@@ -372,7 +386,21 @@
                   class="flow-fan"
                   aria-hidden="true"
                   xmlns="http://www.w3.org/2000/svg"
-                ></svg>
+                >
+                  <defs>
+                    <marker
+                      id="after-arrow"
+                      viewBox="0 0 8 8"
+                      refX="7"
+                      refY="4"
+                      markerWidth="6"
+                      markerHeight="6"
+                      orient="auto"
+                    >
+                      <path d="M0 0 L8 4 L0 8 Z" fill="#0284c7"></path>
+                    </marker>
+                  </defs>
+                </svg>
                 <div class="flow-col">
                   <p class="flow-label">Callers</p>
                   <div class="node node-caller node-caller-users" data-caller="users">
@@ -406,15 +434,15 @@
 
                 <div class="flow-col">
                   <p class="flow-label">Docked Apps</p>
-                  <div class="node node-app">
-                    <strong>New tool</strong>
+                  <div class="node node-app" data-app="homegrown">
+                    <strong>Homegrown Web App</strong>
                     <span>UI Mode: mounted</span>
                   </div>
-                  <div class="node node-app">
+                  <div class="node node-app" data-app="legacy">
                     <strong>Legacy app</strong>
                     <span>UI Mode: server-rendered</span>
                   </div>
-                  <div class="node node-app node-wrapper">
+                  <div class="node node-app node-wrapper" data-app="wrapper">
                     <strong>Vendor Wrapper API</strong>
                     <span>UI Mode: api-only</span>
                     <code>/apps/telecom/api/...</code>
@@ -427,8 +455,9 @@
                   <p class="flow-label">Behind the apps</p>
                   <div class="node-group">
                     <p class="node-group-title">Internal Systems</p>
-                    <div class="node node-muted">Homegrown Web App</div>
-                    <div class="node node-muted">On-Prem Scripts</div>
+                    <div class="node node-muted" data-behind="dns">DNS</div>
+                    <div class="node node-muted" data-behind="f5">F5</div>
+                    <div class="node node-muted" data-behind="hypervisor">Hypervisor</div>
                   </div>
                   <div class="node-group">
                     <p class="node-group-title">Cloud Services</p>
@@ -438,12 +467,12 @@
                         <span>Previous vendor</span>
                       </div>
                       <div class="swap-arrow" aria-hidden="true">↓ swap</div>
-                      <div class="node node-vendor-new">
+                      <div class="node node-vendor-new" data-behind="vendor-b">
                         <strong>Cloud Vendor B</strong>
                         <span>same GateDock API</span>
                       </div>
                     </div>
-                    <div class="node node-muted">SaaS APIs</div>
+                    <div class="node node-muted" data-behind="saas">SaaS APIs</div>
                   </div>
                 </div>
               </div>
@@ -544,304 +573,6 @@
           </p>
         </div>
       </dialog>
-
-      <section id="architecture" class="section architecture">
-        <div class="container">
-          <div class="section-heading">
-            <h2>Architecture</h2>
-            <p>
-              Browsers and scripts enter through GateDock. The web console and
-              API gateway handle SSO, access control, routing, and audit logging —
-              then proxy each Docked App according to its UI Mode.
-            </p>
-          </div>
-
-          <figure class="diagram" aria-label="GateDock architecture diagram">
-            <svg
-              viewBox="0 0 960 420"
-              role="img"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <title>
-                Browsers and Scripts connect to GateDock Web Console and API Gateway,
-                which routes to three Docked Apps: Mounted,
-                Server-Rendered HTML, and API-Only
-              </title>
-              <defs>
-                <marker
-                  id="arrow"
-                  viewBox="0 0 10 10"
-                  refX="9"
-                  refY="5"
-                  markerWidth="7"
-                  markerHeight="7"
-                  orient="auto-start-reverse"
-                >
-                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#94A3B8" />
-                </marker>
-              </defs>
-
-              <!-- Clients -->
-              <rect
-                x="24"
-                y="150"
-                width="180"
-                height="120"
-                rx="12"
-                fill="#F8FAFC"
-                stroke="#E2E8F0"
-                stroke-width="1.5"
-              />
-              <text
-                x="114"
-                y="198"
-                text-anchor="middle"
-                font-family="Inter, system-ui, sans-serif"
-                font-size="15"
-                font-weight="600"
-                fill="#0F172A"
-              >
-                Browsers
-              </text>
-              <text
-                x="114"
-                y="222"
-                text-anchor="middle"
-                font-family="Inter, system-ui, sans-serif"
-                font-size="15"
-                font-weight="600"
-                fill="#0F172A"
-              >
-                &amp; Scripts
-              </text>
-
-              <line
-                x1="204"
-                y1="210"
-                x2="268"
-                y2="210"
-                stroke="#94A3B8"
-                stroke-width="2"
-                marker-end="url(#arrow)"
-              />
-
-              <!-- GateDock -->
-              <rect
-                x="280"
-                y="88"
-                width="260"
-                height="244"
-                rx="14"
-                fill="#0F172A"
-              />
-              <text
-                x="410"
-                y="128"
-                text-anchor="middle"
-                font-family="Inter, system-ui, sans-serif"
-                font-size="16"
-                font-weight="700"
-                fill="#FFFFFF"
-              >
-                GateDock
-              </text>
-              <rect
-                x="304"
-                y="148"
-                width="212"
-                height="56"
-                rx="8"
-                fill="#1E293B"
-              />
-              <text
-                x="410"
-                y="172"
-                text-anchor="middle"
-                font-family="Inter, system-ui, sans-serif"
-                font-size="13"
-                font-weight="600"
-                fill="#FFFFFF"
-              >
-                Web Console
-              </text>
-              <text
-                x="410"
-                y="190"
-                text-anchor="middle"
-                font-family="Inter, system-ui, sans-serif"
-                font-size="11"
-                fill="#94A3B8"
-              >
-                Live web UI shell
-              </text>
-              <rect
-                x="304"
-                y="216"
-                width="212"
-                height="88"
-                rx="8"
-                fill="#1E293B"
-              />
-              <text
-                x="410"
-                y="242"
-                text-anchor="middle"
-                font-family="Inter, system-ui, sans-serif"
-                font-size="13"
-                font-weight="600"
-                fill="#FFFFFF"
-              >
-                Gateway
-              </text>
-              <text
-                x="410"
-                y="262"
-                text-anchor="middle"
-                font-family="Inter, system-ui, sans-serif"
-                font-size="11"
-                fill="#94A3B8"
-              >
-                SSO · Access Control
-              </text>
-              <text
-                x="410"
-                y="280"
-                text-anchor="middle"
-                font-family="Inter, system-ui, sans-serif"
-                font-size="11"
-                fill="#94A3B8"
-              >
-                Routing · Audit Log
-              </text>
-
-              <line
-                x1="540"
-                y1="160"
-                x2="604"
-                y2="118"
-                stroke="#94A3B8"
-                stroke-width="2"
-                marker-end="url(#arrow)"
-              />
-              <line
-                x1="540"
-                y1="210"
-                x2="604"
-                y2="210"
-                stroke="#94A3B8"
-                stroke-width="2"
-                marker-end="url(#arrow)"
-              />
-              <line
-                x1="540"
-                y1="260"
-                x2="604"
-                y2="302"
-                stroke="#94A3B8"
-                stroke-width="2"
-                marker-end="url(#arrow)"
-              />
-
-              <!-- Docked Apps -->
-              <rect
-                x="616"
-                y="56"
-                width="320"
-                height="72"
-                rx="12"
-                fill="#FFFFFF"
-                stroke="#0EA5E9"
-                stroke-width="1.75"
-              />
-              <text
-                x="776"
-                y="86"
-                text-anchor="middle"
-                font-family="Inter, system-ui, sans-serif"
-                font-size="13"
-                font-weight="600"
-                fill="#0F172A"
-              >
-                Docked App · Mounted
-              </text>
-              <text
-                x="776"
-                y="106"
-                text-anchor="middle"
-                font-family="Inter, system-ui, sans-serif"
-                font-size="11"
-                fill="#64748B"
-              >
-                UI Mode: mounted
-              </text>
-
-              <rect
-                x="616"
-                y="174"
-                width="320"
-                height="72"
-                rx="12"
-                fill="#FFFFFF"
-                stroke="#0EA5E9"
-                stroke-width="1.75"
-              />
-              <text
-                x="776"
-                y="204"
-                text-anchor="middle"
-                font-family="Inter, system-ui, sans-serif"
-                font-size="13"
-                font-weight="600"
-                fill="#0F172A"
-              >
-                Docked App · Server-Rendered
-              </text>
-              <text
-                x="776"
-                y="224"
-                text-anchor="middle"
-                font-family="Inter, system-ui, sans-serif"
-                font-size="11"
-                fill="#64748B"
-              >
-                Any stack · UI Mode: server-rendered
-              </text>
-
-              <rect
-                x="616"
-                y="292"
-                width="320"
-                height="72"
-                rx="12"
-                fill="#FFFFFF"
-                stroke="#0EA5E9"
-                stroke-width="1.75"
-              />
-              <text
-                x="776"
-                y="322"
-                text-anchor="middle"
-                font-family="Inter, system-ui, sans-serif"
-                font-size="13"
-                font-weight="600"
-                fill="#0F172A"
-              >
-                Docked App · API-Only
-              </text>
-              <text
-                x="776"
-                y="342"
-                text-anchor="middle"
-                font-family="Inter, system-ui, sans-serif"
-                font-size="11"
-                fill="#64748B"
-              >
-                Headless APIs · UI Mode: api-only
-              </text>
-            </svg>
-          </figure>
-        </div>
-      </section>
 
       <section id="pillars" class="section pillars">
         <div class="container">
@@ -1282,10 +1013,52 @@
           return window.matchMedia("(max-width: 980px)").matches;
         }
 
+        function clearAfterPaths() {
+          svg.querySelectorAll("path.flow-tangle-users, path.flow-tangle-scripts, path.flow-tangle-ai, path.flow-after-link").forEach(function (path) {
+            path.remove();
+          });
+        }
+
+        function box(el, flowRect) {
+          var rect = el.getBoundingClientRect();
+          return {
+            left: rect.left - flowRect.left,
+            right: rect.right - flowRect.left,
+            midY: rect.top + rect.height / 2 - flowRect.top,
+          };
+        }
+
+        function curve(x1, y1, x2, y2, className, arrow) {
+          var dx = Math.max(22, Math.abs(x2 - x1) * 0.5);
+          return (
+            '<path class="' +
+            className +
+            '"' +
+            (arrow ? ' marker-end="url(#after-arrow)"' : "") +
+            ' d="M' +
+            x1.toFixed(1) +
+            " " +
+            y1.toFixed(1) +
+            " C" +
+            (x1 + dx).toFixed(1) +
+            " " +
+            y1.toFixed(1) +
+            ", " +
+            (x2 - dx).toFixed(1) +
+            " " +
+            y2.toFixed(1) +
+            ", " +
+            x2.toFixed(1) +
+            " " +
+            y2.toFixed(1) +
+            '" />'
+          );
+        }
+
         function drawAfterFan() {
           var panel = flow.closest(".story-panel");
           if (stacked() || !flow.offsetParent || (panel && !panel.classList.contains("is-active"))) {
-            svg.innerHTML = "";
+            clearAfterPaths();
             return;
           }
 
@@ -1296,45 +1069,101 @@
           svg.setAttribute("width", String(flowRect.width));
           svg.setAttribute("height", String(flowRect.height));
 
-          var hubRect = hub.getBoundingClientRect();
-          var x2 = hubRect.left - flowRect.left;
-          var hubMid = hubRect.top + hubRect.height / 2 - flowRect.top;
-          var spread = Math.min(12, Math.max(8, hubRect.height * 0.12));
-          var ends = [hubMid - spread, hubMid, hubMid + spread];
+          var hubBox = box(hub, flowRect);
+          var spread = Math.min(12, Math.max(8, hub.getBoundingClientRect().height * 0.12));
+          var ends = [hubBox.midY - spread, hubBox.midY, hubBox.midY + spread];
           var paths = [];
 
           callers.forEach(function (callerId, index) {
             var caller = flow.querySelector('[data-caller="' + callerId + '"]');
             if (!caller) return;
-            var callerRect = caller.getBoundingClientRect();
-            var x1 = callerRect.right - flowRect.left;
-            var y1 = callerRect.top + callerRect.height / 2 - flowRect.top;
-            var y2 = ends[index];
-            var dx = Math.max(28, (x2 - x1) * 0.55);
-            paths.push(
-              '<path class="flow-tangle-' +
-                callerId +
-                '" d="M' +
-                x1.toFixed(1) +
-                " " +
-                y1.toFixed(1) +
-                " C" +
-                (x1 + dx).toFixed(1) +
-                " " +
-                y1.toFixed(1) +
-                ", " +
-                (x2 - dx).toFixed(1) +
-                " " +
-                y2.toFixed(1) +
-                ", " +
-                x2.toFixed(1) +
-                " " +
-                y2.toFixed(1) +
-                '" />'
-            );
+            var callerBox = box(caller, flowRect);
+            paths.push(curve(callerBox.right, callerBox.midY, hubBox.left, ends[index], "flow-tangle-" + callerId, false));
           });
 
-          svg.innerHTML = paths.join("");
+          var apps = {
+            homegrown: flow.querySelector('[data-app="homegrown"]'),
+            legacy: flow.querySelector('[data-app="legacy"]'),
+            wrapper: flow.querySelector('[data-app="wrapper"]'),
+          };
+          var behind = {
+            dns: flow.querySelector('[data-behind="dns"]'),
+            f5: flow.querySelector('[data-behind="f5"]'),
+            hypervisor: flow.querySelector('[data-behind="hypervisor"]'),
+            vendorB: flow.querySelector('[data-behind="vendor-b"]'),
+            saas: flow.querySelector('[data-behind="saas"]'),
+          };
+          if (!apps.homegrown || !apps.legacy || !apps.wrapper) {
+            clearAfterPaths();
+            return;
+          }
+
+          var appBoxes = {
+            homegrown: box(apps.homegrown, flowRect),
+            legacy: box(apps.legacy, flowRect),
+            wrapper: box(apps.wrapper, flowRect),
+          };
+
+          ["homegrown", "legacy", "wrapper"].forEach(function (appId, index) {
+            var appBox = appBoxes[appId];
+            var startY = hubBox.midY + (index - 1) * spread;
+            paths.push(curve(hubBox.right, startY, appBox.left, appBox.midY, "flow-after-link", true));
+          });
+
+          var sideX = Math.min(appBoxes.homegrown.left, appBoxes.wrapper.left) - 22;
+          paths.push(
+            '<path class="flow-after-link" marker-end="url(#after-arrow)" d="M' +
+              appBoxes.homegrown.left.toFixed(1) +
+              " " +
+              appBoxes.homegrown.midY.toFixed(1) +
+              " C" +
+              sideX.toFixed(1) +
+              " " +
+              appBoxes.homegrown.midY.toFixed(1) +
+              ", " +
+              sideX.toFixed(1) +
+              " " +
+              appBoxes.wrapper.midY.toFixed(1) +
+              ", " +
+              appBoxes.wrapper.left.toFixed(1) +
+              " " +
+              appBoxes.wrapper.midY.toFixed(1) +
+              '" />'
+          );
+
+          function link(fromBox, toEl) {
+            if (!toEl) return;
+            var toBox = box(toEl, flowRect);
+            var gapX = fromBox.right + Math.max(16, (toBox.left - fromBox.right) * 0.55);
+            paths.push(
+              '<path class="flow-after-link" marker-end="url(#after-arrow)" d="M' +
+                fromBox.right.toFixed(1) +
+                " " +
+                fromBox.midY.toFixed(1) +
+                " C" +
+                gapX.toFixed(1) +
+                " " +
+                fromBox.midY.toFixed(1) +
+                ", " +
+                gapX.toFixed(1) +
+                " " +
+                toBox.midY.toFixed(1) +
+                ", " +
+                toBox.left.toFixed(1) +
+                " " +
+                toBox.midY.toFixed(1) +
+                '" />'
+            );
+          }
+
+          link(appBoxes.homegrown, behind.f5);
+          link(appBoxes.homegrown, behind.hypervisor);
+          link(appBoxes.legacy, behind.dns);
+          link(appBoxes.wrapper, behind.vendorB);
+          link(appBoxes.wrapper, behind.saas);
+
+          clearAfterPaths();
+          svg.insertAdjacentHTML("beforeend", paths.join(""));
         }
 
         window.drawAfterFan = drawAfterFan;

@@ -100,9 +100,9 @@ button:focus-visible,
   outline-color: #7dd3fc;
 }
 
-.why .story-tab:focus-visible,
 .why .card a:focus-visible,
-.why .story-panel a:focus-visible {
+.architecture .story-tab:focus-visible,
+.architecture .story-panel a:focus-visible {
   outline-color: var(--sky-700);
 }
 
@@ -462,7 +462,7 @@ button:focus-visible,
 }
 
 .why-logic {
-  margin: 0 0 2.25rem;
+  margin: 0;
 }
 
 .why-logic h3 {
@@ -722,7 +722,7 @@ button:focus-visible,
 .flow-after {
   position: relative;
   grid-template-columns:
-    minmax(0, 1.05fr) 56px minmax(0, 1.15fr) 22px minmax(0, 1.15fr) 22px
+    minmax(0, 1.05fr) 56px minmax(0, 1.15fr) 52px minmax(0, 1.2fr) 64px
     minmax(0, 1.15fr);
 }
 
@@ -767,11 +767,18 @@ button:focus-visible,
 }
 
 .flow-tangle path,
-.flow-fan path {
+.flow-fan > path {
   fill: none;
   stroke-width: 1.7;
   stroke-linecap: round;
   opacity: 0.72;
+}
+
+.flow-fan .flow-after-link {
+  stroke: #0284c7;
+  stroke-width: 1.55;
+  opacity: 0.78;
+  marker-end: url(#after-arrow);
 }
 
 .flow-tangle-users {
@@ -929,6 +936,14 @@ button:focus-visible,
   .flow-join-fan::after {
     display: none;
   }
+
+  .flow-after .flow-join {
+    background: transparent;
+  }
+
+  .flow-after .flow-join::after {
+    display: none;
+  }
 }
 
 .hub {
@@ -1043,23 +1058,12 @@ button:focus-visible,
 }
 
 .architecture {
-  background: var(--white);
-}
-
-.diagram {
-  margin: 0;
-  padding: 1.5rem;
   background: var(--slate-50);
-  border: 1px solid var(--slate-200);
-  border-radius: var(--radius);
-  overflow-x: auto;
-  box-shadow: var(--shadow-sm);
+  border-bottom: 1px solid var(--slate-200);
 }
 
-.diagram svg {
-  width: 100%;
-  min-width: 680px;
-  height: auto;
+.architecture .section-heading {
+  max-width: 46rem;
 }
 
 .pillars {
@@ -1323,18 +1327,6 @@ button:focus-visible,
     border-bottom: 1px solid var(--slate-200);
   }
 
-  .diagram {
-    position: relative;
-  }
-
-  .diagram::after {
-    content: "Swipe to see full diagram";
-    display: block;
-    margin-top: 0.65rem;
-    font-size: 0.8rem;
-    color: var(--slate-500);
-  }
-
   .site-nav.is-open {
     display: flex;
   }
@@ -1355,10 +1347,6 @@ button:focus-visible,
 
   .section {
     padding: 3.5rem 0;
-  }
-
-  .diagram {
-    padding: 1rem;
   }
 
   .footer-inner {
