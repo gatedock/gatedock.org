@@ -1325,6 +1325,58 @@ button:focus-visible,
   font-size: 0.85em;
 }
 
+.http-method,
+.protocol-heading p code.http-method,
+.code-meta code.http-method {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.12rem 0.42rem;
+  border: 1px solid #86efac;
+  border-radius: 4px;
+  background: #dcfce7;
+  color: #15803d;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+  vertical-align: 0.08em;
+}
+
+.json-inline,
+.protocol-heading p code.json-inline {
+  display: inline-block;
+  padding: 0.14rem 0.42rem;
+  border: 0;
+  border-radius: 4px;
+  background: #1e1e1e;
+  color: #d4d4d4;
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  font-weight: 400;
+  line-height: 1.2;
+  white-space: nowrap;
+  vertical-align: 0.08em;
+}
+
+.json-inline .json-brace {
+  color: #ffd700;
+}
+
+.json-inline .json-key {
+  color: #9cdcfe;
+}
+
+.json-inline .json-punct {
+  color: #d4d4d4;
+}
+
+.json-inline .json-string {
+  color: #ce9178;
+}
+
 .protocol-example .code-note code {
   color: #e2e8f0;
   background: rgba(148, 163, 184, 0.16);
@@ -1473,6 +1525,9 @@ button:focus-visible,
 }
 
 .code-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   min-width: 0;
   color: var(--slate-400);
   font-size: 0.8rem;
