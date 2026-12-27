@@ -845,17 +845,11 @@
                 <p class="protocol-step-kicker">Step 1</p>
                 <h3>Expose a metadata endpoint</h3>
                 <p>
-                  Your Docked App serves a JSON metadata endpoint declaring its
-                  <code>name</code>, <code>version</code>,
-                  <code>defaultUIMode</code>, <code>provides</code> /
-                  <code>requires</code>, optional <code>packages</code> inventory
-                  (so admins can search across the fleet for things like
-                  “who’s still on PHP 7.4?”), and an <code>endpoints</code> map
-                  pointing to its sub-endpoints (<code>nav</code>,
-                  <code>permissions</code>, plus optional <code>health</code>,
-                  <code>openapi</code>, and <code>roles</code>). For simple
-                  static apps, these can just be static <code>.json</code> files
-                  on any web server.
+                  Your Docked App serves a JSON metadata endpoint. A minimal
+                  app manifest only requires a <code>name</code>—routes under
+                  its <code>app-id</code> automatically proxy to the app’s URL,
+                  with sensible defaults you can override by adding optional
+                  metadata and sub-endpoints as needed.
                 </p>
               </li>
               <li class="card protocol-step">
@@ -868,7 +862,7 @@
                   back to <code>defaultUIMode</code>), <code>permissions</code>
                   (route grants—even a simple slug wildcard—plus custom/dynamic
                   domain lists), and optional <code>openapi</code> specs. Health
-                  defaults to whether the metadata endpoint responds OK, or an
+                  defaults to whether the metadata endpoint responds OK; an
                   optional <code>health</code> URL can run deeper DB/upstream
                   checks—if an app goes unhealthy, its sidebar nav links turn
                   disabled and red.
@@ -886,12 +880,71 @@
               </li>
             </ol>
 
-            <div class="code-panel protocol-example">
-              <div class="code-panel-header">
-                <span class="code-badge">Illustrative example</span>
-                <span class="code-meta">GET / · DNS app metadata</span>
+            <div class="protocol-example">
+              <div
+                class="protocol-tabs"
+                role="tablist"
+                aria-label="Manifest example"
+              >
+                <button
+                  class="protocol-tab"
+                  type="button"
+                  role="tab"
+                  id="tab-manifest-simple"
+                  aria-controls="panel-manifest-simple"
+                  aria-selected="true"
+                  tabindex="0"
+                >
+                  Simple
+                </button>
+                <button
+                  class="protocol-tab"
+                  type="button"
+                  role="tab"
+                  id="tab-manifest-advanced"
+                  aria-controls="panel-manifest-advanced"
+                  aria-selected="false"
+                  tabindex="-1"
+                >
+                  Advanced
+                </button>
               </div>
-              <pre><code>{
+
+              <div class="protocol-manifest-panels">
+                <div
+                  class="code-panel protocol-manifest-panel is-active"
+                  id="panel-manifest-simple"
+                  role="tabpanel"
+                  aria-labelledby="tab-manifest-simple"
+                  aria-hidden="false"
+                >
+                  <div class="code-panel-header">
+                    <span class="code-badge">Illustrative example</span>
+                    <span class="code-meta">GET / · minimal manifest</span>
+                  </div>
+                  <pre><code>{
+  "name": "Internal Wiki"
+}</code></pre>
+                  <p class="code-note">
+                    Sensible defaults: <code>server-rendered</code> UI Mode,
+                    <code>/apps/&lt;app-id&gt;/*</code> proxied automatically,
+                    a single default nav item and route grant, and health =
+                    <code>200 OK</code>.
+                  </p>
+                </div>
+
+                <div
+                  class="code-panel protocol-manifest-panel"
+                  id="panel-manifest-advanced"
+                  role="tabpanel"
+                  aria-labelledby="tab-manifest-advanced"
+                  aria-hidden="true"
+                >
+                  <div class="code-panel-header">
+                    <span class="code-badge">Illustrative example</span>
+                    <span class="code-meta">GET / · DNS app metadata</span>
+                  </div>
+                  <pre><code>{
   "name": "dns",
   "version": "1.4.2",
   "defaultUIMode": "server-rendered",
@@ -908,15 +961,20 @@
     "nav": "/nav.json",
     "permissions": "/permissions.json",
     "health": "/health.json",
-    "openapi": "/openapi.json"
+    "openapi": "/openapi.json",
+    "roles": "/roles.json"
   }
 }</code></pre>
-              <p class="code-note">
-                A static Markdown wiki can ship the same contract as plain
-                <code>.json</code> files. Dynamic apps generate these endpoints
-                live. UI Mode values stay <code>mounted</code>,
-                <code>server-rendered</code>, or <code>api-only</code>.
-              </p>
+                  <p class="code-note">
+                    Optional fields override the defaults. A static Markdown
+                    wiki can ship the same contract as plain
+                    <code>.json</code> files. Dynamic apps generate these
+                    endpoints live. UI Mode values stay
+                    <code>mounted</code>, <code>server-rendered</code>, or
+                    <code>api-only</code>.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -1087,6 +1145,61 @@
         window.addEventListener("scroll", requestSync, { passive: true });
         window.addEventListener("resize", requestSync);
         syncFromScroll();
+      })();
+
+      (function () {
+        var tablist = document.querySelector(".protocol-tabs");
+        if (!tablist) return;
+
+        var tabs = Array.prototype.slice.call(
+          tablist.querySelectorAll('[role="tab"]')
+        );
+        var panels = Array.prototype.slice.call(
+          document.querySelectorAll(".protocol-manifest-panel")
+        );
+        if (!tabs.length || !panels.length) return;
+
+        function activate(tab, focusTab) {
+          var panelId = tab.getAttribute("aria-controls");
+          tabs.forEach(function (item) {
+            var selected = item === tab;
+            item.setAttribute("aria-selected", selected ? "true" : "false");
+            item.tabIndex = selected ? 0 : -1;
+          });
+          panels.forEach(function (panel) {
+            var selected = panel.id === panelId;
+            panel.classList.toggle("is-active", selected);
+            panel.setAttribute("aria-hidden", selected ? "false" : "true");
+          });
+          if (focusTab) tab.focus();
+        }
+
+        tabs.forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            activate(tab, false);
+          });
+        });
+
+        tablist.addEventListener("keydown", function (event) {
+          var index = tabs.indexOf(document.activeElement);
+          if (index < 0) return;
+
+          var next = index;
+          if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+            next = (index + 1) % tabs.length;
+          } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+            next = (index - 1 + tabs.length) % tabs.length;
+          } else if (event.key === "Home") {
+            next = 0;
+          } else if (event.key === "End") {
+            next = tabs.length - 1;
+          } else {
+            return;
+          }
+
+          event.preventDefault();
+          activate(tabs[next], true);
+        });
       })();
 
       (function () {
