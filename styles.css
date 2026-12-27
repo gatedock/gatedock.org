@@ -879,8 +879,33 @@ button:focus-visible,
   justify-content: flex-start;
 }
 
-.flow-hub-col .hub {
-  margin-block: auto;
+@media (min-width: 861px) {
+  .flow-before .flow-col {
+    justify-content: center;
+    padding-block: 1.9rem;
+  }
+
+  .flow-before .flow-label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+  }
+}
+
+@media (min-width: 981px) {
+  .flow-after .flow-col {
+    position: relative;
+    justify-content: center;
+    padding-block: 1.9rem;
+  }
+
+  .flow-after .flow-label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+  }
 }
 
 .hub {
@@ -949,12 +974,9 @@ button:focus-visible,
   text-transform: uppercase;
 }
 
-.callout-heading-limitations {
-  color: #b91c1c;
-}
-
+.callout-heading-limitations,
 .callout-heading-solutions {
-  color: #15803d;
+  color: #0f172a;
 }
 
 .callout-list {
