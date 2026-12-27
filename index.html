@@ -928,13 +928,13 @@
                   <pre><code>{
   "name": "Internal Wiki",
   "version": "1.0.0",
-  "permissions": ["/*"]
+  "permissions": ["/Routes/{app-id}/*"]
 }</code></pre>
                   <p class="code-note">
                     Sensible defaults: <code>server-rendered</code> UI Mode,
                     <code>/apps/&lt;app-id&gt;/*</code> proxied automatically,
-                    a single default nav item and route grant, and health =
-                    <code>200 OK</code>.
+                    no sidebar entries unless <code>navigation</code> is set,
+                    and health = <code>200 OK</code>.
                   </p>
                 </div>
 
