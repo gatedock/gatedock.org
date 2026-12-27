@@ -1236,7 +1236,7 @@
         var connections = [
           { caller: "users", targets: "all" },
           { caller: "scripts", targets: "all" },
-          { caller: "ai", targets: "cloud" },
+          { caller: "ai", targets: ["vendor-a", "saas"] },
         ];
 
         function drawBeforeTangle() {
@@ -1273,8 +1273,8 @@
 
             targets.forEach(function (target) {
               if (
-                connection.targets === "cloud" &&
-                target.getAttribute("data-target-group") !== "cloud"
+                Array.isArray(connection.targets) &&
+                connection.targets.indexOf(target.getAttribute("data-target")) === -1
               ) {
                 return;
               }
