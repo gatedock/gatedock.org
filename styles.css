@@ -1484,6 +1484,10 @@ button:focus-visible,
   overflow-x: auto;
 }
 
+.code-panel pre:last-child {
+  padding-bottom: 1.25rem;
+}
+
 .code-panel code {
   color: #e2e8f0;
   font-size: 0.86rem;
