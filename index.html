@@ -78,7 +78,7 @@
           <a href="#architecture">Architecture</a>
           <a href="#compare">Compare</a>
           <a href="#concepts">Concepts</a>
-          <a href="#app-discovery">App Discovery</a>
+          <a href="#protocol">Protocol</a>
           <a
             class="nav-github"
             href="https://github.com/gatedock"
@@ -819,49 +819,158 @@
                   in the central audit log.
                 </li>
               </ul>
+              <p class="trust-blast-radius">
+                <strong>Blast radius:</strong> Compromised or malicious code in a Docked App can take any action the signed-in user is permitted to take, but it cannot escalate beyond that user’s permissions.
+              </p>
             </article>
           </div>
         </div>
       </section>
 
-      <section id="app-discovery" class="section discovery">
+      <section id="protocol" class="section protocol">
         <div class="container">
-          <div class="section-heading">
-            <h2>How a Docked App connects</h2>
+          <div class="section-heading protocol-heading">
+            <p class="section-kicker">The Docking Protocol</p>
+            <h2>How to Dock an App</h2>
             <p>
-              GateDock discovers each Docked App at runtime over HTTP. The
-              response below is an early illustrative example — not a frozen
-              schema.
+              Docking an app is just an HTTP <code>GET</code> JSON contract.
+              Simple apps like a static Markdown wiki can serve it from a static
+              file, while dynamic apps generate the metadata live.
             </p>
           </div>
-          <div class="code-panel">
-            <div class="code-panel-header">
-              <span class="code-badge">Illustrative example</span>
-              <span class="code-meta">GET /discovery · App Discovery response</span>
-            </div>
-            <pre><code>{
-  "name": "inventory",
-  "uiMode": "server-rendered",
-  "nav": {
-    "label": "Inventory",
-    "href": "/apps/inventory",
-    "icon": "box"
-  },
-  "routes": [
-    { "path": "/apps/inventory", "upstream": "/" },
-    { "path": "/apps/inventory/api/*", "upstream": "/api/*" }
-  ],
-  "permissions": [
-    "inventory.read",
-    "inventory.write"
-  ]
+
+          <div class="protocol-layout">
+            <ol class="protocol-steps">
+              <li class="card protocol-step">
+                <p class="protocol-step-kicker">Step 1</p>
+                <h3>Expose a metadata endpoint</h3>
+                <p>
+                  Your Docked App serves JSON at
+                  <code>/.well-known/gatedock/metadata.json</code>. A minimal
+                  app manifest only requires a <code>name</code>—routes under
+                  its <code>app-id</code> automatically proxy to the app’s URL,
+                  with sensible defaults you can override by adding optional
+                  metadata as needed.
+                </p>
+              </li>
+              <li class="card protocol-step">
+                <p class="protocol-step-kicker">Step 2</p>
+                <h3>Register the URL in GateDock</h3>
+                <p>
+                  An admin pastes the app’s URL into GateDock’s App Inventory.
+                  GateDock reads <code>navigation</code> (menu items, required
+                  permissions, and optional per-Page <code>uiMode</code> falling
+                  back to <code>defaultUIMode</code>), <code>permissions</code>
+                  (route grants—even a simple slug wildcard—plus custom/dynamic
+                  domain lists), and optional <code>openapi</code> specs. Those
+                  keys can be inline JSON or a path to a static
+                  <code>.json</code> file or a dynamic endpoint. Health defaults
+                  to whether the metadata endpoint responds OK; an optional
+                  <code>health</code> URL can run deeper DB/upstream checks—if
+                  an app goes unhealthy, its sidebar nav links turn disabled
+                  and red.
+                </p>
+              </li>
+              <li class="card protocol-step">
+                <p class="protocol-step-kicker">Step 3</p>
+                <h3>Grant access in IAM &amp; go live</h3>
+                <p>
+                  Assign the app’s routes, roles, or fine-grained permissions to
+                  users, groups, or tokens in IAM Admin. Sidebar navigation,
+                  SSO, reverse-proxy routing, API Docs, and central SIEM audit
+                  logging light up immediately.
+                </p>
+              </li>
+            </ol>
+
+            <div class="protocol-example">
+              <div
+                class="protocol-tabs"
+                role="tablist"
+                aria-label="Manifest example"
+              >
+                <button
+                  class="protocol-tab"
+                  type="button"
+                  role="tab"
+                  id="tab-manifest-simple"
+                  aria-controls="panel-manifest-simple"
+                  aria-selected="true"
+                  tabindex="0"
+                >
+                  Simple
+                </button>
+                <button
+                  class="protocol-tab"
+                  type="button"
+                  role="tab"
+                  id="tab-manifest-advanced"
+                  aria-controls="panel-manifest-advanced"
+                  aria-selected="false"
+                  tabindex="-1"
+                >
+                  Advanced
+                </button>
+              </div>
+
+              <div class="protocol-manifest-panels">
+                <div
+                  class="code-panel protocol-manifest-panel is-active"
+                  id="panel-manifest-simple"
+                  role="tabpanel"
+                  aria-labelledby="tab-manifest-simple"
+                  aria-hidden="false"
+                >
+                  <div class="code-panel-header">
+                    <span class="code-badge">Illustrative example</span>
+                    <span class="code-meta">GET /<wbr />.well-known/<wbr />gatedock/<wbr />metadata.json</span>
+                  </div>
+                  <pre><code>{
+  "name": "Internal Wiki",
+  "version": "1.0.0",
+  "permissions": ["/Routes/{app-id}/*"]
 }</code></pre>
-            <p class="code-note">
-              Permissions here are high-level labels only. Centralized SSO,
-              script/API token auth, fine-grained permissions, and central audit
-              logging are part of GateDock — detailed auth syntax is still being
-              designed.
-            </p>
+                  <p class="code-note">
+                    Sensible defaults: <code>server-rendered</code> UI Mode,
+                    <code>/apps/&lt;app-id&gt;/*</code> proxied automatically,
+                    no sidebar entries unless <code>navigation</code> is set,
+                    and health = <code>200 OK</code>.
+                  </p>
+                </div>
+
+                <div
+                  class="code-panel protocol-manifest-panel"
+                  id="panel-manifest-advanced"
+                  role="tabpanel"
+                  aria-labelledby="tab-manifest-advanced"
+                  aria-hidden="true"
+                >
+                  <div class="code-panel-header">
+                    <span class="code-badge">Illustrative example</span>
+                    <span class="code-meta">GET /<wbr />.well-known/<wbr />gatedock/<wbr />metadata.json</span>
+                  </div>
+                  <pre><code>{
+  "name": "dns",
+  "version": "1.4.2",
+  "defaultUIMode": "server-rendered",
+  "provides": [
+    "dns.zones",
+    "dns.records"
+  ],
+  "requires": [],
+  "packages": {
+    "bind": "9.18.28",
+    "php": "8.3.12"
+  },
+  "navigation": "nav.json",
+  "permissions": "/api/permissions.php",
+  "roles": "roles.json",
+  "openapi": "/api/openapi.json",
+  "health": "/healthz"
+}</code></pre>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -1034,6 +1143,61 @@
       })();
 
       (function () {
+        var tablist = document.querySelector(".protocol-tabs");
+        if (!tablist) return;
+
+        var tabs = Array.prototype.slice.call(
+          tablist.querySelectorAll('[role="tab"]')
+        );
+        var panels = Array.prototype.slice.call(
+          document.querySelectorAll(".protocol-manifest-panel")
+        );
+        if (!tabs.length || !panels.length) return;
+
+        function activate(tab, focusTab) {
+          var panelId = tab.getAttribute("aria-controls");
+          tabs.forEach(function (item) {
+            var selected = item === tab;
+            item.setAttribute("aria-selected", selected ? "true" : "false");
+            item.tabIndex = selected ? 0 : -1;
+          });
+          panels.forEach(function (panel) {
+            var selected = panel.id === panelId;
+            panel.classList.toggle("is-active", selected);
+            panel.setAttribute("aria-hidden", selected ? "false" : "true");
+          });
+          if (focusTab) tab.focus();
+        }
+
+        tabs.forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            activate(tab, false);
+          });
+        });
+
+        tablist.addEventListener("keydown", function (event) {
+          var index = tabs.indexOf(document.activeElement);
+          if (index < 0) return;
+
+          var next = index;
+          if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+            next = (index + 1) % tabs.length;
+          } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+            next = (index - 1 + tabs.length) % tabs.length;
+          } else if (event.key === "Home") {
+            next = 0;
+          } else if (event.key === "End") {
+            next = tabs.length - 1;
+          } else {
+            return;
+          }
+
+          event.preventDefault();
+          activate(tabs[next], true);
+        });
+      })();
+
+      (function () {
         var wraps = document.querySelectorAll(".flow-scroll-wrap");
         if (!wraps.length) return;
 
@@ -1072,7 +1236,7 @@
         var connections = [
           { caller: "users", targets: "all" },
           { caller: "scripts", targets: "all" },
-          { caller: "ai", targets: "cloud" },
+          { caller: "ai", targets: ["vendor-a", "saas"] },
         ];
 
         function drawBeforeTangle() {
@@ -1109,8 +1273,8 @@
 
             targets.forEach(function (target) {
               if (
-                connection.targets === "cloud" &&
-                target.getAttribute("data-target-group") !== "cloud"
+                Array.isArray(connection.targets) &&
+                connection.targets.indexOf(target.getAttribute("data-target")) === -1
               ) {
                 return;
               }
