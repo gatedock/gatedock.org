@@ -1290,6 +1290,23 @@ button:focus-visible,
   font-size: 0.85em;
 }
 
+.card .trust-blast-radius {
+  margin: 1rem 0 0;
+  padding: 0.8rem 0.95rem;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-left: 3px solid #f87171;
+  border-radius: 8px;
+  color: var(--slate-700);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.trust-blast-radius strong {
+  color: #b91c1c;
+  font-weight: 700;
+}
+
 .protocol {
   background: var(--white);
 }
