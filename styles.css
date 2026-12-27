@@ -1327,7 +1327,9 @@ button:focus-visible,
 
 .http-method,
 .protocol-heading p code.http-method,
-.code-meta code.http-method {
+.code-meta code.http-method,
+.json-badge,
+.protocol-heading p code.json-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1343,6 +1345,18 @@ button:focus-visible,
   line-height: 1;
   text-transform: uppercase;
   vertical-align: 0.08em;
+}
+
+.json-badge,
+.protocol-heading p code.json-badge {
+  border-color: #93c5fd;
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.json-badge .json-brace {
+  color: #3b82f6;
+  font-weight: 500;
 }
 
 .protocol-example .code-note code {
