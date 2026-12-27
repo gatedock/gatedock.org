@@ -1346,6 +1346,16 @@ button:focus-visible,
   top: calc(var(--header-h) + 1rem);
 }
 
+@media (max-width: 1099px) {
+  .protocol-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .protocol-example {
+    position: static;
+  }
+}
+
 .code-panel {
   border: 1px solid var(--slate-200);
   border-radius: var(--radius);
@@ -1463,13 +1473,8 @@ button:focus-visible,
 @media (max-width: 860px) {
   .pillars-grid,
   .concepts-grid,
-  .compare-grid,
-  .protocol-layout {
+  .compare-grid {
     grid-template-columns: 1fr;
-  }
-
-  .protocol-example {
-    position: static;
   }
 
   .story-tabs {
@@ -1588,6 +1593,10 @@ button:focus-visible,
 }
 
 @media (max-width: 480px) {
+  .code-panel code {
+    font-size: 0.78rem;
+  }
+
   .container {
     width: min(100% - 1.5rem, var(--container));
   }
