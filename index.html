@@ -873,8 +873,8 @@
 
           var rect = diagram.getBoundingClientRect();
           var vh = window.innerHeight || document.documentElement.clientHeight;
-          var afterLine = vh * 0.22;
-          var beforeLine = vh * 0.26;
+          var afterLine = vh * 0.08;
+          var beforeLine = vh * 0.12;
 
           if (activeId !== "panel-after" && rect.top <= afterLine) {
             activate("panel-after");
