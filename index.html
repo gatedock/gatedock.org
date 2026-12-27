@@ -399,6 +399,17 @@
                     >
                       <path d="M0 0 L8 4 L0 8 Z" fill="#0284c7"></path>
                     </marker>
+                    <marker
+                      id="after-arrow-green"
+                      viewBox="0 0 8 8"
+                      refX="7"
+                      refY="4"
+                      markerWidth="6"
+                      markerHeight="6"
+                      orient="auto"
+                    >
+                      <path d="M0 0 L8 4 L0 8 Z" fill="#16a34a"></path>
+                    </marker>
                   </defs>
                 </svg>
                 <div class="flow-col">
@@ -451,6 +462,10 @@
                     <strong>Legacy app</strong>
                     <span>UI Mode: server-rendered</span>
                   </div>
+                  <div class="node node-app" data-app="domain">
+                    <strong>Domain API</strong>
+                    <span>UI Mode: api-only</span>
+                  </div>
                   <div class="node node-app node-wrapper" data-app="wrapper">
                     <strong>Vendor Wrapper API</strong>
                     <span>UI Mode: api-only</span>
@@ -485,6 +500,11 @@
                   </div>
                 </div>
               </div>
+
+              <p class="after-legend">
+                <span class="after-legend-swatch" aria-hidden="true"></span>
+                Apps call other APIs through the Gateway for complete auth &amp; audit
+              </p>
 
               <div class="callout-group">
                 <p class="callout-heading callout-heading-solutions">Solutions</p>
@@ -1008,7 +1028,7 @@
         }
 
         function clearAfterPaths() {
-          svg.querySelectorAll("path.flow-tangle-users, path.flow-tangle-scripts, path.flow-tangle-ai, path.flow-after-link").forEach(function (path) {
+          svg.querySelectorAll("path.flow-tangle-users, path.flow-tangle-scripts, path.flow-tangle-ai, path.flow-after-link, path.flow-after-app").forEach(function (path) {
             path.remove();
           });
         }
@@ -1018,6 +1038,8 @@
           return {
             left: rect.left - flowRect.left,
             right: rect.right - flowRect.left,
+            top: rect.top - flowRect.top,
+            bottom: rect.bottom - flowRect.top,
             midY: rect.top + rect.height / 2 - flowRect.top,
           };
         }
@@ -1078,6 +1100,7 @@
           var apps = {
             homegrown: flow.querySelector('[data-app="homegrown"]'),
             legacy: flow.querySelector('[data-app="legacy"]'),
+            domain: flow.querySelector('[data-app="domain"]'),
             wrapper: flow.querySelector('[data-app="wrapper"]'),
           };
           var behind = {
@@ -1087,7 +1110,7 @@
             vendorB: flow.querySelector('[data-behind="vendor-b"]'),
             saas: flow.querySelector('[data-behind="saas"]'),
           };
-          if (!apps.homegrown || !apps.legacy || !apps.wrapper) {
+          if (!apps.homegrown || !apps.legacy || !apps.domain || !apps.wrapper) {
             clearAfterPaths();
             return;
           }
@@ -1095,33 +1118,56 @@
           var appBoxes = {
             homegrown: box(apps.homegrown, flowRect),
             legacy: box(apps.legacy, flowRect),
+            domain: box(apps.domain, flowRect),
             wrapper: box(apps.wrapper, flowRect),
           };
+          var appIds = ["homegrown", "legacy", "domain", "wrapper"];
 
-          ["homegrown", "legacy", "wrapper"].forEach(function (appId, index) {
+          appIds.forEach(function (appId, index) {
             var appBox = appBoxes[appId];
-            var startY = hubBox.midY + (index - 1) * spread;
+            var startY = hubBox.midY + (index - (appIds.length - 1) / 2) * spread;
             paths.push(curve(hubBox.right, startY, appBox.left, appBox.midY, "flow-after-link", true));
           });
 
-          var sideX = Math.min(appBoxes.homegrown.left, appBoxes.wrapper.left) - 22;
+          var gap = Math.max(28, appBoxes.homegrown.left - hubBox.right);
+          var topLane = Math.min(hubBox.top, appBoxes.homegrown.top) - 18;
+          var hubInX = hubBox.right - 16;
           paths.push(
-            '<path class="flow-after-link" marker-end="url(#after-arrow)" d="M' +
+            '<path class="flow-after-app" marker-end="url(#after-arrow-green)" d="M' +
               appBoxes.homegrown.left.toFixed(1) +
               " " +
-              appBoxes.homegrown.midY.toFixed(1) +
+              (appBoxes.homegrown.top + 10).toFixed(1) +
               " C" +
-              sideX.toFixed(1) +
+              (appBoxes.homegrown.left - gap * 0.5).toFixed(1) +
               " " +
-              appBoxes.homegrown.midY.toFixed(1) +
+              topLane.toFixed(1) +
               ", " +
-              sideX.toFixed(1) +
+              hubInX.toFixed(1) +
               " " +
-              appBoxes.wrapper.midY.toFixed(1) +
+              topLane.toFixed(1) +
               ", " +
-              appBoxes.wrapper.left.toFixed(1) +
+              hubInX.toFixed(1) +
               " " +
-              appBoxes.wrapper.midY.toFixed(1) +
+              hubBox.top.toFixed(1) +
+              '" />'
+          );
+          paths.push(
+            '<path class="flow-after-app" marker-end="url(#after-arrow-green)" d="M' +
+              hubBox.right.toFixed(1) +
+              " " +
+              (hubBox.midY - 8).toFixed(1) +
+              " C" +
+              (hubBox.right + gap * 0.48).toFixed(1) +
+              " " +
+              (hubBox.midY - 22).toFixed(1) +
+              ", " +
+              (appBoxes.domain.left - gap * 0.32).toFixed(1) +
+              " " +
+              (appBoxes.domain.top + 2).toFixed(1) +
+              ", " +
+              appBoxes.domain.left.toFixed(1) +
+              " " +
+              (appBoxes.domain.top + 10).toFixed(1) +
               '" />'
           );
 
@@ -1150,9 +1196,9 @@
             );
           }
 
-          link(appBoxes.homegrown, behind.billing);
-          link(appBoxes.homegrown, behind.cmdb);
           link(appBoxes.legacy, behind.dns);
+          link(appBoxes.domain, behind.billing);
+          link(appBoxes.domain, behind.cmdb);
           link(appBoxes.wrapper, behind.vendorB);
           link(appBoxes.wrapper, behind.saas);
 

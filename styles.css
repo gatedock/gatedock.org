@@ -781,6 +781,14 @@ button:focus-visible,
   marker-end: url(#after-arrow);
 }
 
+.flow-fan .flow-after-app {
+  stroke: #16a34a;
+  stroke-width: 1.7;
+  stroke-dasharray: 5 4;
+  opacity: 0.92;
+  marker-end: url(#after-arrow-green);
+}
+
 .flow-tangle-users {
   stroke: #38bdf8;
 }
@@ -1084,6 +1092,46 @@ button:focus-visible,
   background: #f0fdf4;
   border-color: #bbf7d0;
   color: #15803d;
+}
+
+.after-legend {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 1.1rem 0 0;
+  color: var(--slate-700);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.after-legend-swatch {
+  position: relative;
+  flex: 0 0 2.15rem;
+  width: 2.15rem;
+  height: 0.7rem;
+}
+
+.after-legend-swatch::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0.35rem;
+  top: 50%;
+  border-top: 2px dashed #16a34a;
+}
+
+.after-legend-swatch::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 0;
+  height: 0;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 6px solid #16a34a;
+  transform: translateY(-50%);
 }
 
 .swap-caption {
