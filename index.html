@@ -76,7 +76,8 @@
         <nav id="site-nav" class="site-nav" aria-label="Primary">
           <a href="#why">Why GateDock</a>
           <a href="#architecture">Architecture</a>
-          <a href="#glossary">Glossary</a>
+          <a href="#compare">Compare</a>
+          <a href="#concepts">Concepts</a>
           <a href="#app-discovery">App Discovery</a>
           <a
             class="nav-github"
@@ -535,6 +536,79 @@
         </div>
       </section>
 
+      <section id="compare" class="section compare">
+        <div class="container">
+          <div class="section-heading compare-heading">
+            <h2>Where GateDock Fits</h2>
+            <p>
+              GateDock borrows ideas from API gateways, plugin platforms, and
+              internal portals—without forcing the trade-offs of any of them.
+            </p>
+          </div>
+
+          <div class="card-grid compare-grid">
+            <article class="card compare-card">
+              <h3>vs. API Gateways</h3>
+              <p class="compare-examples">Kong, Envoy, NGINX</p>
+              <p>
+                API gateways excel at routing, rate limiting, and token
+                validation, but they stop at the API layer. They don't give you
+                a live Web Console, unified navigation, browser SSO sessions, or
+                a self-service IAM screen where each app advertises its own
+                permissions. GateDock pairs the reverse-proxy Gateway with the
+                Web Console so humans, scripts, and AI share one front door.
+              </p>
+            </article>
+            <article class="card compare-card">
+              <h3>vs. In-Process Plugin Frameworks</h3>
+              <p class="compare-examples">WordPress, Django, cPanel</p>
+              <p>
+                Traditional plugin platforms nail the "one login, one sidebar"
+                experience, but every plugin lives inside one language, one
+                process, and often one database. You can't plug a 20-year-old
+                PHP tool into a modern Python or Go portal without rewriting it.
+                GateDock moves the plugin boundary to HTTP—each Docked App runs
+                in its own container, in any language, with its own database and
+                deploy cycle.
+              </p>
+            </article>
+            <article class="card compare-card">
+              <h3>vs. Developer Portals</h3>
+              <p class="compare-examples">Backstage</p>
+              <p>
+                Developer portals are built around software catalogs, docs, and
+                scaffolding, and typically expect you to build UIs as custom
+                TypeScript plugins. They aren't an API gateway for scripts or
+                legacy apps. GateDock is a live operational console and runtime
+                proxy: plug in legacy server-rendered apps as-is today, and add
+                modern React UIs whenever you're ready.
+              </p>
+            </article>
+            <article class="card compare-card">
+              <h3>vs. ITSM Portals &amp; iPaaS</h3>
+              <p class="compare-examples">ServiceNow, TeamDynamix, Workato</p>
+              <p>
+                ITSM and iPaaS tools are great for ticket queues, request forms,
+                and no-code workflow glue between SaaS platforms—not for hosting
+                full interactive custom apps. They're complementary: your
+                workflow tools can call your Docked Apps through GateDock's
+                Gateway using scoped tokens, governed by the same RBAC and
+                audit log.
+              </p>
+            </article>
+          </div>
+
+          <article class="card compare-takeaway">
+            <p>
+              The short version: GateDock gives you the drop-in portal
+              experience of a plugin platform, backed by the runtime isolation
+              and central governance of an API gateway—with HTTP as the only
+              contract.
+            </p>
+          </article>
+        </div>
+      </section>
+
       <section id="api-first" class="section api-first">
         <div class="container">
           <div class="section-heading api-first-heading">
@@ -660,15 +734,15 @@
         </div>
       </section>
 
-      <section id="glossary" class="section glossary">
+      <section id="concepts" class="section concepts">
         <div class="container">
           <div class="section-heading">
-            <h2>Glossary</h2>
+            <h2>Core Concepts</h2>
             <p>
-              Know these five terms and the rest of GateDock makes sense.
+              Know these concepts and the rest of GateDock makes sense.
             </p>
           </div>
-          <div class="card-grid glossary-grid">
+          <div class="card-grid concepts-grid">
             <article class="card term-card">
               <h3>Web Console</h3>
               <p>
@@ -679,8 +753,9 @@
             <article class="card term-card">
               <h3>Gateway</h3>
               <p>
-                The central reverse proxy and API front door for browser traffic
-                and scripts: SSO, token auth, routing, and central audit logging.
+                A single-binary Go reverse proxy and API front door for browser
+                traffic and scripts: SSO, token auth, routing, and central audit
+                logging.
               </p>
             </article>
             <article class="card term-card">
@@ -718,6 +793,30 @@
                 <li>
                   <code>api-only</code> — headless APIs for scripts &amp;
                   automation
+                </li>
+              </ul>
+            </article>
+            <article class="card term-card term-card-wide">
+              <h3>Trust Model</h3>
+              <p>
+                Docked Apps are trusted, vetted internal apps with clear
+                boundaries between browser UI and backend services:
+              </p>
+              <ul class="mode-list">
+                <li>
+                  <strong>Frontend (browser UI)</strong> — mounted React apps
+                  and same-origin iframes run in the signed-in user's browser
+                  session, so client-side actions and browser calls to other
+                  Docked Apps stay bounded by the current user's permissions.
+                </li>
+                <li>
+                  <strong>Backend (app-to-app)</strong> — backends never see
+                  the user's raw session cookie or PAT. User-initiated
+                  app-to-app calls route through the Gateway using delegated
+                  on-behalf-of tokens (keeping calls within the user's
+                  permissions), while non-user workflows use tightly scoped
+                  service account tokens created for that workflow—all linked
+                  in the central audit log.
                 </li>
               </ul>
             </article>
