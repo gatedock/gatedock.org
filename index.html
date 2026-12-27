@@ -311,6 +311,9 @@
                 </div>
               </figcaption>
 
+              <div class="flow-scroll-wrap">
+                <p class="flow-scroll-hint">Swipe horizontally to explore →</p>
+                <div class="flow-scroll">
               <div class="flow flow-before">
                 <svg
                   class="flow-tangle"
@@ -351,6 +354,8 @@
                   </div>
                 </div>
               </div>
+                </div>
+              </div>
 
               <div class="callout-group">
                 <p class="callout-heading callout-heading-limitations">Limitations</p>
@@ -381,6 +386,9 @@
                 </div>
               </figcaption>
 
+              <div class="flow-scroll-wrap">
+                <p class="flow-scroll-hint">Swipe horizontally to explore →</p>
+                <div class="flow-scroll">
               <div class="flow flow-after">
                 <svg
                   class="flow-fan"
@@ -498,6 +506,8 @@
                     </div>
                     <div class="node node-muted" data-behind="saas">SaaS APIs</div>
                   </div>
+                </div>
+              </div>
                 </div>
               </div>
 
@@ -885,6 +895,9 @@
           if (id === "panel-after" && window.drawAfterFan) {
             window.requestAnimationFrame(window.drawAfterFan);
           }
+          if (window.syncFlowScrollHints) {
+            window.requestAnimationFrame(window.syncFlowScrollHints);
+          }
         }
 
         function syncFromScroll() {
@@ -922,6 +935,37 @@
       })();
 
       (function () {
+        var wraps = document.querySelectorAll(".flow-scroll-wrap");
+        if (!wraps.length) return;
+
+        function syncHints() {
+          wraps.forEach(function (wrap) {
+            var scroller = wrap.querySelector(".flow-scroll");
+            if (!scroller) return;
+            wrap.classList.toggle(
+              "is-overflowing",
+              scroller.scrollWidth > scroller.clientWidth + 1
+            );
+          });
+        }
+
+        window.syncFlowScrollHints = syncHints;
+        syncHints();
+        window.addEventListener("resize", syncHints);
+        if ("ResizeObserver" in window) {
+          var observer = new ResizeObserver(syncHints);
+          wraps.forEach(function (wrap) {
+            observer.observe(wrap);
+            var scroller = wrap.querySelector(".flow-scroll");
+            if (scroller) observer.observe(scroller);
+          });
+        }
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(syncHints);
+        }
+      })();
+
+      (function () {
         var flow = document.querySelector(".flow-before");
         var svg = flow && flow.querySelector(".flow-tangle");
         if (!flow || !svg) return;
@@ -932,23 +976,21 @@
           { caller: "ai", targets: "cloud" },
         ];
 
-        function stacked() {
-          return window.matchMedia("(max-width: 860px)").matches;
-        }
-
         function drawBeforeTangle() {
           var panel = flow.closest(".story-panel");
-          if (stacked() || !flow.offsetParent || (panel && !panel.classList.contains("is-active"))) {
+          if (!flow.offsetParent || (panel && !panel.classList.contains("is-active"))) {
             svg.innerHTML = "";
             return;
           }
 
           var flowRect = flow.getBoundingClientRect();
-          if (!flowRect.width || !flowRect.height) return;
+          var width = flow.scrollWidth;
+          var height = flow.scrollHeight;
+          if (!width || !height) return;
 
-          svg.setAttribute("viewBox", "0 0 " + flowRect.width + " " + flowRect.height);
-          svg.setAttribute("width", String(flowRect.width));
-          svg.setAttribute("height", String(flowRect.height));
+          svg.setAttribute("viewBox", "0 0 " + width + " " + height);
+          svg.setAttribute("width", String(width));
+          svg.setAttribute("height", String(height));
 
           var callers = {};
           flow.querySelectorAll("[data-caller]").forEach(function (node) {
@@ -1023,10 +1065,6 @@
 
         var callers = ["users", "scripts", "ai"];
 
-        function stacked() {
-          return window.matchMedia("(max-width: 980px)").matches;
-        }
-
         function clearAfterPaths() {
           svg.querySelectorAll("path.flow-tangle-users, path.flow-tangle-scripts, path.flow-tangle-ai, path.flow-after-link, path.flow-after-app").forEach(function (path) {
             path.remove();
@@ -1073,17 +1111,19 @@
 
         function drawAfterFan() {
           var panel = flow.closest(".story-panel");
-          if (stacked() || !flow.offsetParent || (panel && !panel.classList.contains("is-active"))) {
+          if (!flow.offsetParent || (panel && !panel.classList.contains("is-active"))) {
             clearAfterPaths();
             return;
           }
 
           var flowRect = flow.getBoundingClientRect();
-          if (!flowRect.width || !flowRect.height) return;
+          var width = flow.scrollWidth;
+          var height = flow.scrollHeight;
+          if (!width || !height) return;
 
-          svg.setAttribute("viewBox", "0 0 " + flowRect.width + " " + flowRect.height);
-          svg.setAttribute("width", String(flowRect.width));
-          svg.setAttribute("height", String(flowRect.height));
+          svg.setAttribute("viewBox", "0 0 " + width + " " + height);
+          svg.setAttribute("width", String(width));
+          svg.setAttribute("height", String(height));
 
           var hubBox = box(hub, flowRect);
           var spread = Math.min(12, Math.max(8, hub.getBoundingClientRect().height * 0.12));
