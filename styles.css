@@ -1277,14 +1277,6 @@ button:focus-visible,
   font-size: 0.9rem;
 }
 
-.footer-copy a {
-  color: #7dd3fc;
-}
-
-.footer-copy a:hover {
-  color: #bae6fd;
-}
-
 /* Responsive */
 @media (max-width: 980px) {
   .why-grid {
