@@ -833,7 +833,7 @@
             <p class="section-kicker">The Docking Protocol</p>
             <h2>How to Dock an App</h2>
             <p>
-              Docking an app is just an HTTP <code>GET</code> JSON contract.
+              Docking an app is just an HTTP <code class="http-method">GET</code> for JSON metadata.
               Simple apps like a static Markdown wiki can serve it from a static
               file, while dynamic apps generate the metadata live.
             </p>
@@ -923,7 +923,7 @@
                 >
                   <div class="code-panel-header">
                     <span class="code-badge">Illustrative example</span>
-                    <span class="code-meta">GET /<wbr />.well-known/<wbr />gatedock/<wbr />metadata.json</span>
+                    <span class="code-meta"><code class="http-method">GET</code> /<wbr />.well-known/<wbr />gatedock/<wbr />metadata.json</span>
                   </div>
                   <pre><code>{
   "name": "Internal Wiki",
@@ -947,7 +947,7 @@
                 >
                   <div class="code-panel-header">
                     <span class="code-badge">Illustrative example</span>
-                    <span class="code-meta">GET /<wbr />.well-known/<wbr />gatedock/<wbr />metadata.json</span>
+                    <span class="code-meta"><code class="http-method">GET</code> /<wbr />.well-known/<wbr />gatedock/<wbr />metadata.json</span>
                   </div>
                   <pre><code>{
   "name": "dns",
