@@ -900,6 +900,46 @@ button:focus-visible,
   justify-content: flex-start;
 }
 
+.hub-stack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.hub-log {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  margin-top: 0.35rem;
+}
+
+.hub-log-arrow {
+  color: var(--sky-600);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.hub-log-node {
+  width: 100%;
+  min-height: 0;
+  padding: 0.55rem 0.7rem;
+  text-align: center;
+  align-items: center;
+}
+
+@media (min-width: 981px) {
+  .hub-log {
+    position: absolute;
+    top: calc(100% + 0.35rem);
+    left: 0;
+    right: 0;
+    margin-top: 0;
+  }
+}
+
 @media (min-width: 861px) {
   .flow-before .flow-col {
     justify-content: center;

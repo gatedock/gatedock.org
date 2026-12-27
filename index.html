@@ -421,12 +421,21 @@
 
                 <div class="flow-col flow-hub-col">
                   <p class="flow-label">Gateway</p>
-                  <div class="hub">
-                    <strong>GateDock</strong>
-                    <span>Web Console + API Gateway</span>
-                    <span class="hub-meta"
-                      >SSO · Fine-Grained RBAC · Central Audit Log</span
-                    >
+                  <div class="hub-stack">
+                    <div class="hub">
+                      <strong>GateDock</strong>
+                      <span>Web Console + API Gateway</span>
+                      <span class="hub-meta"
+                        >SSO · Fine-Grained RBAC · Central Audit Log</span
+                      >
+                    </div>
+                    <div class="hub-log">
+                      <span class="hub-log-arrow" aria-hidden="true">↓</span>
+                      <div class="node node-muted hub-log-node">
+                        <strong>Immutable Logging</strong>
+                        <span>External SIEM</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
@@ -456,8 +465,8 @@
                   <div class="node-group">
                     <p class="node-group-title">Internal Systems</p>
                     <div class="node node-muted" data-behind="dns">DNS</div>
-                    <div class="node node-muted" data-behind="f5">F5</div>
-                    <div class="node node-muted" data-behind="hypervisor">Hypervisor</div>
+                    <div class="node node-muted" data-behind="billing">Billing</div>
+                    <div class="node node-muted" data-behind="cmdb">Inventory / CMDB</div>
                   </div>
                   <div class="node-group">
                     <p class="node-group-title">Cloud Services</p>
@@ -1088,8 +1097,8 @@
           };
           var behind = {
             dns: flow.querySelector('[data-behind="dns"]'),
-            f5: flow.querySelector('[data-behind="f5"]'),
-            hypervisor: flow.querySelector('[data-behind="hypervisor"]'),
+            billing: flow.querySelector('[data-behind="billing"]'),
+            cmdb: flow.querySelector('[data-behind="cmdb"]'),
             vendorB: flow.querySelector('[data-behind="vendor-b"]'),
             saas: flow.querySelector('[data-behind="saas"]'),
           };
@@ -1156,8 +1165,8 @@
             );
           }
 
-          link(appBoxes.homegrown, behind.f5);
-          link(appBoxes.homegrown, behind.hypervisor);
+          link(appBoxes.homegrown, behind.billing);
+          link(appBoxes.homegrown, behind.cmdb);
           link(appBoxes.legacy, behind.dns);
           link(appBoxes.wrapper, behind.vendorB);
           link(appBoxes.wrapper, behind.saas);
