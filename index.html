@@ -284,6 +284,7 @@
               id="panel-before"
               role="tabpanel"
               aria-labelledby="tab-before"
+              aria-hidden="false"
             >
               <figcaption class="story-panel-head">
                 <span class="story-badge story-badge-before">Before</span>
@@ -341,7 +342,6 @@
                 <p class="callout-heading callout-heading-limitations">Limitations</p>
                 <ul class="callout-list callout-list-limitations">
                   <li>Scattered API keys</li>
-                  <li>Inconsistent auth</li>
                   <li>No central audit</li>
                   <li>Every script breaks when a vendor changes</li>
                 </ul>
@@ -353,6 +353,7 @@
               id="panel-after"
               role="tabpanel"
               aria-labelledby="tab-after"
+              aria-hidden="true"
             >
               <figcaption class="story-panel-head">
                 <span class="story-badge story-badge-after">After</span>
@@ -1106,15 +1107,32 @@
       (function () {
         var tabs = document.querySelectorAll(".story-tab");
         var panels = document.querySelectorAll(".story-panel");
-        if (!tabs.length || !panels.length) return;
+        var diagram = document.querySelector(".story-diagram");
+        if (!tabs.length || !panels.length || !diagram) return;
+
+        var manual = false;
+        var activeId = "panel-before";
+        var ticking = false;
 
         function activate(id) {
+          if (id === activeId) {
+            if (id === "panel-before" && window.drawBeforeTangle) {
+              window.requestAnimationFrame(window.drawBeforeTangle);
+            }
+            if (id === "panel-after" && window.drawAfterFan) {
+              window.requestAnimationFrame(window.drawAfterFan);
+            }
+            return;
+          }
+          activeId = id;
           tabs.forEach(function (tab) {
             var selected = tab.getAttribute("aria-controls") === id;
             tab.setAttribute("aria-selected", selected ? "true" : "false");
           });
           panels.forEach(function (panel) {
-            panel.classList.toggle("is-active", panel.id === id);
+            var selected = panel.id === id;
+            panel.classList.toggle("is-active", selected);
+            panel.setAttribute("aria-hidden", selected ? "false" : "true");
           });
           if (id === "panel-before" && window.drawBeforeTangle) {
             window.requestAnimationFrame(window.drawBeforeTangle);
@@ -1124,11 +1142,38 @@
           }
         }
 
+        function syncFromScroll() {
+          ticking = false;
+          if (manual) return;
+
+          var rect = diagram.getBoundingClientRect();
+          var vh = window.innerHeight || document.documentElement.clientHeight;
+          var afterLine = vh * 0.3;
+          var beforeLine = vh * 0.42;
+
+          if (activeId !== "panel-after" && rect.top <= afterLine) {
+            activate("panel-after");
+          } else if (activeId !== "panel-before" && rect.top >= beforeLine) {
+            activate("panel-before");
+          }
+        }
+
+        function requestSync() {
+          if (ticking) return;
+          ticking = true;
+          window.requestAnimationFrame(syncFromScroll);
+        }
+
         tabs.forEach(function (tab) {
           tab.addEventListener("click", function () {
+            manual = true;
             activate(tab.getAttribute("aria-controls"));
           });
         });
+
+        window.addEventListener("scroll", requestSync, { passive: true });
+        window.addEventListener("resize", requestSync);
+        syncFromScroll();
       })();
 
       (function () {
@@ -1147,7 +1192,8 @@
         }
 
         function drawBeforeTangle() {
-          if (stacked() || !flow.offsetParent) {
+          var panel = flow.closest(".story-panel");
+          if (stacked() || !flow.offsetParent || (panel && !panel.classList.contains("is-active"))) {
             svg.innerHTML = "";
             return;
           }
@@ -1237,7 +1283,8 @@
         }
 
         function drawAfterFan() {
-          if (stacked() || !flow.offsetParent) {
+          var panel = flow.closest(".story-panel");
+          if (stacked() || !flow.offsetParent || (panel && !panel.classList.contains("is-active"))) {
             svg.innerHTML = "";
             return;
           }

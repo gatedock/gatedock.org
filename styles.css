@@ -612,6 +612,8 @@ button:focus-visible,
 }
 
 .story-tabs {
+  grid-column: 1;
+  grid-row: 1;
   display: flex;
   width: min(100%, 28rem);
   margin-inline: auto;
@@ -644,17 +646,23 @@ button:focus-visible,
 }
 
 .story-panel {
-  display: none;
+  grid-column: 1;
+  grid-row: 2;
+  align-self: start;
   margin: 0;
   padding: 1.35rem 1.35rem 1.25rem;
   background: var(--white);
   border: 1px solid var(--slate-200);
   border-radius: var(--radius);
   box-shadow: var(--shadow-sm);
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .story-panel.is-active {
-  display: block;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 1;
 }
 
 .story-panel-head {
@@ -1275,7 +1283,7 @@ button:focus-visible,
     width: 100%;
   }
 
-  .story-panel.is-active {
+  .story-panel {
     padding: 1.1rem 1rem 1rem;
   }
 
