@@ -78,7 +78,7 @@
           <a href="#architecture">Architecture</a>
           <a href="#compare">Compare</a>
           <a href="#concepts">Concepts</a>
-          <a href="#app-discovery">App Discovery</a>
+          <a href="#protocol">Protocol</a>
           <a
             class="nav-github"
             href="https://github.com/gatedock"
@@ -824,44 +824,95 @@
         </div>
       </section>
 
-      <section id="app-discovery" class="section discovery">
+      <section id="protocol" class="section protocol">
         <div class="container">
-          <div class="section-heading">
-            <h2>How a Docked App connects</h2>
+          <div class="section-heading protocol-heading">
+            <p class="section-kicker">The Docking Protocol</p>
+            <h2>How to Dock an App</h2>
             <p>
-              GateDock discovers each Docked App at runtime over HTTP. The
-              response below is an early illustrative example — not a frozen
-              schema.
+              Docking an app is just an HTTP <code>GET</code> JSON contract.
+              Simple apps like a static Markdown wiki can serve those files from
+              a plain file server; dynamic apps generate the same endpoints live.
             </p>
           </div>
-          <div class="code-panel">
-            <div class="code-panel-header">
-              <span class="code-badge">Illustrative example</span>
-              <span class="code-meta">GET /discovery · App Discovery response</span>
-            </div>
-            <pre><code>{
-  "name": "inventory",
-  "uiMode": "server-rendered",
-  "nav": {
-    "label": "Inventory",
-    "href": "/apps/inventory",
-    "icon": "box"
+
+          <div class="protocol-layout">
+            <ol class="protocol-steps">
+              <li class="card protocol-step">
+                <p class="protocol-step-kicker">Step 1</p>
+                <h3>Expose a metadata endpoint</h3>
+                <p>
+                  Your Docked App serves a JSON metadata endpoint
+                  (<code>self</code> is implicit) declaring its
+                  <code>name</code>, <code>version</code>,
+                  <code>defaultUIMode</code>, <code>provides</code> /
+                  <code>requires</code>, optional <code>packages</code> inventory
+                  (so admins can search across the fleet for things like
+                  “who’s still on PHP 7.4?”), and an <code>endpoints</code> map
+                  pointing to its sub-endpoints (<code>nav</code>,
+                  <code>permissions</code>, plus optional <code>health</code>,
+                  <code>openapi</code>, and <code>roles</code>). For simple
+                  static apps, these can just be static <code>.json</code> files
+                  on any web server.
+                </p>
+              </li>
+              <li class="card protocol-step">
+                <p class="protocol-step-kicker">Step 2</p>
+                <h3>Register the URL in GateDock</h3>
+                <p>
+                  An admin pastes the app’s URL into GateDock’s App Inventory.
+                  GateDock pulls <code>nav</code> (menu items, required
+                  permissions, and optional per-Page <code>uiMode</code> falling
+                  back to <code>defaultUIMode</code>), <code>permissions</code>
+                  (route grants—even a simple slug wildcard—plus custom/dynamic
+                  domain lists), and optional <code>openapi</code> specs. Health
+                  defaults to whether the metadata endpoint responds OK, or an
+                  optional <code>health</code> URL can run deeper DB/upstream
+                  checks—if an app goes unhealthy, its sidebar nav links turn
+                  disabled and red.
+                </p>
+              </li>
+              <li class="card protocol-step">
+                <p class="protocol-step-kicker">Step 3</p>
+                <h3>Grant access in IAM &amp; go live</h3>
+                <p>
+                  Assign the app’s routes, roles, or fine-grained permissions to
+                  users, groups, or tokens in IAM Admin. Sidebar navigation,
+                  SSO, reverse-proxy routing, API Docs, and central SIEM audit
+                  logging light up immediately.
+                </p>
+              </li>
+            </ol>
+
+            <div class="code-panel protocol-example">
+              <div class="code-panel-header">
+                <span class="code-badge">Illustrative example</span>
+                <span class="code-meta">GET / · DNS app metadata</span>
+              </div>
+              <pre><code>{
+  "name": "dns",
+  "version": "1.4.2",
+  "defaultUIMode": "server-rendered",
+  "provides": ["dns.zones", "dns.records"],
+  "requires": [],
+  "packages": {
+    "bind": "9.18.28",
+    "php": "8.3.12"
   },
-  "routes": [
-    { "path": "/apps/inventory", "upstream": "/" },
-    { "path": "/apps/inventory/api/*", "upstream": "/api/*" }
-  ],
-  "permissions": [
-    "inventory.read",
-    "inventory.write"
-  ]
+  "endpoints": {
+    "nav": "/gatedock/nav.json",
+    "permissions": "/gatedock/permissions.json",
+    "health": "/gatedock/health.json",
+    "openapi": "/gatedock/openapi.json"
+  }
 }</code></pre>
-            <p class="code-note">
-              Permissions here are high-level labels only. Centralized SSO,
-              script/API token auth, fine-grained permissions, and central audit
-              logging are part of GateDock — detailed auth syntax is still being
-              designed.
-            </p>
+              <p class="code-note">
+                A static Markdown wiki can ship the same contract as plain
+                <code>.json</code> files. Dynamic apps generate these endpoints
+                live. UI Mode values stay <code>mounted</code>,
+                <code>server-rendered</code>, or <code>api-only</code>.
+              </p>
+            </div>
           </div>
         </div>
       </section>
