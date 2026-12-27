@@ -612,38 +612,49 @@ button:focus-visible,
 }
 
 .story-tabs {
-  display: none;
-  gap: 0.5rem;
-  padding: 0.3rem;
-  background: var(--white);
+  display: flex;
+  width: min(100%, 28rem);
+  margin-inline: auto;
+  gap: 0.25rem;
+  padding: 0.28rem;
+  background: var(--slate-100);
   border: 1px solid var(--slate-200);
-  border-radius: 10px;
+  border-radius: 999px;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
 .story-tab {
   flex: 1;
-  min-height: 42px;
+  min-height: 44px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 999px;
   background: transparent;
-  color: var(--slate-700);
+  color: var(--slate-500);
   font: inherit;
   font-weight: 600;
+  letter-spacing: -0.01em;
   cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .story-tab[aria-selected="true"] {
-  background: var(--slate-950);
-  color: var(--white);
+  background: var(--white);
+  color: var(--slate-950);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(15, 23, 42, 0.04);
 }
 
 .story-panel {
+  display: none;
   margin: 0;
   padding: 1.35rem 1.35rem 1.25rem;
   background: var(--white);
   border: 1px solid var(--slate-200);
   border-radius: var(--radius);
   box-shadow: var(--shadow-sm);
+}
+
+.story-panel.is-active {
+  display: block;
 }
 
 .story-panel-head {
@@ -724,13 +735,12 @@ button:focus-visible,
 
 .flow-tangle {
   position: absolute;
-  top: 1.85rem;
-  bottom: 0.35rem;
-  left: calc((100% - 7.5rem) * 1 / 2.15);
-  width: 7.5rem;
-  height: calc(100% - 2.2rem);
+  inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
-  z-index: 0;
+  z-index: 2;
+  overflow: visible;
 }
 
 .flow-before .flow-col {
@@ -738,12 +748,30 @@ button:focus-visible,
   z-index: 1;
 }
 
+.flow-before .node {
+  position: relative;
+  z-index: 3;
+}
+
 .flow-tangle path {
   fill: none;
-  stroke: #94a3b8;
-  stroke-width: 2;
-  stroke-dasharray: 5 4;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  opacity: 0.72;
 }
+
+.flow-tangle-users {
+  stroke: #38bdf8;
+}
+
+.flow-tangle-scripts {
+  stroke: #fb923c;
+}
+
+.flow-tangle-ai {
+  stroke: #a78bfa;
+}
+
 
 .flow-join {
   position: relative;
@@ -792,6 +820,25 @@ button:focus-visible,
 .node-muted {
   background: var(--white);
   font-weight: 500;
+}
+
+.node.node-caller-users {
+  background: #f0f9ff;
+  border-color: #bae6fd;
+}
+
+.node.node-caller-scripts {
+  background: #fff7ed;
+  border-color: #fed7aa;
+}
+
+.node.node-caller-ai {
+  background: #f5f3ff;
+  border-color: #ddd6fe;
+}
+
+.node.node-caller span {
+  color: var(--slate-500);
 }
 
 .node-app {
@@ -1153,16 +1200,11 @@ button:focus-visible,
   }
 
   .story-tabs {
-    display: flex;
-  }
-
-  .story-panel {
-    display: none;
-    padding: 1.1rem 1rem 1rem;
+    width: 100%;
   }
 
   .story-panel.is-active {
-    display: block;
+    padding: 1.1rem 1rem 1rem;
   }
 
   .flow-before {
@@ -1171,17 +1213,7 @@ button:focus-visible,
   }
 
   .flow-tangle {
-    position: relative;
-    top: auto;
-    bottom: auto;
-    left: auto;
-    width: 100%;
-    height: 78px;
-    order: 0;
-  }
-
-  .flow-before .flow-col:first-of-type {
-    order: -1;
+    display: none;
   }
 
   .story-panel-head {
