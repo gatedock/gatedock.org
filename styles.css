@@ -152,6 +152,35 @@ button:focus-visible,
   color: var(--sky-600);
 }
 
+.site-nav a[href^="#"] {
+  position: relative;
+}
+
+.site-nav a[href^="#"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.42rem;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--hero-sea);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.site-nav a[href^="#"][aria-current="location"] {
+  color: var(--slate-950);
+}
+
+.site-nav a[href^="#"][aria-current="location"]::after {
+  opacity: 1;
+}
+
+.site-nav a[href^="#"][aria-current="location"]:hover {
+  color: var(--sky-600);
+}
+
 .nav-github {
   display: inline-flex;
   align-items: center;
@@ -1666,6 +1695,14 @@ button:focus-visible,
   .site-nav a {
     padding: 0.85rem 0.25rem;
     border-bottom: 1px solid var(--slate-100);
+  }
+
+  .site-nav a[href^="#"]::after {
+    display: none;
+  }
+
+  .site-nav a[href^="#"][aria-current="location"] {
+    color: var(--slate-700);
   }
 
   .site-nav a:last-child {

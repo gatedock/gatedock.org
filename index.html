@@ -762,8 +762,7 @@
               <h3>Docked App</h3>
               <p>
                 A domain backend and optional UI plugged into GateDock — proxied
-                through the Gateway and rendered in the Web Console according to its
-                UI Mode.
+                through the Gateway and rendered in the Web Console.
               </p>
             </article>
             <article class="card term-card">
@@ -1033,6 +1032,148 @@
             setOpen(false);
           });
         });
+      })();
+
+      (function () {
+        var nav = document.getElementById("site-nav");
+        var header = document.querySelector(".site-header");
+        var hero = document.querySelector(".hero");
+        if (!nav) return;
+
+        var links = Array.prototype.slice.call(
+          nav.querySelectorAll('a[href^="#"]')
+        );
+        if (!links.length) return;
+
+        var navIds = links.map(function (link) {
+          return link.getAttribute("href").slice(1);
+        });
+        var sectionNav = {
+          why: "why",
+          architecture: "architecture",
+          compare: "compare",
+          "api-first": "compare",
+          pillars: "compare",
+          concepts: "concepts",
+          protocol: "protocol",
+          status: "protocol",
+        };
+        var sections = Object.keys(sectionNav)
+          .map(function (id) {
+            return document.getElementById(id);
+          })
+          .filter(Boolean);
+        var current = "";
+        var observer = null;
+
+        function headerOffset() {
+          return header ? header.offsetHeight : 68;
+        }
+
+        function setActive(id) {
+          var next = id || "";
+          if (next === current) return;
+          current = next;
+          links.forEach(function (link) {
+            if (current && link.getAttribute("href") === "#" + current) {
+              link.setAttribute("aria-current", "location");
+            } else {
+              link.removeAttribute("aria-current");
+            }
+          });
+        }
+
+        function navIdFromHash() {
+          var hash = (window.location.hash || "").replace(/^#/, "");
+          if (!hash) return "";
+          if (navIds.indexOf(hash) !== -1) return hash;
+          return sectionNav[hash] || "";
+        }
+
+        function spyOffset() {
+          // Hash targets rest at header + 0.75rem because of scroll-margin-top.
+          return headerOffset() + 32;
+        }
+
+        function pickActive() {
+          var offset = spyOffset();
+          var why = document.getElementById("why");
+          if (why && why.getBoundingClientRect().top > offset) {
+            setActive("");
+            return;
+          }
+
+          var chosen = "";
+          sections.forEach(function (section) {
+            if (section.getBoundingClientRect().top <= offset + 1) {
+              chosen = sectionNav[section.id] || chosen;
+            }
+          });
+          setActive(chosen);
+        }
+
+        function observeSections() {
+          if (!("IntersectionObserver" in window)) return;
+          if (observer) observer.disconnect();
+
+          var top = spyOffset();
+          var bottom = Math.max(
+            0,
+            (window.innerHeight || document.documentElement.clientHeight) -
+              top -
+              2
+          );
+          observer = new IntersectionObserver(
+            function () {
+              pickActive();
+            },
+            {
+              root: null,
+              rootMargin: "-" + top + "px 0px -" + bottom + "px 0px",
+              threshold: 0,
+            }
+          );
+          if (hero) observer.observe(hero);
+          sections.forEach(function (section) {
+            observer.observe(section);
+          });
+        }
+
+        links.forEach(function (link) {
+          link.addEventListener("click", function () {
+            setActive(link.getAttribute("href").slice(1));
+          });
+        });
+
+        window.addEventListener("hashchange", function () {
+          var hashed = navIdFromHash();
+          if (hashed) setActive(hashed);
+          else pickActive();
+        });
+
+        window.addEventListener("resize", function () {
+          observeSections();
+          pickActive();
+        });
+
+        var ticking = false;
+        function requestPick() {
+          if (ticking) return;
+          ticking = true;
+          window.requestAnimationFrame(function () {
+            ticking = false;
+            pickActive();
+          });
+        }
+
+        observeSections();
+        if (navIdFromHash()) setActive(navIdFromHash());
+        pickActive();
+        window.addEventListener("scroll", requestPick, { passive: true });
+        window.addEventListener("scrollend", pickActive);
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(pickActive);
+        }
       })();
 
       (function () {
