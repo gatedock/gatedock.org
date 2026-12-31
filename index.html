@@ -864,14 +864,16 @@
                 <h3>Register the URL in GateDock</h3>
                 <p>
                   An admin pastes the app’s URL into GateDock’s App Inventory.
-                  GateDock reads <code>navigation</code> (menu items, required
+                  GateDock reads one self-contained JSON document:
+                  <code>navigation</code> (menu items, required
                   permissions, and optional per-Page <code>uiMode</code> falling
                   back to <code>defaultUIMode</code>), <code>permissions</code>
-                  (route grants—even a simple slug wildcard—plus custom/dynamic
-                  domain lists), and optional <code>openapi</code> specs. Those
-                  keys can be inline JSON or a path to a static
-                  <code>.json</code> file or a dynamic endpoint. GateDock polls
-                  the metadata URL as the health check and sends
+                  (concrete leaf path strings such as
+                  <code>/Routes/{app-id}/Pages</code>; IAM generates the
+                  <code>/*</code> grants), <code>roles</code>, and an optional
+                  <code>openapi</code> relative URL. Those keys live inline in
+                  the document; <code>openapi</code> is a path to the spec.
+                  GateDock polls the metadata URL as the health check and sends
                   <code>If-None-Match</code> with the stored ETag. A
                   <code>2xx</code> response or <code>304 Not Modified</code>
                   means healthy. Two consecutive failures mark the Docked App
@@ -940,7 +942,7 @@
                   <pre><code>{
   "name": "Internal Wiki",
   "version": "1.0.0",
-  "permissions": ["/Routes/{app-id}/*"]
+  "permissions": ["/Routes/{app-id}/Pages"]
 }</code></pre>
                   <p class="code-note">
                     Sensible defaults: <code>server-rendered</code> UI Mode,
@@ -966,19 +968,37 @@
   "name": "dns",
   "version": "1.4.2",
   "defaultUIMode": "server-rendered",
-  "provides": [
-    "dns.zones",
-    "dns.records"
-  ],
-  "requires": [],
   "packages": {
     "bind": "9.18.28",
     "php": "8.3.12"
   },
-  "navigation": "nav.json",
-  "permissions": "/api/permissions.php",
-  "roles": "roles.json",
-  "openapi": "/api/openapi.json"
+  "navigation": [
+    {
+      "path": "/zones",
+      "label": "Zones",
+      "category": "DNS",
+      "requiredPermission": "/Routes/{app-id}/Zones"
+    },
+    {
+      "path": "/records",
+      "label": "Records",
+      "category": "DNS",
+      "requiredPermission": "/Routes/{app-id}/Records"
+    }
+  ],
+  "permissions": [
+    "/Routes/{app-id}/Zones",
+    "/Routes/{app-id}/Records",
+    "/DNS/Zones/example.com"
+  ],
+  "roles": [
+    {
+      "roleId": "viewer",
+      "name": "Viewer",
+      "permissions": ["/Routes/{app-id}/Zones"]
+    }
+  ],
+  "openapi": "/apps/{app-id}/openapi.json"
 }</code></pre>
                 </div>
               </div>
