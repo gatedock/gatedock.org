@@ -868,11 +868,17 @@
                   <code>navigation</code> (menu items, required
                   permissions, and optional per-Page <code>uiMode</code> falling
                   back to <code>defaultUIMode</code>), <code>permissions</code>
-                  (concrete leaf path strings such as
-                  <code>/Routes/{app-id}/Pages</code>; IAM generates the
-                  <code>/*</code> grants), <code>roles</code>, and an optional
+                  (a flat array of path strings such as
+                  <code>/Routes/{app-id}/Networks</code> and
+                  <code>/Accounting/800101</code>; IAM generates the
+                  <code>/*</code> grants), <code>roles</code> (each with a
+                  <code>roleId</code>), and an optional
                   <code>openapi</code> relative URL. Those keys live inline in
                   the document; <code>openapi</code> is a path to the spec.
+                  GateDock expands <code>{app-id}</code> anywhere in the
+                  metadata document—navigation, permissions, roles, and URLs
+                  such as <code>/apps/{app-id}/openapi.json</code>—then parses
+                  the JSON.
                   GateDock polls the metadata URL as the health check and sends
                   <code>If-None-Match</code> with the stored ETag. A
                   <code>2xx</code> response or <code>304 Not Modified</code>
@@ -950,6 +956,8 @@
                     no sidebar entries unless <code>navigation</code> is set,
                     and healthy when that <code>GET</code> returns
                     <code>2xx</code> or <code>304 Not Modified</code>.
+                    <code>{app-id}</code> is expanded anywhere in the metadata
+                    document.
                   </p>
                 </div>
 
@@ -989,7 +997,8 @@
   "permissions": [
     "/Routes/{app-id}/Zones",
     "/Routes/{app-id}/Records",
-    "/DNS/Zones/example.com"
+    "/DNS/Zones/example.com",
+    "/Accounting/800101"
   ],
   "roles": [
     {
@@ -1000,6 +1009,13 @@
   ],
   "openapi": "/apps/{app-id}/openapi.json"
 }</code></pre>
+                  <p class="code-note">
+                    <code>permissions</code> is a flat array of path strings.
+                    Roles use <code>roleId</code>. GateDock expands
+                    <code>{app-id}</code> anywhere in the document, including
+                    navigation, permissions, roles, and URLs such as
+                    <code>/apps/{app-id}/openapi.json</code>.
+                  </p>
                 </div>
               </div>
             </div>
