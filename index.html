@@ -727,7 +727,8 @@
               <p>
                 An admin adds an app URL to GateDock’s inventory. GateDock queries
                 the app’s live App Discovery HTTP endpoint for UI Mode, routes,
-                nav, and permissions — no static YAML manifest files.
+                nav, and permissions — no static YAML manifest files. That same
+                metadata fetch is the health check.
               </p>
             </article>
           </div>
@@ -770,7 +771,8 @@
               <p>
                 Each Docked App exposes a live HTTP endpoint. An admin adds the
                 app’s URL to inventory; GateDock queries App Discovery for UI
-                Mode, routes, nav, and permissions.
+                Mode, routes, nav, and permissions. A 2xx or 304 Not Modified
+                metadata response means the Docked App is healthy.
               </p>
             </article>
             <article class="card term-card term-card-wide">
@@ -833,8 +835,11 @@
             <h2>How to Dock an App</h2>
             <p>
               Docking an app is just an HTTP <code class="http-method">GET</code> for <code class="json-inline"><span class="json-brace">{</span><span class="json-key">"JSON"</span><span class="json-punct">:</span> <span class="json-string">"Metadata"</span><span class="json-brace">}</span></code>.
-              Simple apps like a static Markdown wiki can serve it from a static
-              file, while dynamic apps generate the metadata live.
+              That metadata fetch is the health check. Prefer a dynamic
+              endpoint that runs the Docked App’s own checks while it
+              generates the document. A static
+              <code>metadata.json</code> served by a separate web server stays
+              healthy even if the app behind it is dead.
             </p>
           </div>
 
@@ -849,7 +854,9 @@
                   app manifest only requires a <code>name</code>—routes under
                   its <code>app-id</code> automatically proxy to the app’s URL,
                   with sensible defaults you can override by adding optional
-                  metadata as needed.
+                  metadata as needed. Return <code>2xx</code> when the Docked
+                  App is healthy, and a non-2xx status when its own checks
+                  (database, upstreams) fail.
                 </p>
               </li>
               <li class="card protocol-step">
@@ -863,11 +870,17 @@
                   (route grants—even a simple slug wildcard—plus custom/dynamic
                   domain lists), and optional <code>openapi</code> specs. Those
                   keys can be inline JSON or a path to a static
-                  <code>.json</code> file or a dynamic endpoint. Health defaults
-                  to whether the metadata endpoint responds OK; an optional
-                  <code>health</code> URL can run deeper DB/upstream checks—if
-                  an app goes unhealthy, its sidebar nav links turn disabled
-                  and red.
+                  <code>.json</code> file or a dynamic endpoint. GateDock polls
+                  the metadata URL as the health check and sends
+                  <code>If-None-Match</code> with the stored ETag. A
+                  <code>2xx</code> response or <code>304 Not Modified</code>
+                  means healthy. Two consecutive failures mark the Docked App
+                  down; the first success restores healthy. Health states are
+                  <code>healthy</code>, <code>down</code>, and
+                  <code>disabled</code>. When a Docked App is down, GateDock
+                  keeps the cached metadata and greys out its nav links in the
+                  Web Console. Proxied page, API, and script traffic still
+                  flows.
                 </p>
               </li>
               <li class="card protocol-step">
@@ -933,7 +946,8 @@
                     Sensible defaults: <code>server-rendered</code> UI Mode,
                     <code>/apps/&lt;app-id&gt;/*</code> proxied automatically,
                     no sidebar entries unless <code>navigation</code> is set,
-                    and health = <code>200 OK</code>.
+                    and healthy when that <code>GET</code> returns
+                    <code>2xx</code> or <code>304 Not Modified</code>.
                   </p>
                 </div>
 
@@ -964,8 +978,7 @@
   "navigation": "nav.json",
   "permissions": "/api/permissions.php",
   "roles": "roles.json",
-  "openapi": "/api/openapi.json",
-  "health": "/healthz"
+  "openapi": "/api/openapi.json"
 }</code></pre>
                 </div>
               </div>
