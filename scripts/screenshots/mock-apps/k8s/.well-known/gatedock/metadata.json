@@ -1,0 +1,36 @@
+{
+  "name": "Kubernetes Clusters",
+  "version": "1.8.2",
+  "defaultUIMode": "server-rendered",
+  "packages": { "html": "static" },
+  "navigation": [
+    {
+      "category": "Compute",
+      "label": "Kubernetes Clusters",
+      "path": "/",
+      "order": 10,
+      "icon": "boxes"
+    }
+  ],
+  "permissions": [
+    "/Routes/{app-id}",
+    "/Routes/{app-id}/",
+    "/Routes/{app-id}/index.html",
+    "/Routes/{app-id}/app.css",
+    "/K8s/Clusters/prod-east",
+    "/K8s/Clusters/prod-west",
+    "/K8s/Clusters/staging"
+  ],
+  "roles": [
+    {
+      "roleId": "viewer",
+      "name": "Cluster Viewer",
+      "permissions": [
+        "/Routes/{app-id}",
+        "/Routes/{app-id}/",
+        "/Routes/{app-id}/index.html",
+        "/Routes/{app-id}/app.css"
+      ]
+    }
+  ]
+}

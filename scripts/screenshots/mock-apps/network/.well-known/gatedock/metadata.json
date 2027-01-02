@@ -1,0 +1,36 @@
+{
+  "name": "Network",
+  "version": "1.4.0",
+  "defaultUIMode": "server-rendered",
+  "packages": { "html": "static" },
+  "navigation": [
+    {
+      "category": "Networking",
+      "label": "Network",
+      "path": "/",
+      "order": 10,
+      "icon": "network"
+    }
+  ],
+  "permissions": [
+    "/Routes/{app-id}",
+    "/Routes/{app-id}/",
+    "/Routes/{app-id}/index.html",
+    "/Routes/{app-id}/app.css",
+    "/Network/Sites/hq",
+    "/Network/Sites/east",
+    "/Network/Sites/west"
+  ],
+  "roles": [
+    {
+      "roleId": "viewer",
+      "name": "Network Viewer",
+      "permissions": [
+        "/Routes/{app-id}",
+        "/Routes/{app-id}/",
+        "/Routes/{app-id}/index.html",
+        "/Routes/{app-id}/app.css"
+      ]
+    }
+  ]
+}

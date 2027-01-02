@@ -11,18 +11,18 @@
   var slides = [
     {
       src: "/assets/screenshots/01-console-home.webp",
-      alt: "GateDock Web Console home with the sidebar listing Admin pages, the Calculator, and the Sandbox Request Inspector",
+      alt: "GateDock Web Console home with the sidebar listing Admin pages and IT Docked Apps such as Network, IP Addresses, and Kubernetes Clusters",
       caption: "The Web Console is the shared home for every Docked App.",
     },
     {
       src: "/assets/screenshots/02-iam-admin.webp",
-      alt: "IAM Admin Manage Grants dialog for the Finance Analyst role, listing calculator, API, and accounting permission paths",
+      alt: "IAM Admin Manage Grants dialog for the Network Operator role, listing networking Docked App permission paths",
       caption: "IAM Admin assigns roles and path grants to users and groups.",
     },
     {
       src: "/assets/screenshots/03-app-inventory.webp",
-      alt: "App Inventory list of healthy Docked Apps with the Add Docked App dialog open",
-      caption: "App Inventory docks a new app from its URL and metadata.",
+      alt: "App Inventory listing healthy Docked Apps including the calculator and IT tools",
+      caption: "App Inventory docks each app from its URL and metadata.",
     },
     {
       src: "/assets/screenshots/04-audit-log.webp",
@@ -30,9 +30,9 @@
       caption: "The Audit Log Viewer records allows and denies in one place.",
     },
     {
-      src: "/assets/screenshots/05-calculator.webp",
-      alt: "The hosted calculator mounted inside the GateDock Web Console",
-      caption: "A mounted Docked App runs inside the Web Console after SSO.",
+      src: "/assets/screenshots/05-ip-addresses.webp",
+      alt: "The IP Addresses Docked App open inside the GateDock Web Console, showing prefix usage bars",
+      caption: "A Docked App such as IP Addresses runs inside the Web Console after SSO.",
     },
   ];
 

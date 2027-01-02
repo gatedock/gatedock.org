@@ -10,16 +10,15 @@
  * Environment:
  *   GATEDOCK_URL     default http://localhost:8080
  *   CALC_URL         default https://gatedock.org/demo/calc/
- *   SANDBOX_URL      default http://host.docker.internal:9090
- *   CALC_API_URL     default http://host.docker.internal:8093
+ *   MOCK_HOST        default host.docker.internal
  *   OUT_DIR          default ../../assets/screenshots
  *
- * SANDBOX_URL and CALC_API_URL must be reachable from the GateDock process.
+ * MOCK_HOST must be reachable from the GateDock process.
  * Use localhost when GateDock itself runs on the host.
  */
 
 import { chromium } from "playwright";
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -27,12 +26,21 @@ import { fileURLToPath } from "node:url";
 
 const BASE = (process.env.GATEDOCK_URL || "http://localhost:8080").replace(/\/$/, "");
 const CALC_URL = process.env.CALC_URL || "https://gatedock.org/demo/calc/";
-const SANDBOX_URL = process.env.SANDBOX_URL || "http://host.docker.internal:9090";
-const CALC_API_URL = process.env.CALC_API_URL || "http://host.docker.internal:8093";
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const MOCK_HOST = process.env.MOCK_HOST || "host.docker.internal";
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HERE, "../..");
 const OUT_DIR = process.env.OUT_DIR || path.join(ROOT, "assets/screenshots");
 const PASSWORD = "demo-pass-2027";
 const VIEWPORT = { width: 1440, height: 900 };
+
+const MOCK_APPS = [
+  ["network", 9101],
+  ["ipam", 9102],
+  ["k8s", 9103],
+  ["telephony", 9104],
+  ["dns", 9105],
+  ["lb", 9106],
+];
 
 class Client {
   constructor() {
@@ -79,6 +87,43 @@ class Client {
 
 function list(value) {
   return Array.isArray(value) ? value : [];
+}
+
+async function waitFor(url, tries = 40) {
+  for (let i = 0; i < tries; i += 1) {
+    try {
+      const res = await fetch(url);
+      if (res.ok) return;
+    } catch {
+      // retry
+    }
+    await new Promise((resolve) => setTimeout(resolve, 150));
+  }
+  throw new Error(`timed out waiting for ${url}`);
+}
+
+async function startMockApps() {
+  const alreadyUp = await Promise.all(
+    MOCK_APPS.map(async ([, port]) => {
+      try {
+        const res = await fetch(`http://127.0.0.1:${port}/.well-known/gatedock/metadata.json`);
+        return res.ok;
+      } catch {
+        return false;
+      }
+    }),
+  );
+  if (alreadyUp.every(Boolean)) return null;
+
+  const child = spawn("python3", [path.join(HERE, "mock-apps/serve.py")], {
+    stdio: "inherit",
+  });
+  await Promise.all(
+    MOCK_APPS.map(([, port]) =>
+      waitFor(`http://127.0.0.1:${port}/.well-known/gatedock/metadata.json`),
+    ),
+  );
+  return child;
 }
 
 async function seed() {
@@ -129,7 +174,7 @@ async function seed() {
 
   const rolesSpec = [
     ["finance-analyst", "Finance Analyst", "Read finance tools and run the calculator"],
-    ["helpdesk", "Helpdesk", "Open the sandbox request inspector"],
+    ["network-operator", "Network Operator", "Open the IT networking Docked Apps"],
   ];
   const roles = {};
   const existingRoles = Object.fromEntries(
@@ -160,19 +205,18 @@ async function seed() {
   }
 
   const appsSpec = [
-    ["calc", CALC_URL, ""],
-    ["sandbox", SANDBOX_URL, ""],
-    ["calc-api", CALC_API_URL, ""],
+    ["calc", CALC_URL],
+    ...MOCK_APPS.map(([id, port]) => [id, `http://${MOCK_HOST}:${port}`]),
   ];
   const existingApps = Object.fromEntries(
     list((await admin.request("GET", "/apps/inventory/api/apps")).data).map((a) => [a.id, a]),
   );
-  for (const [id, base_url, metadata_url] of appsSpec) {
+  for (const [id, base_url] of appsSpec) {
     if (!existingApps[id]) {
       await admin.request("POST", "/apps/inventory/api/apps", {
         id,
         base_url,
-        metadata_url,
+        metadata_url: "",
         enabled: true,
       });
     }
@@ -196,11 +240,21 @@ async function seed() {
 
   await grant("group", groups["finance-team"].id, "/Routes/calc/*");
   await grant("role", roles["finance-analyst"].id, "/Routes/calc/*");
-  await grant("role", roles["finance-analyst"].id, "/Routes/calc-api/*");
   await grant("role", roles["finance-analyst"].id, "/Accounting/800101");
-  await grant("role", roles["finance-analyst"].id, "/Routes/sandbox/inspect");
-  await grant("role", roles["helpdesk"].id, "/Routes/sandbox/*");
-  await grant("user", users["diego.m"].id, "/Routes/sandbox/inspect");
+  await grant("role", roles["network-operator"].id, "/Routes/network/*");
+  await grant("role", roles["network-operator"].id, "/Routes/ipam/*");
+  await grant("role", roles["network-operator"].id, "/Routes/dns/*");
+  await grant("role", roles["network-operator"].id, "/Routes/lb/*");
+  await grant("role", roles["network-operator"].id, "/IPAM/Prefixes/192.0.2.0");
+  await grant("role", roles["network-operator"].id, "/Network/Sites/hq");
+  await grant("group", groups["it-ops"].id, "/Routes/network/*");
+  await grant("group", groups["it-ops"].id, "/Routes/ipam/*");
+  await grant("group", groups["it-ops"].id, "/Routes/k8s/*");
+  await grant("group", groups["it-ops"].id, "/Routes/telephony/*");
+  await grant("group", groups["it-ops"].id, "/Routes/dns/*");
+  await grant("group", groups["it-ops"].id, "/Routes/lb/*");
+  await grant("group", groups["it-ops"].id, "/Routes/calc/*");
+  await grant("user", users["diego.m"].id, "/Routes/k8s/*");
 
   async function assignGroupRole(groupId, roleId) {
     try {
@@ -219,23 +273,19 @@ async function seed() {
 
   await assignGroupRole(groups["it-ops"].id, "rol_system_app_admin");
   await assignGroupRole(groups["finance-team"].id, roles["finance-analyst"].id);
-  await assignUserRole(users["james.ok"].id, roles["helpdesk"].id);
+  await assignUserRole(users["james.ok"].id, roles["network-operator"].id);
   if (bySlug["calc:user"]) {
     await assignGroupRole(groups["calculator-users"].id, bySlug["calc:user"].id);
   }
-  if (bySlug["sandbox:viewer"]) {
-    try {
-      await admin.request("POST", `/apps/iam/api/roles/${roles["helpdesk"].id}/inherits`, {
-        role_id: bySlug["sandbox:viewer"].id,
-      });
-    } catch (err) {
-      if (!String(err.message).includes(" -> 4")) throw err;
+  for (const slug of ["network:viewer", "ipam:viewer", "k8s:viewer", "telephony:viewer", "dns:viewer", "lb:viewer"]) {
+    if (bySlug[slug]) {
+      await assignGroupRole(groups["it-ops"].id, bySlug[slug].id);
     }
   }
 
   await admin.request("PUT", "/api/console/pins", [
-    { app_id: "calc", path: "/", label: "Calculator" },
-    { app_id: "sandbox", path: "/inspect", label: "Request Inspector" },
+    { app_id: "ipam", path: "/", label: "IP Addresses" },
+    { app_id: "k8s", path: "/", label: "Kubernetes Clusters" },
     { app_id: "iam", path: "/", label: "Users & Permissions" },
   ]);
 
@@ -259,11 +309,11 @@ async function browseAsUsers(browser) {
     ["alice", PASSWORD, ["/apps/calc/"]],
     ["bob.chen", PASSWORD, ["/apps/calc/"]],
     ["sofia.r", PASSWORD, ["/apps/calc/"]],
-    ["lena.p", PASSWORD, ["/apps/calc/", "/apps/sandbox/inspect"]],
-    ["priya.n", PASSWORD, ["/apps/calc/", "/apps/iam/", "/apps/inventory/"]],
-    ["james.ok", PASSWORD, ["/apps/sandbox/inspect", "/apps/audit/", "/apps/iam/"]],
-    ["marcus.w", PASSWORD, ["/apps/inventory/", "/apps/iam/"]],
-    ["diego.m", PASSWORD, ["/apps/sandbox/inspect"]],
+    ["lena.p", PASSWORD, ["/apps/calc/", "/apps/ipam/"]],
+    ["priya.n", PASSWORD, ["/apps/calc/", "/apps/iam/", "/apps/inventory/", "/apps/ipam/"]],
+    ["james.ok", PASSWORD, ["/apps/network/", "/apps/dns/", "/apps/audit/", "/apps/iam/"]],
+    ["marcus.w", PASSWORD, ["/apps/inventory/", "/apps/iam/", "/apps/k8s/", "/apps/lb/"]],
+    ["diego.m", PASSWORD, ["/apps/k8s/", "/apps/telephony/"]],
   ];
   for (const [username, password, paths] of journeys) {
     const context = await browser.newContext({ viewport: VIEWPORT });
@@ -327,13 +377,14 @@ async function capture() {
   }
   await page.keyboard.press("Escape");
   await page.waitForTimeout(400);
-  // Nudge the grid so a deny row is fully in frame under the recent admin loads.
-  await page.locator(".gd-app").evaluate(() => {
-    const deny = Array.from(document.querySelectorAll("td, span, div")).find((el) =>
-      (el.textContent || "").trim() === "deny",
-    );
-    if (deny) deny.scrollIntoView({ block: "center", inline: "nearest" });
-  });
+  const grid = page.locator(".gd-table-wrap");
+  for (let i = 0; i < 24; i += 1) {
+    if (await page.getByText("deny", { exact: true }).count()) break;
+    await grid.evaluate((el) => {
+      el.scrollTop += 280;
+    });
+    await page.waitForTimeout(150);
+  }
   await page.waitForTimeout(300);
   shots.push(["04-audit-log", path.join(tmp, "04-audit-log.png")]);
   await page.screenshot({ path: shots.at(-1)[1] });
@@ -347,52 +398,58 @@ async function capture() {
   await page.waitForTimeout(1200);
   await page.selectOption('select[aria-label="Filter by type"]', "role");
   await page.waitForTimeout(400);
-  const financeRow = page.locator("tr", { hasText: "Finance Analyst" });
-  await financeRow.locator('input[type="checkbox"]').check();
+  const operatorRow = page.locator("tr", { hasText: "Network Operator" });
+  await operatorRow.locator('input[type="checkbox"]').check();
   await page.getByRole("button", { name: "Manage Grants" }).click();
   await page.waitForTimeout(800);
   shots.push(["02-iam-admin", path.join(tmp, "02-iam-admin.png")]);
   await page.screenshot({ path: shots.at(-1)[1] });
 
   await page.goto(`${BASE}/apps/inventory/`, { waitUntil: "domcontentloaded" });
-  await page.waitForTimeout(1000);
-  await page.getByRole("button", { name: "Add Docked App" }).click();
-  await page.waitForTimeout(300);
-  await page.getByLabel("App ID", { exact: true }).fill("wiki");
-  await page.getByLabel("Base URL", { exact: true }).fill("https://wiki.internal.examplecorp.com");
-  await page.waitForTimeout(300);
+  await page.waitForTimeout(1200);
   shots.push(["03-app-inventory", path.join(tmp, "03-app-inventory.png")]);
   await page.screenshot({ path: shots.at(-1)[1] });
 
   await context.close();
 
-  const alice = await browser.newContext({
+  const ops = await browser.newContext({
     viewport: VIEWPORT,
     deviceScaleFactor: 2,
   });
-  const alicePage = await alice.newPage();
-  await login(alicePage, "alice", PASSWORD);
-  await alicePage.goto(`${BASE}/apps/calc/`, { waitUntil: "domcontentloaded" });
-  await alicePage.waitForTimeout(1200);
-  for (const name of ["7", "8", "Multiply", "6", "Equals"]) {
-    const button = alicePage.getByRole("button", { name, exact: true });
-    if (await button.count()) {
-      await button.click();
-    }
-  }
-  await alicePage.waitForTimeout(300);
-  shots.push(["05-calculator", path.join(tmp, "05-calculator.png")]);
-  await alicePage.screenshot({ path: shots.at(-1)[1] });
-  await alice.close();
+  const opsPage = await ops.newPage();
+  await login(opsPage, "marcus.w", PASSWORD);
+  await opsPage.goto(`${BASE}/`, { waitUntil: "domcontentloaded" });
+  await opsPage.waitForTimeout(800);
+  await opsPage.getByRole("link", { name: "IP Addresses" }).first().click();
+  await opsPage
+    .frameLocator("iframe")
+    .locator("h1", { hasText: "IP Addresses" })
+    .waitFor({ timeout: 15000 });
+  await opsPage.waitForTimeout(500);
+  shots.push(["05-ip-addresses", path.join(tmp, "05-ip-addresses.png")]);
+  await opsPage.screenshot({ path: shots.at(-1)[1] });
+  await ops.close();
   await browser.close();
+
+  const stale = path.join(OUT_DIR, "05-calculator.webp");
+  if (fs.existsSync(stale)) fs.unlinkSync(stale);
 
   for (const [name, pngPath] of shots) {
     const webpPath = path.join(OUT_DIR, `${name}.webp`);
     convertToWebp(pngPath, webpPath);
     const size = fs.statSync(webpPath).size;
     console.log(`${name}.webp ${(size / 1024).toFixed(1)} KiB`);
+    const artifacts = "/opt/cursor/artifacts";
+    if (fs.existsSync(artifacts)) {
+      fs.copyFileSync(pngPath, path.join(artifacts, `${name}.png`));
+    }
   }
 }
 
-await seed();
-await capture();
+const mockServer = await startMockApps();
+try {
+  await seed();
+  await capture();
+} finally {
+  if (mockServer) mockServer.kill("SIGTERM");
+}
