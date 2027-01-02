@@ -1892,17 +1892,37 @@ body.nav-open {
   list-style: none;
 }
 
+.qs-nodes li {
+  display: grid;
+}
+
 .qs-node {
+  appearance: none;
   width: 2rem;
   height: 2rem;
+  padding: 0;
   border-radius: 999px;
   display: grid;
   place-items: center;
   background: var(--white);
   color: var(--slate-700);
   border: 2px solid var(--slate-200);
+  font: inherit;
   font-size: 0.85rem;
   font-weight: 700;
+  cursor: pointer;
+}
+
+.qs-node:hover {
+  border-color: var(--sky-600);
+  color: var(--sky-700);
+}
+
+.qs-node.is-done:hover,
+.qs-node.is-active:hover {
+  background: var(--sky-800);
+  border-color: var(--sky-800);
+  color: var(--white);
 }
 
 .qs-node.is-done,
@@ -2180,6 +2200,7 @@ body.nav-open {
 .qs-back:focus-visible,
 .qs-next:focus-visible,
 .qs-dot:focus-visible,
+.qs-node:focus-visible,
 .qs-copy:focus-visible {
   outline: 2px solid var(--sky-700);
   outline-offset: 2px;

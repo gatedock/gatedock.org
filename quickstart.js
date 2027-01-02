@@ -5,6 +5,7 @@
   var track = root.querySelector(".qs-track");
   var slides = Array.prototype.slice.call(root.querySelectorAll(".qs-slide"));
   var dots = Array.prototype.slice.call(root.querySelectorAll(".qs-dot"));
+  var nodes = Array.prototype.slice.call(root.querySelectorAll(".qs-node"));
   var backBtn = root.querySelector(".qs-back");
   var nextBtn = root.querySelector(".qs-next");
   var live = document.getElementById("qs-live");
@@ -119,9 +120,12 @@
       dot.setAttribute("aria-current", active ? "step" : "false");
       dot.classList.toggle("is-active", active);
     });
-    root.querySelectorAll(".qs-node").forEach(function (node, i) {
-      node.classList.toggle("is-active", i === index);
+    nodes.forEach(function (node, i) {
+      var active = i === index;
+      node.classList.toggle("is-active", active);
       node.classList.toggle("is-done", i < index);
+      if (active) node.setAttribute("aria-current", "step");
+      else node.removeAttribute("aria-current");
     });
     if (backBtn) backBtn.disabled = index === 0;
     if (nextBtn) nextBtn.disabled = index === slides.length - 1;
@@ -153,6 +157,11 @@
   }
   dots.forEach(function (dot, i) {
     dot.addEventListener("click", function () {
+      setIndex(i, false);
+    });
+  });
+  nodes.forEach(function (node, i) {
+    node.addEventListener("click", function () {
       setIndex(i, false);
     });
   });

@@ -207,18 +207,28 @@
             aria-label="Quick Start"
             tabindex="0"
           >
-            <div class="qs-progress" aria-hidden="true">
-              <svg class="qs-path" xmlns="http://www.w3.org/2000/svg">
+            <div class="qs-progress">
+              <svg class="qs-path" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <path class="qs-path-base" fill="none"></path>
                 <path class="qs-path-line" fill="none"></path>
                 <polygon class="qs-path-arrow" points="0,-8 16,0 0,8"></polygon>
               </svg>
               <ol class="qs-nodes">
-                <li class="qs-node is-active">1</li>
-                <li class="qs-node">2</li>
-                <li class="qs-node">3</li>
-                <li class="qs-node">4</li>
-                <li class="qs-node">5</li>
+                <li>
+                  <button class="qs-node is-active" type="button" aria-label="Go to step 1: Start GateDock" aria-current="step">1</button>
+                </li>
+                <li>
+                  <button class="qs-node" type="button" aria-label="Go to step 2: Create an App Administrator">2</button>
+                </li>
+                <li>
+                  <button class="qs-node" type="button" aria-label="Go to step 3: Dock the calculator">3</button>
+                </li>
+                <li>
+                  <button class="qs-node" type="button" aria-label="Go to step 4: Grant access">4</button>
+                </li>
+                <li>
+                  <button class="qs-node" type="button" aria-label="Go to step 5: See the trail">5</button>
+                </li>
               </ol>
             </div>
 
