@@ -245,7 +245,7 @@ async function seed() {
   await grant("role", roles["network-operator"].id, "/Routes/ipam/*");
   await grant("role", roles["network-operator"].id, "/Routes/dns/*");
   await grant("role", roles["network-operator"].id, "/Routes/lb/*");
-  await grant("role", roles["network-operator"].id, "/IPAM/Prefixes/192.0.2.0");
+  await grant("role", roles["network-operator"].id, "/IPAM/Networks/192.0.2.0/24");
   await grant("role", roles["network-operator"].id, "/Network/Sites/hq");
   await grant("group", groups["it-ops"].id, "/Routes/network/*");
   await grant("group", groups["it-ops"].id, "/Routes/ipam/*");
