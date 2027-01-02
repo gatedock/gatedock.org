@@ -8,6 +8,15 @@ wrangler.jsonc
 .gitignore
 scripts/
 
+# Bridge Game Vite source and working build (published files sit next to them)
+bridge-game/src/
+bridge-game/public/
+bridge-game/dist/
+bridge-game/app.html
+bridge-game/package.json
+bridge-game/package-lock.json
+bridge-game/vite.config.js
+
 # Repo docs and license text (not linked from the site)
 README.md
 LICENSE

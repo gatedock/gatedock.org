@@ -1,0 +1,6 @@
+node_modules/
+bridge-game/node_modules/
+bridge-game/dist/
+.DS_Store
+.env
+.env.*

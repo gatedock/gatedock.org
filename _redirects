@@ -1,0 +1,3 @@
+# Folder-style /play/ would make relative URLs resolve under /play/.
+# Send those hits to the extensionless Page, which serves play.html.
+/bridge-game/play/  /bridge-game/play  301
