@@ -70,10 +70,29 @@
     }
     var length = path.getTotalLength ? path.getTotalLength() : 0;
     if (length) {
+      var target = length;
+      if (index < slides.length - 1) {
+        target = lengthAtPoint(path, points[index], length);
+      }
       path.style.strokeDasharray = String(length);
-      var shown = (index + 1) / slides.length;
-      path.style.strokeDashoffset = String(length * (1 - shown));
+      path.style.strokeDashoffset = String(Math.max(0, length - target));
     }
+  }
+
+  function lengthAtPoint(pathEl, point, length) {
+    var best = 0;
+    var bestDist = Infinity;
+    var steps = Math.max(40, Math.round(length / 4));
+    for (var i = 0; i <= steps; i += 1) {
+      var at = (length * i) / steps;
+      var sample = pathEl.getPointAtLength(at);
+      var dist = Math.hypot(sample.x - point.x, sample.y - point.y);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = at;
+      }
+    }
+    return best;
   }
 
   function setIndex(next, focusSlide) {
@@ -97,8 +116,10 @@
     if (backBtn) backBtn.disabled = index === 0;
     if (nextBtn) nextBtn.disabled = index === slides.length - 1;
     root.classList.toggle("qs-reduce", reduce.matches);
+    root.setAttribute("data-step", String(index + 1));
     announce();
     drawPath();
+    window.requestAnimationFrame(drawPath);
     if (focusSlide) {
       var heading = slides[index].querySelector("h3");
       if (heading) heading.focus();

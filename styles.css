@@ -1912,6 +1912,10 @@ body.nav-open {
   color: var(--white);
 }
 
+.qs-node.is-active {
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.28);
+}
+
 .qs-viewport {
   overflow: hidden;
   border-radius: 18px;
@@ -1943,26 +1947,14 @@ body.nav-open {
 .qs-slide-4 { background: var(--sky-700); }
 .qs-slide-5 { background: var(--slate-900); }
 
-.qs-art,
 .qs-slide-path {
   position: absolute;
-  pointer-events: none;
-}
-
-.qs-art {
-  right: 0.7rem;
-  bottom: 2.1rem;
-  width: min(46%, 320px);
-  height: auto;
-  opacity: 0.9;
-}
-
-.qs-slide-path {
   left: 0;
   right: 0;
   bottom: 0.4rem;
   width: 100%;
   height: 48px;
+  pointer-events: none;
 }
 
 .qs-slide-path path {
@@ -2199,13 +2191,6 @@ body.nav-open {
   .qs-slide {
     min-height: 26rem;
     padding: 1.35rem 1.1rem 1.4rem;
-  }
-
-  .qs-art {
-    right: 0.15rem;
-    bottom: 2.3rem;
-    width: min(58%, 210px);
-    opacity: 0.72;
   }
 
   .qs-controls {
