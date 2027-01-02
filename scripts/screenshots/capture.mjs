@@ -245,7 +245,8 @@ async function seed() {
   await grant("role", roles["network-operator"].id, "/Routes/ipam/*");
   await grant("role", roles["network-operator"].id, "/Routes/dns/*");
   await grant("role", roles["network-operator"].id, "/Routes/lb/*");
-  await grant("role", roles["network-operator"].id, "/IPAM/Prefixes/192.0.2.0");
+  await grant("role", roles["network-operator"].id, "/IPAM/Networks/*");
+  await grant("role", roles["network-operator"].id, "/IPAM/Networks/VoIP");
   await grant("role", roles["network-operator"].id, "/Network/Sites/hq");
   await grant("group", groups["it-ops"].id, "/Routes/network/*");
   await grant("group", groups["it-ops"].id, "/Routes/ipam/*");
@@ -254,7 +255,11 @@ async function seed() {
   await grant("group", groups["it-ops"].id, "/Routes/dns/*");
   await grant("group", groups["it-ops"].id, "/Routes/lb/*");
   await grant("group", groups["it-ops"].id, "/Routes/calc/*");
+  await grant("group", groups["it-ops"].id, "/IPAM/Networks/*");
+  await grant("group", groups["it-ops"].id, "/IPAM/Networks/VoIP");
   await grant("user", users["diego.m"].id, "/Routes/k8s/*");
+  await grant("user", users["james.ok"].id, "/IPAM/Networks/*");
+  await grant("user", users["james.ok"].id, "/IPAM/Networks/VoIP");
 
   async function assignGroupRole(groupId, roleId) {
     try {

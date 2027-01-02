@@ -31,7 +31,7 @@ When GateDock runs on the host, set `MOCK_HOST=localhost` (step 3).
 | App ID | Port | Page |
 |---|---|---|
 | `network` | 9101 | VLANs and sites |
-| `ipam` | 9102 | IP prefixes and allocations |
+| `ipam` | 9102 | IP networks and allocations |
 | `k8s` | 9103 | Kubernetes clusters |
 | `telephony` | 9104 | Extensions and SIP trunks |
 | `dns` | 9105 | DNS zones |

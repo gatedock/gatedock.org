@@ -40,7 +40,7 @@
     {
       src: "/assets/screenshots/05-ip-addresses.webp",
       url: "console.examplecorp.com/apps/ipam/",
-      alt: "The IP Addresses Docked App open inside the GateDock Web Console, showing prefix usage bars",
+      alt: "The IP Addresses Docked App open inside the GateDock Web Console, showing network usage bars",
       caption: "A Docked App such as IP Addresses runs inside the Web Console after SSO.",
     },
   ];
