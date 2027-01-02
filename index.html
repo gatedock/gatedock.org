@@ -732,6 +732,16 @@
             </div>
 
             <div class="qs-viewport">
+              <div class="qs-nav">
+                <button class="qs-back" type="button">
+                  <svg class="qs-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+                  Back
+                </button>
+                <button class="qs-next" type="button">
+                  Next
+                  <svg class="qs-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+                </button>
+              </div>
               <div class="qs-track">
                 <article class="qs-slide qs-slide-1" aria-labelledby="qs-title-1">
                   <svg class="qs-slide-path" viewBox="0 0 320 48" aria-hidden="true">
@@ -856,6 +866,27 @@
                     which logs each addition with an audit note.
                   </p>
                   <p class="qs-done">Congratulations, you’ve docked your first app.</p>
+                  <aside class="qs-bonus" aria-labelledby="qs-bonus-title">
+                    <h4 id="qs-bonus-title">Bonus: you’ve earned a break</h4>
+                    <p>
+                      Dock the Bridge Game the same way as the calculator, then
+                      grant yourself (or the <code>calculator-users</code> group)
+                      its <code>player</code> role.
+                    </p>
+                    <div class="qs-code" tabindex="0" aria-label="Bridge Game URL">
+                      <code>https://gatedock.org/demo/bridge-game/</code>
+                      <button
+                        class="qs-copy"
+                        type="button"
+                        data-copy="https://gatedock.org/demo/bridge-game/"
+                        data-copy-label="Copy Bridge Game URL"
+                        aria-label="Copy Bridge Game URL"
+                      >
+                        <svg class="qs-icon qs-icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        <svg class="qs-icon qs-icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </button>
+                    </div>
+                  </aside>
                   <p class="qs-more">When you’re ready, learn more:</p>
                   <p class="qs-actions">
                     <a class="qs-btn" href="https://github.com/gatedock" rel="noopener noreferrer">GitHub</a>
@@ -866,10 +897,6 @@
             </div>
 
             <div class="qs-controls">
-              <button class="qs-back" type="button">
-                <svg class="qs-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
-                Back
-              </button>
               <div class="qs-dots" role="tablist" aria-label="Quick Start steps">
                 <button class="qs-dot is-active" type="button" aria-label="Step 1: Start GateDock" aria-current="step"></button>
                 <button class="qs-dot" type="button" aria-label="Step 2: Create an App Administrator"></button>
@@ -877,10 +904,6 @@
                 <button class="qs-dot" type="button" aria-label="Step 4: Grant access"></button>
                 <button class="qs-dot" type="button" aria-label="Step 5: See the trail"></button>
               </div>
-              <button class="qs-next" type="button">
-                Next
-                <svg class="qs-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
-              </button>
             </div>
             <p class="qs-live visually-hidden" id="qs-live" aria-live="polite"></p>
           </div>
