@@ -1,0 +1,8 @@
+# Docking Protocol metadata must be JSON with a short cache so GateDock
+# re-reads a refreshed calculator quickly. The mounted bundle is JavaScript.
+/demo/calc/.well-known/gatedock/metadata.json
+  Content-Type: application/json
+  Cache-Control: public, max-age=60
+
+/demo/calc/ui/calc-static.js
+  Content-Type: text/javascript; charset=utf-8

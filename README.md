@@ -10,9 +10,13 @@ This repository is intentionally **zero-build**: plain HTML, CSS, and brand asse
 |------|---------|
 | `index.html` | Site content |
 | `styles.css` | Layout and brand palette |
+| `quickstart.js` | Quick Start carousel |
 | `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Root favicons |
 | `brand/` | Official GateDock brand pack |
 | `assets/hero/` | Hero loop (WebM/MP4), poster stills, and OG image |
+| `demo/calc/` | Vendored [calc-static](https://github.com/gatedock/example-docked-apps) release, served at `/demo/calc/` |
+| `_headers` | Content-Type and cache headers for the calculator metadata and bundle |
+| `scripts/update-calc.sh` | Refresh `demo/calc/` from a calc-static GitHub release tag |
 
 ### Brand assets (`brand/`)
 
@@ -20,6 +24,16 @@ This repository is intentionally **zero-build**: plain HTML, CSS, and brand asse
 - Lockups: `gatedock-lockup-light.svg`, `gatedock-lockup-dark.svg`
 - Favicons / icons: `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`
 - GitHub avatars: `github-avatar-light.png`, `github-avatar-dark.png`
+
+### Hosted calculator
+
+The Quick Start docks `https://gatedock.org/demo/calc/`. `demo/calc/VERSION` records the vendored tag.
+
+```bash
+scripts/update-calc.sh calc-static-v0.1.0
+```
+
+The script downloads the release zip, replaces `demo/calc/`, writes `VERSION`, and prints the git diff. GateDock reads `https://gatedock.org/demo/calc/.well-known/gatedock/metadata.json`.
 
 ## Local preview
 

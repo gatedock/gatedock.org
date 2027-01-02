@@ -6,6 +6,7 @@ node_modules/
 .assetsignore
 wrangler.jsonc
 .gitignore
+scripts/
 
 # Repo docs and license text (not linked from the site)
 README.md
@@ -27,3 +28,6 @@ assets/**/originals/
 gatedock-hero-loop*.mp4
 gatedock-hero-volleyball*.mp4
 assets/**/*-source.*
+
+# Keep Docking Protocol metadata published. Wrangler uploads this dot-directory
+# unless an ignore rule matches it; do not add .well-known or .* here.
