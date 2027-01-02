@@ -1,0 +1,38 @@
+{
+  "name": "Telephony",
+  "version": "3.0.1",
+  "defaultUIMode": "server-rendered",
+  "packages": { "html": "static" },
+  "navigation": [
+    {
+      "category": "Voice",
+      "label": "Telephony",
+      "path": "/",
+      "order": 10,
+      "icon": "phone"
+    }
+  ],
+  "permissions": [
+    "/Routes/{app-id}",
+    "/Routes/{app-id}/",
+    "/Routes/{app-id}/index.html",
+    "/Routes/{app-id}/app.css",
+    "/Voice/Extensions/1001",
+    "/Voice/Extensions/1002",
+    "/Voice/Extensions/1104",
+    "/Voice/Trunks/hq-sip",
+    "/Voice/Trunks/east-sip"
+  ],
+  "roles": [
+    {
+      "roleId": "viewer",
+      "name": "Telephony Viewer",
+      "permissions": [
+        "/Routes/{app-id}",
+        "/Routes/{app-id}/",
+        "/Routes/{app-id}/index.html",
+        "/Routes/{app-id}/app.css"
+      ]
+    }
+  ]
+}

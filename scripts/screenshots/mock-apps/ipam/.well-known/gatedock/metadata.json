@@ -1,0 +1,38 @@
+{
+  "name": "IP Addresses",
+  "version": "2.1.0",
+  "defaultUIMode": "server-rendered",
+  "packages": { "html": "static" },
+  "navigation": [
+    {
+      "category": "Networking",
+      "label": "IP Addresses",
+      "path": "/",
+      "order": 20,
+      "icon": "map-pin"
+    }
+  ],
+  "permissions": [
+    "/Routes/{app-id}",
+    "/Routes/{app-id}/",
+    "/Routes/{app-id}/index.html",
+    "/Routes/{app-id}/app.css",
+    "/IPAM/Prefixes/10.20.0.0",
+    "/IPAM/Prefixes/10.20.16.0",
+    "/IPAM/Prefixes/192.0.2.0",
+    "/IPAM/Prefixes/198.51.100.0",
+    "/IPAM/Prefixes/203.0.113.0"
+  ],
+  "roles": [
+    {
+      "roleId": "viewer",
+      "name": "IPAM Viewer",
+      "permissions": [
+        "/Routes/{app-id}",
+        "/Routes/{app-id}/",
+        "/Routes/{app-id}/index.html",
+        "/Routes/{app-id}/app.css"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Telephony</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <main class="page">
+      <div class="top">
+        <div>
+          <h1>Telephony</h1>
+          <p class="lede">Extensions and SIP trunks. Numbers use the 555 exchange.</p>
+        </div>
+        <div class="actions">
+          <button type="button">Call logs</button>
+          <button type="button" class="btn-primary">Add extension</button>
+        </div>
+      </div>
+      <section class="stats">
+        <div class="stat"><div class="label">Extensions</div><div class="value">86</div></div>
+        <div class="stat"><div class="label">Registered</div><div class="value">79</div></div>
+        <div class="stat"><div class="label">SIP trunks</div><div class="value">2</div></div>
+        <div class="stat"><div class="label">Active calls</div><div class="value">4</div></div>
+      </section>
+      <div class="split">
+        <section class="card">
+          <h2>Extensions</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Ext</th>
+                <th>Name</th>
+                <th>DID</th>
+                <th>Device</th>
+                <th>State</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">1001</td>
+                <td>Alice Nguyen</td>
+                <td class="mono">+1 555-0101</td>
+                <td>desk.examplecorp.com</td>
+                <td><span class="pill ok">registered</span></td>
+              </tr>
+              <tr>
+                <td class="mono">1002</td>
+                <td>Bob Chen</td>
+                <td class="mono">+1 555-0102</td>
+                <td>softphone</td>
+                <td><span class="pill ok">registered</span></td>
+              </tr>
+              <tr>
+                <td class="mono">1104</td>
+                <td>Helpdesk queue</td>
+                <td class="mono">+1 555-0140</td>
+                <td>queue</td>
+                <td><span class="pill info">4 waiting</span></td>
+              </tr>
+              <tr>
+                <td class="mono">1200</td>
+                <td>Marcus Webb</td>
+                <td class="mono">+1 555-0120</td>
+                <td>desk.examplecorp.com</td>
+                <td><span class="pill warn">offline</span></td>
+              </tr>
+              <tr>
+                <td class="mono">1308</td>
+                <td>Conference A</td>
+                <td class="mono">+1 555-0188</td>
+                <td>bridge</td>
+                <td><span class="pill ok">idle</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="card">
+          <h2>SIP trunks</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Trunk</th>
+                <th>Peer</th>
+                <th>Channels</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>hq-sip</td>
+                <td class="mono">sip.example.com</td>
+                <td>18 / 30</td>
+              </tr>
+              <tr>
+                <td>east-sip</td>
+                <td class="mono">east-sip.example.com</td>
+                <td>6 / 20</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="note">Primary DID block: <span class="mono">+1 555-0100</span> through <span class="mono">+1 555-0199</span>.</p>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

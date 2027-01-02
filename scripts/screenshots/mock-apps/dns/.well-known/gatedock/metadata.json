@@ -1,0 +1,36 @@
+{
+  "name": "DNS",
+  "version": "1.2.0",
+  "defaultUIMode": "server-rendered",
+  "packages": { "html": "static" },
+  "navigation": [
+    {
+      "category": "Networking",
+      "label": "DNS",
+      "path": "/",
+      "order": 30,
+      "icon": "globe"
+    }
+  ],
+  "permissions": [
+    "/Routes/{app-id}",
+    "/Routes/{app-id}/",
+    "/Routes/{app-id}/index.html",
+    "/Routes/{app-id}/app.css",
+    "/DNS/Zones/example.com",
+    "/DNS/Zones/examplecorp.com",
+    "/DNS/Zones/ops.examplecorp.com"
+  ],
+  "roles": [
+    {
+      "roleId": "viewer",
+      "name": "DNS Viewer",
+      "permissions": [
+        "/Routes/{app-id}",
+        "/Routes/{app-id}/",
+        "/Routes/{app-id}/index.html",
+        "/Routes/{app-id}/app.css"
+      ]
+    }
+  ]
+}
