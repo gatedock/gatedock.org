@@ -3,8 +3,14 @@ export const BEST_KEY = "gatedock.bridge-game.best";
 export const WORLD = { w: 960, h: 540 };
 
 export const MIN_GAP = 26;
-const RELEASE_X = 268;
+export const BRIDGE_LEFT = 418;
+export const BRIDGE_RIGHT = 542;
+// Two-thirds of the way from the bridge back toward the left edge.
+export const LIGHT_X = Math.round(BRIDGE_LEFT / 3);
+export const STOP_LINE = LIGHT_X - 12;
 const ROAD_Y = 338;
+const YELLOW_TIME = 0.38;
+const MAX_WAITING = 3;
 
 const CAR_STYLES = ["sedan", "hatch", "wagon"];
 const TRUCK_STYLES = ["box", "flatbed"];
@@ -29,17 +35,19 @@ export function saveBest(score) {
 
 function levelSpec(level) {
   const n = Math.max(1, level);
-  const truckSpeed = 108 + Math.min(n, 6) * 3;
-  const truckCross = (530 - RELEASE_X + 148 + MIN_GAP) / truckSpeed;
   return {
     vehiclesToClear: 6 + Math.min(n, 6),
-    closed: Math.max(truckCross + 0.55, 3.35 - n * 0.12),
-    warning: 0.62,
-    opening: Math.max(0.42, 0.78 - n * 0.03),
-    open: Math.max(1.2, 2.15 - n * 0.07),
-    closing: Math.max(0.42, 0.78 - n * 0.03),
-    truckChance: n === 1 ? 0 : Math.min(0.5, 0.14 + n * 0.06),
-    speedScale: 1 + (n - 1) * 0.045,
+    // Long enough for a slow truck waiting at the stop line to clear
+    // if the light goes green as the span finishes closing.
+    closed: Math.max(6.4, 7.15 - n * 0.12),
+    warning: 0.7,
+    opening: Math.max(0.46, 0.8 - n * 0.03),
+    open: Math.max(1.35, 2.2 - n * 0.06),
+    closing: Math.max(0.46, 0.8 - n * 0.03),
+    truckChance: n === 1 ? 0 : Math.min(0.46, 0.16 + n * 0.05),
+    speedScale: 1 + (n - 1) * 0.035,
+    arriveMin: Math.max(1.15, 1.7 - n * 0.06),
+    arriveMax: Math.max(2.1, 2.9 - n * 0.08),
   };
 }
 
@@ -61,6 +69,10 @@ function pickVehicle(spec, rng) {
     score: truck ? 25 : 10,
     color: colors[Math.floor(rng() * colors.length)],
     wheel: 0,
+    passed: false,
+    crashed: false,
+    scored: false,
+    fall: 0,
   };
 }
 
@@ -70,15 +82,6 @@ function makeRng(seed) {
     s = (s * 1664525 + 1013904223) >>> 0;
     return s / 4294967296;
   };
-}
-
-function layoutQueue(queue) {
-  let front = RELEASE_X;
-  for (const vehicle of queue) {
-    vehicle.x = front - vehicle.length;
-    vehicle.speed = 0;
-    front = vehicle.x - MIN_GAP;
-  }
 }
 
 export function createGame(options = {}) {
@@ -95,21 +98,47 @@ export function createGame(options = {}) {
     bridgeT: 0,
     bridge: "closed",
     openAmount: 0,
-    queue: [],
-    drivers: [],
+    vehicles: [],
     boats: [],
     flash: 0,
     banner: "",
     bannerT: 0,
     reducedMotion,
     time: 0,
+    held: false,
+    signal: "red",
+    yellowT: 0,
+    arriveIn: 0.8,
   };
 
-  function fillQueue() {
-    while (state.queue.length < 5) {
-      state.queue.push(pickVehicle(state.spec, rng));
+  function waitingCount() {
+    return state.vehicles.filter(
+      (vehicle) => !vehicle.crashed && !vehicle.passed && vehicle.x + vehicle.length <= STOP_LINE + 1,
+    ).length;
+  }
+
+  function roomToArrive() {
+    const inbound = state.vehicles.filter((vehicle) => !vehicle.crashed && vehicle.x < STOP_LINE);
+    if (!inbound.length) return true;
+    const rear = inbound.reduce((left, vehicle) => (vehicle.x < left.x ? vehicle : left));
+    return rear.x > MIN_GAP + 8;
+  }
+
+  function scheduleArrival() {
+    const span = state.spec.arriveMax - state.spec.arriveMin;
+    state.arriveIn = state.spec.arriveMin + rng() * span;
+  }
+
+  function spawnVehicle() {
+    if (waitingCount() >= MAX_WAITING || !roomToArrive()) {
+      state.arriveIn = 0.35;
+      return;
     }
-    layoutQueue(state.queue);
+    const vehicle = pickVehicle(state.spec, rng);
+    vehicle.x = -vehicle.length - 4;
+    vehicle.speed = vehicle.cruise * 0.72;
+    state.vehicles.push(vehicle);
+    scheduleArrival();
   }
 
   function startLevel(level) {
@@ -119,10 +148,11 @@ export function createGame(options = {}) {
     state.bridgeT = 0;
     state.bridge = "closed";
     state.openAmount = 0;
-    state.drivers = [];
-    state.queue = [];
+    state.vehicles = [];
     state.boats = [];
-    fillQueue();
+    state.signal = state.held ? "green" : "red";
+    state.yellowT = 0;
+    state.arriveIn = 0.45;
     state.banner = `Level ${level}`;
     state.bannerT = 1.4;
   }
@@ -132,6 +162,27 @@ export function createGame(options = {}) {
     state.score = 0;
     state.lives = 3;
     startLevel(1);
+  }
+
+  function setHeld(held) {
+    const next = Boolean(held);
+    if (next === state.held) return null;
+    state.held = next;
+    if (state.phase === "title" || state.phase === "over") {
+      if (!next) return null;
+      startRun();
+      state.signal = "green";
+      return "start";
+    }
+    if (state.phase !== "play" && state.phase !== "level") return null;
+    if (next) {
+      state.signal = "green";
+      state.yellowT = 0;
+      return "go";
+    }
+    state.signal = "yellow";
+    state.yellowT = YELLOW_TIME;
+    return "stop";
   }
 
   function cycleLength(spec) {
@@ -175,34 +226,8 @@ export function createGame(options = {}) {
     });
   }
 
-  function releaseBlocked() {
-    const lead = state.drivers
-      .filter((vehicle) => !vehicle.crashed)
-      .sort((a, b) => a.x - b.x)[0];
-    if (!lead) return false;
-    return lead.x < RELEASE_X + MIN_GAP;
-  }
-
-  function sendNext() {
-    if (state.phase === "title" || state.phase === "over") {
-      startRun();
-      return "start";
-    }
-    if (state.phase !== "play") return null;
-    if (!state.queue.length || releaseBlocked()) return null;
-    const next = state.queue.shift();
-    fillQueue();
-    next.x = RELEASE_X - next.length;
-    next.speed = next.cruise * 0.35;
-    next.crashed = false;
-    next.scored = false;
-    next.fall = 0;
-    state.drivers.push(next);
-    return "send";
-  }
-
   function gap() {
-    return { left: 418, right: 542 };
+    return { left: BRIDGE_LEFT, right: BRIDGE_RIGHT };
   }
 
   function crash(vehicle) {
@@ -215,6 +240,9 @@ export function createGame(options = {}) {
     state.bannerT = 1.1;
     if (state.lives <= 0) {
       state.phase = "over";
+      state.held = false;
+      state.signal = "red";
+      state.yellowT = 0;
       if (state.score > state.best) {
         state.best = state.score;
         saveBest(state.best);
@@ -232,20 +260,21 @@ export function createGame(options = {}) {
       state.best = state.score;
       saveBest(state.best);
     }
-    if (state.cleared >= state.spec.vehiclesToClear) {
+    if (state.phase === "play" && state.cleared >= state.spec.vehiclesToClear) {
       state.score += 40 + state.level * 10;
       state.phase = "level";
       state.banner = `Level ${state.level} clear`;
       state.bannerT = 1.6;
-      state.drivers = [];
     }
     return true;
   }
 
+  function liveVehicles() {
+    return state.vehicles.filter((vehicle) => !vehicle.crashed);
+  }
+
   function separate(vehicles) {
-    const ordered = vehicles
-      .filter((vehicle) => !vehicle.crashed && !vehicle.scored)
-      .sort((a, b) => a.x - b.x);
+    const ordered = [...vehicles].sort((a, b) => a.x - b.x);
     for (let i = 0; i < ordered.length - 1; i += 1) {
       const rear = ordered[i];
       const lead = ordered[i + 1];
@@ -257,10 +286,24 @@ export function createGame(options = {}) {
     }
   }
 
+  function stopLimit(vehicle, leader) {
+    let limit = Infinity;
+    if (!vehicle.passed && state.signal !== "green") {
+      limit = STOP_LINE - vehicle.length - 4;
+    }
+    if (leader) {
+      limit = Math.min(limit, leader.x - MIN_GAP - vehicle.length);
+    }
+    return limit;
+  }
+
   function drive(dt) {
-    const live = state.drivers.filter((vehicle) => !vehicle.crashed && !vehicle.scored);
+    const live = liveVehicles();
     const ordered = [...live].sort((a, b) => b.x - a.x);
     for (const vehicle of ordered) {
+      if (!vehicle.passed && vehicle.x + vehicle.length > STOP_LINE) {
+        vehicle.passed = true;
+      }
       const leader = live
         .filter((other) => other !== vehicle && other.x > vehicle.x)
         .sort((a, b) => a.x - b.x)[0];
@@ -274,6 +317,18 @@ export function createGame(options = {}) {
           target = Math.min(target, Math.max(0, leader.speed * 0.92));
         }
       }
+      const limit = stopLimit(vehicle, leader);
+      const room = limit - vehicle.x;
+      const brake = vehicle.kind === "truck" ? 140 : 220;
+      if (Number.isFinite(limit)) {
+        if (room <= 0.4) {
+          vehicle.x = Math.min(vehicle.x, limit);
+          vehicle.speed = 0;
+          continue;
+        }
+        const brakeSpeed = Math.sqrt(Math.max(0, 2 * brake * room));
+        target = Math.min(target, brakeSpeed);
+      }
       const accel = vehicle.kind === "truck" ? 90 : 150;
       if (vehicle.speed < target) {
         vehicle.speed = Math.min(target, vehicle.speed + accel * dt);
@@ -281,15 +336,29 @@ export function createGame(options = {}) {
         vehicle.speed = Math.max(target, vehicle.speed - accel * 1.6 * dt);
       }
       vehicle.x += vehicle.speed * dt;
+      if (Number.isFinite(limit) && vehicle.x > limit) {
+        vehicle.x = limit;
+        vehicle.speed = 0;
+      }
       vehicle.wheel += vehicle.speed * dt * 0.18;
     }
-    separate(state.drivers);
+    separate(liveVehicles());
+  }
+
+  function updateSignal(dt) {
+    if (state.signal !== "yellow") return;
+    state.yellowT -= dt;
+    if (state.yellowT <= 0) {
+      state.signal = state.held ? "green" : "red";
+      state.yellowT = 0;
+    }
   }
 
   function update(dt) {
     state.time += dt;
     if (state.flash > 0) state.flash -= dt;
     if (state.bannerT > 0) state.bannerT -= dt;
+    updateSignal(dt);
 
     if (state.phase === "title" || state.phase === "over") {
       updateBridge(dt * 0.65);
@@ -311,35 +380,38 @@ export function createGame(options = {}) {
 
     let event = null;
     if (state.phase === "play" || state.phase === "level") {
+      if (state.phase === "play") {
+        state.arriveIn -= dt;
+        if (state.arriveIn <= 0) spawnVehicle();
+      }
       drive(dt);
       const span = gap();
-      for (const vehicle of state.drivers) {
+      for (const vehicle of state.vehicles) {
         if (vehicle.crashed) {
           vehicle.fall = Math.min(78, vehicle.fall + 90 * dt);
           continue;
         }
-        if (vehicle.scored) continue;
         const front = vehicle.x + vehicle.length;
         const overlaps = front > span.left && vehicle.x < span.right;
         if (overlaps && state.openAmount > 0.14) {
           if (crash(vehicle)) event = "crash";
-        } else if (vehicle.x > span.right + 10) {
+        } else if (!vehicle.scored && vehicle.x > span.right + 10) {
           if (succeed(vehicle)) event = event || "ok";
         }
       }
-      state.drivers = state.drivers.filter(
-        (vehicle) => !vehicle.scored && !(vehicle.crashed && vehicle.fall >= 78),
-      );
+      state.vehicles = state.vehicles.filter((vehicle) => {
+        if (vehicle.crashed && vehicle.fall >= 78) return false;
+        if (vehicle.x > WORLD.w + 2) return false;
+        return true;
+      });
     }
 
     return event;
   }
 
-  fillQueue();
-
   return {
     state,
-    sendNext,
+    setHeld,
     update,
     startRun,
   };
@@ -483,6 +555,45 @@ function drawTower(ctx, x) {
   ctx.fillRect(x + 6, ROAD_Y + 18, 14, 22);
 }
 
+function drawSignal(ctx, signal) {
+  const x = LIGHT_X;
+  ctx.fillStyle = "rgba(15, 23, 42, 0.28)";
+  ctx.fillRect(x - 3, ROAD_Y - 2, 16, 5);
+  ctx.fillStyle = "#64748b";
+  ctx.fillRect(x + 3, 214, 5, ROAD_Y - 214);
+  ctx.fillStyle = "#94a3b8";
+  ctx.fillRect(x + 4, 214, 2, ROAD_Y - 214);
+  ctx.fillStyle = "#0f172a";
+  drawRoundedRect(ctx, x - 8, 168, 28, 62, 6);
+  ctx.fill();
+  ctx.strokeStyle = "#475569";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  const lamps = [
+    { y: 182, on: signal === "red", color: "#ef4444", dim: "#7f1d1d" },
+    { y: 199, on: signal === "yellow", color: "#facc15", dim: "#713f12" },
+    { y: 216, on: signal === "green", color: "#22c55e", dim: "#14532d" },
+  ];
+  for (const lamp of lamps) {
+    ctx.fillStyle = "#1e293b";
+    ctx.beginPath();
+    ctx.arc(x + 6, lamp.y, 7.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = lamp.on ? lamp.color : lamp.dim;
+    ctx.beginPath();
+    ctx.arc(x + 6, lamp.y, 5.2, 0, Math.PI * 2);
+    ctx.fill();
+    if (lamp.on) {
+      ctx.fillStyle = "rgba(255, 255, 255, 0.45)";
+      ctx.beginPath();
+      ctx.arc(x + 4.2, lamp.y - 1.6, 1.6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  ctx.fillStyle = "#0f172a";
+  ctx.fillRect(x - 10, 164, 32, 5);
+}
+
 export function drawGame(ctx, state, width, height) {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.fillStyle = "#0b3d70";
@@ -577,6 +688,9 @@ export function drawGame(ctx, state, width, height) {
   for (let x = 16; x < 400; x += 34) ctx.fillRect(x, 316, 16, 3);
   for (let x = 560; x < 944; x += 34) ctx.fillRect(x, 316, 16, 3);
 
+  ctx.fillStyle = "#f8fafc";
+  ctx.fillRect(STOP_LINE, 301, 6, 36);
+
   ctx.fillStyle = "#64748b";
   ctx.fillRect(404, 292, 18, 78);
   ctx.fillRect(538, 292, 18, 78);
@@ -637,10 +751,10 @@ export function drawGame(ctx, state, width, height) {
     ctx.fill();
   }
 
-  const queued = [...state.queue].reverse();
-  for (const vehicle of queued) drawVehicle(ctx, vehicle, vehicle.x, ROAD_Y);
-  const driving = [...state.drivers].sort((a, b) => a.x - b.x);
+  const driving = [...state.vehicles].sort((a, b) => a.x - b.x);
   for (const vehicle of driving) drawVehicle(ctx, vehicle, vehicle.x, ROAD_Y);
+
+  drawSignal(ctx, state.signal);
 
   if (state.flash > 0 && !state.reducedMotion) {
     ctx.fillStyle = `rgba(14, 165, 233, ${state.flash * 0.28})`;

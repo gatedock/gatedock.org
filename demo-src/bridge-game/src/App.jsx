@@ -81,15 +81,9 @@ export default function App() {
     };
   }, []);
 
-  const send = () => {
+  const syncHud = () => {
     const game = gameRef.current;
     if (!game) return;
-    const before = game.state.phase;
-    const event = game.sendNext();
-    if (event === "send") audioRef.current.send(mutedRef.current);
-    if (event === "start" && before !== "play") {
-      audioRef.current.level(mutedRef.current);
-    }
     setHud({
       phase: game.state.phase,
       score: game.state.score,
@@ -99,15 +93,48 @@ export default function App() {
     });
   };
 
+  const hold = (held) => {
+    const game = gameRef.current;
+    if (!game) return;
+    const before = game.state.phase;
+    const event = game.setHeld(held);
+    if (event === "go") audioRef.current.send(mutedRef.current);
+    if (event === "start" && before !== "play") {
+      audioRef.current.level(mutedRef.current);
+    }
+    syncHud();
+  };
+
+  const startFromButton = () => {
+    const game = gameRef.current;
+    if (!game) return;
+    if (game.state.phase === "title" || game.state.phase === "over") {
+      hold(true);
+      hold(false);
+    }
+  };
+
   useEffect(() => {
-    const onKey = (event) => {
-      if (event.code === "Space" || event.key === " ") {
-        event.preventDefault();
-        send();
-      }
+    const onKeyDown = (event) => {
+      if (event.code !== "Space" && event.key !== " ") return;
+      event.preventDefault();
+      if (event.repeat) return;
+      hold(true);
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    const onKeyUp = (event) => {
+      if (event.code !== "Space" && event.key !== " ") return;
+      event.preventDefault();
+      hold(false);
+    };
+    const onBlur = () => hold(false);
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("keyup", onKeyUp);
+    window.addEventListener("blur", onBlur);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("keyup", onKeyUp);
+      window.removeEventListener("blur", onBlur);
+    };
   }, []);
 
   const toggleMute = () => {
@@ -123,7 +150,7 @@ export default function App() {
       <header className="hud">
         <div className="brand">
           <strong>Bridge Game</strong>
-          <span>Time the crossing. Keep the queue moving.</span>
+          <span>Hold to keep the light green.</span>
         </div>
         <div className="stats">
           <div className="stat">
@@ -148,8 +175,11 @@ export default function App() {
           className="stage"
           onPointerDown={(event) => {
             if (event.target.closest("button")) return;
-            send();
+            event.currentTarget.setPointerCapture(event.pointerId);
+            hold(true);
           }}
+          onPointerUp={() => hold(false)}
+          onPointerCancel={() => hold(false)}
         >
           <canvas ref={canvasRef} />
           {hud.phase === "title" && (
@@ -157,12 +187,12 @@ export default function App() {
               <div className="card">
                 <h1>Bridge Game</h1>
                 <p>
-                  The drawbridge opens on its own. Press Space or tap to send
-                  the next car or truck while the span is closed. You have 3
-                  lives.
+                  The drawbridge opens on its own. Hold Space, click, or tap to
+                  turn the light green and let waiting traffic through. Release
+                  to turn it red. You have 3 lives.
                 </p>
                 <div className="actions">
-                  <button className="btn" type="button" onClick={send}>
+                  <button className="btn" type="button" onClick={startFromButton}>
                     Play
                   </button>
                 </div>
@@ -174,11 +204,11 @@ export default function App() {
               <div className="card">
                 <h2>Harbor closed</h2>
                 <p>
-                  Score {hud.score}. Best {hud.best}. Press Space or tap to try
-                  again.
+                  Score {hud.score}. Best {hud.best}. Hold Space, click, or tap
+                  to try again.
                 </p>
                 <div className="actions">
-                  <button className="btn" type="button" onClick={send}>
+                  <button className="btn" type="button" onClick={startFromButton}>
                     Play again
                   </button>
                 </div>
@@ -187,7 +217,7 @@ export default function App() {
           )}
         </div>
         <div className="help">
-          <span>Space, click, or tap sends the next vehicle.</span>
+          <span>Hold Space, click, or tap to keep the light green. Release to stop the next vehicles.</span>
           <span>Trucks are longer and slower. Boats mean the span is open.</span>
         </div>
       </div>
