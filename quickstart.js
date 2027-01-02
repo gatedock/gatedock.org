@@ -95,10 +95,20 @@
     return best;
   }
 
+  function typingTarget(node) {
+    if (!node || node === document.body) return false;
+    if (node.closest && node.closest("input, textarea, select, [contenteditable='true'], .qs-code")) {
+      return true;
+    }
+    return false;
+  }
+
   function setIndex(next, focusSlide) {
     var clamped = Math.max(0, Math.min(slides.length - 1, next));
     index = clamped;
     track.style.transform = "translateX(" + -index * 100 + "%)";
+    var viewport = root.querySelector(".qs-viewport");
+    if (viewport) viewport.scrollLeft = 0;
     slides.forEach(function (slide, i) {
       var active = i === index;
       slide.setAttribute("aria-hidden", active ? "false" : "true");
@@ -122,8 +132,9 @@
     window.requestAnimationFrame(drawPath);
     if (focusSlide) {
       var heading = slides[index].querySelector("h3");
-      if (heading) heading.focus();
+      if (heading) heading.focus({ preventScroll: true });
     }
+    if (viewport) viewport.scrollLeft = 0;
   }
 
   function go(delta, focusSlide) {
@@ -147,6 +158,8 @@
   });
 
   root.addEventListener("keydown", function (event) {
+    if (event.repeat || event.defaultPrevented) return;
+    if (typingTarget(event.target) || typingTarget(document.activeElement)) return;
     if (event.key === "ArrowRight") {
       event.preventDefault();
       go(1, true);

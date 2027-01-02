@@ -2035,6 +2035,11 @@ body.nav-open {
   border-radius: 10px;
 }
 
+.qs-code:focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: 2px;
+}
+
 .qs-code code {
   flex: 1;
   background: none;
