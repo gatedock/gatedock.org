@@ -16,7 +16,7 @@
     {
       src: "/assets/screenshots/01-console-home.webp",
       url: "console.examplecorp.com",
-      alt: "GateDock Web Console home with the sidebar listing Admin pages and IT Docked Apps such as Network, IP Addresses, and Kubernetes Clusters",
+      alt: "GateDock Web Console home with the sidebar listing Admin pages and Docked Apps such as Network, IP Addresses, and Kubernetes Clusters",
       caption: "The Web Console is the shared home for every Docked App.",
     },
     {
@@ -28,7 +28,7 @@
     {
       src: "/assets/screenshots/03-app-inventory.webp",
       url: "console.examplecorp.com/apps/inventory/",
-      alt: "App Inventory listing healthy Docked Apps including the calculator and IT tools",
+      alt: "App Inventory listing healthy Docked Apps including the calculator and the example apps",
       caption: "App Inventory docks each app from its URL and metadata.",
     },
     {
