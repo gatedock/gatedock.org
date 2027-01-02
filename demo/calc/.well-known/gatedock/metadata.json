@@ -1,0 +1,37 @@
+{
+  "name": "Calculator",
+  "version": "0.1.0",
+  "defaultUIMode": "mounted",
+  "defaultScriptModule": "./ui/calc-static.js",
+  "packages": {
+    "react": "19.0.0"
+  },
+  "navigation": [
+    {
+      "category": "Calculators",
+      "label": "Calculator",
+      "path": "/",
+      "uiMode": "mounted",
+      "order": 5,
+      "icon": "calculator"
+    }
+  ],
+  "permissions": [
+    "/Routes/{app-id}",
+    "/Routes/{app-id}/",
+    "/Routes/{app-id}/index.html",
+    "/Routes/{app-id}/ui/calc-static.js"
+  ],
+  "roles": [
+    {
+      "roleId": "user",
+      "name": "Calculator User",
+      "permissions": [
+        "/Routes/{app-id}",
+        "/Routes/{app-id}/",
+        "/Routes/{app-id}/index.html",
+        "/Routes/{app-id}/ui/calc-static.js"
+      ]
+    }
+  ]
+}
