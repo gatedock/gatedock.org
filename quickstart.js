@@ -11,11 +11,13 @@
   var live = document.getElementById("qs-live");
   var path = root.querySelector(".qs-path-line");
   var pathBase = root.querySelector(".qs-path-base");
+  var viewport = root.querySelector(".qs-viewport");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   var index = 0;
   var startX = 0;
   var startY = 0;
   var tracking = false;
+  var heightReady = false;
 
   function announce() {
     if (!live) return;
@@ -96,6 +98,21 @@
     return best;
   }
 
+  function syncHeight() {
+    if (!viewport || !slides[index]) return;
+    var height = slides[index].offsetHeight;
+    if (!height) return;
+    if (!heightReady) {
+      viewport.style.transition = "none";
+      viewport.style.height = height + "px";
+      void viewport.offsetHeight;
+      viewport.style.transition = "";
+      heightReady = true;
+      return;
+    }
+    viewport.style.height = height + "px";
+  }
+
   function typingTarget(node) {
     if (!node || node === document.body) return false;
     if (node.closest && node.closest("input, textarea, select, [contenteditable='true'], .qs-code")) {
@@ -108,7 +125,6 @@
     var clamped = Math.max(0, Math.min(slides.length - 1, next));
     index = clamped;
     track.style.transform = "translateX(" + -index * 100 + "%)";
-    var viewport = root.querySelector(".qs-viewport");
     if (viewport) viewport.scrollLeft = 0;
     slides.forEach(function (slide, i) {
       var active = i === index;
@@ -132,8 +148,12 @@
     root.classList.toggle("qs-reduce", reduce.matches);
     root.setAttribute("data-step", String(index + 1));
     announce();
+    syncHeight();
     drawPath();
-    window.requestAnimationFrame(drawPath);
+    window.requestAnimationFrame(function () {
+      syncHeight();
+      drawPath();
+    });
     if (focusSlide) {
       var heading = slides[index].querySelector("h3");
       if (heading) heading.focus({ preventScroll: true });
@@ -249,9 +269,24 @@
     });
   }
 
-  window.addEventListener("resize", drawPath);
+  if (typeof ResizeObserver !== "undefined") {
+    var slideObserver = new ResizeObserver(function () {
+      syncHeight();
+    });
+    slides.forEach(function (slide) {
+      slideObserver.observe(slide);
+    });
+  }
+
+  window.addEventListener("resize", function () {
+    syncHeight();
+    drawPath();
+  });
   setIndex(0, false);
   if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(drawPath);
+    document.fonts.ready.then(function () {
+      syncHeight();
+      drawPath();
+    });
   }
 })();
