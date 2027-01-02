@@ -24,7 +24,7 @@
         <button type="button">State: all</button>
       </div>
       <section class="stats">
-        <div class="stat"><div class="label">Networks</div><div class="value">5</div></div>
+        <div class="stat"><div class="label">Networks</div><div class="value">4</div></div>
         <div class="stat"><div class="label">Assigned</div><div class="value">1,184</div></div>
         <div class="stat"><div class="label">Reserved</div><div class="value">96</div></div>
         <div class="stat"><div class="label">Free</div><div class="value">742</div></div>
@@ -36,6 +36,7 @@
             <thead>
               <tr>
                 <th>Network</th>
+                <th>CIDR</th>
                 <th>VLAN</th>
                 <th>Role</th>
                 <th>Usage</th>
@@ -44,33 +45,36 @@
             </thead>
             <tbody>
               <tr>
-                <td class="mono">10.20.0.0/22</td>
+                <td>Student</td>
+                <td class="mono">10.20.0.0/16</td>
                 <td class="mono">10</td>
-                <td>HQ users</td>
+                <td>Students</td>
                 <td>
                   <div class="usage">
                     <div class="bar"><span style="width: 78%"></span></div>
-                    798 / 1022
+                    51,116 / 65,534
                   </div>
                 </td>
                 <td><span class="pill ok">active</span></td>
               </tr>
               <tr>
-                <td class="mono">10.20.16.0/22</td>
+                <td>Staff</td>
+                <td class="mono">10.30.0.0/16</td>
                 <td class="mono">20</td>
-                <td>HQ servers</td>
+                <td>Employees</td>
                 <td>
                   <div class="usage">
                     <div class="bar warn"><span style="width: 91%"></span></div>
-                    930 / 1022
+                    59,636 / 65,534
                   </div>
                 </td>
                 <td><span class="pill warn">tight</span></td>
               </tr>
               <tr>
-                <td class="mono">192.0.2.0/24</td>
-                <td class="mono">edge</td>
-                <td>Public edge</td>
+                <td>VoIP</td>
+                <td class="mono">10.20.200.0/24</td>
+                <td class="mono">200</td>
+                <td>Voice</td>
                 <td>
                   <div class="usage">
                     <div class="bar"><span style="width: 42%"></span></div>
@@ -80,21 +84,10 @@
                 <td><span class="pill ok">active</span></td>
               </tr>
               <tr>
-                <td class="mono">198.51.100.0/24</td>
-                <td class="mono">east</td>
-                <td>East transit</td>
-                <td>
-                  <div class="usage">
-                    <div class="bar"><span style="width: 27%"></span></div>
-                    68 / 254
-                  </div>
-                </td>
-                <td><span class="pill ok">active</span></td>
-              </tr>
-              <tr>
-                <td class="mono">203.0.113.0/24</td>
-                <td class="mono">west</td>
-                <td>West transit</td>
+                <td>HIPAA</td>
+                <td class="mono">10.40.8.0/24</td>
+                <td class="mono">40</td>
+                <td>Clinical</td>
                 <td>
                   <div class="usage">
                     <div class="bar bad"><span style="width: 96%"></span></div>
@@ -126,15 +119,15 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td class="mono">10.20.16.44</td><td>k8s-prod-east-07</td></tr>
+              <tr><td class="mono">10.30.16.44</td><td>k8s-prod-east-07</td></tr>
               <tr><td class="mono">10.20.1.18</td><td>alice.laptop</td></tr>
-              <tr><td class="mono">192.0.2.40</td><td>edge-https</td></tr>
-              <tr><td class="mono">198.51.100.12</td><td>vpn.examplecorp.com</td></tr>
+              <tr><td class="mono">10.40.8.40</td><td>ehr-app-01</td></tr>
+              <tr><td class="mono">10.30.0.12</td><td>vpn.examplecorp.com</td></tr>
               <tr><td class="mono">10.20.200.21</td><td>sip-hq-01</td></tr>
-              <tr><td class="mono">10.20.16.51</td><td>dns-auth-02</td></tr>
+              <tr><td class="mono">10.30.16.51</td><td>dns-auth-02</td></tr>
             </tbody>
           </table>
-          <p class="note"><strong>Next free:</strong> <span class="mono">10.20.1.19</span> in HQ users.</p>
+          <p class="note"><strong>Next free:</strong> <span class="mono">10.20.1.19</span> in Student.</p>
         </section>
       </div>
     </main>
