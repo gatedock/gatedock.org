@@ -8,14 +8,8 @@ wrangler.jsonc
 .gitignore
 scripts/
 
-# Bridge Game Vite source and working build (published files sit next to them)
-bridge-game/src/
-bridge-game/public/
-bridge-game/dist/
-bridge-game/app.html
-bridge-game/package.json
-bridge-game/package-lock.json
-bridge-game/vite.config.js
+# Bridge Game source stays out of the published site. The committed build is demo/bridge-game/.
+demo-src/
 
 # Repo docs and license text (not linked from the site)
 README.md

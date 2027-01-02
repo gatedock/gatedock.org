@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
-# Build the Bridge Game and publish the static Docked App at /bridge-game/.
-# Source lives in bridge-game/; this copies the Vite output next to it.
+# Build the Bridge Game and publish the static Docked App at /demo/bridge-game/.
+# Source lives in demo-src/bridge-game/; the committed output is demo/bridge-game/.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-APP="${ROOT}/bridge-game"
-DIST="${APP}/dist"
+SRC="${ROOT}/demo-src/bridge-game"
+APP="${ROOT}/demo/bridge-game"
+DIST="${SRC}/dist"
 
-cd "${APP}"
+cd "${SRC}"
 if [[ -f package-lock.json ]]; then
   npm ci
 else
@@ -15,8 +16,7 @@ else
 fi
 npm run build
 
-# Keep source files; replace only the published static output.
-rm -rf "${APP}/assets" "${APP}/play" "${APP}/play.html" "${APP}/index.html"
+rm -rf "${APP}"
 mkdir -p "${APP}/assets" "${APP}/play" "${APP}/.well-known/gatedock"
 
 # Vite emits app.html because that is the source entry name.
@@ -52,7 +52,7 @@ cp "${APP}/index.html" "${APP}/play.html"
 cp "${APP}/index.html" "${APP}/play/index.html"
 printf '%s\n' "0.1.0" > "${APP}/VERSION"
 
-echo "Published Bridge Game static files into bridge-game/"
+echo "Published Bridge Game static files into demo/bridge-game/"
 if command -v gzip >/dev/null 2>&1; then
   echo
   echo "Gzipped sizes:"

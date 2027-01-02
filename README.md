@@ -15,11 +15,12 @@ This repository is intentionally **zero-build**: plain HTML, CSS, and brand asse
 | `brand/` | Official GateDock brand pack |
 | `assets/hero/` | Hero loop (WebM/MP4), poster stills, and OG image |
 | `demo/calc/` | Vendored [calc-static](https://github.com/gatedock/example-docked-apps) release, served at `/demo/calc/` |
-| `bridge-game/` | Bridge Game source (React + Vite) and the committed static build, served at `/bridge-game/` |
+| `demo/bridge-game/` | Committed Bridge Game static build, served at `/demo/bridge-game/` |
+| `demo-src/bridge-game/` | Bridge Game React + Vite source; not published |
 | `_headers` | Content-Type and cache headers for the calculator and Bridge Game metadata and bundles |
-| `_redirects` | Sends `/bridge-game/play/` to `/bridge-game/play` so relative assets stay at the app root |
+| `_redirects` | Sends `/demo/bridge-game/play/` to `/demo/bridge-game/play` so relative assets stay at the app root |
 | `scripts/update-calc.sh` | Refresh `demo/calc/` from a calc-static GitHub release tag |
-| `scripts/build-bridge-game.sh` | Build `bridge-game/` and refresh the committed static output |
+| `scripts/build-bridge-game.sh` | Build `demo-src/bridge-game/` into `demo/bridge-game/` |
 
 ### Brand assets (`brand/`)
 
@@ -40,13 +41,13 @@ The script downloads the release zip, replaces `demo/calc/`, writes `VERSION`, a
 
 ### Hosted Bridge Game
 
-The optional bonus Docked App is served at `https://gatedock.org/bridge-game/`. Source is the Vite app in `bridge-game/`; the built files next to it are what Workers publishes. `bridge-game/VERSION` records the app version.
+The optional bonus Docked App is served at `https://gatedock.org/demo/bridge-game/`, next to the calculator. Source is the Vite app in `demo-src/bridge-game/`; Workers publishes the committed build in `demo/bridge-game/`. `demo/bridge-game/VERSION` records the app version.
 
 ```bash
 scripts/build-bridge-game.sh
 ```
 
-The script installs dependencies, builds with Vite (`base: './'`), copies the static output to `bridge-game/`, writes `play.html` and `play/index.html` for the nav Page, and writes `VERSION`. GateDock reads `https://gatedock.org/bridge-game/.well-known/gatedock/metadata.json`. Dock it as `--app bridge-game=https://gatedock.org/bridge-game`.
+The script installs dependencies, builds with Vite (`base: './'`), writes the static output to `demo/bridge-game/`, writes `play.html` and `play/index.html` for the nav Page, and writes `VERSION`. GateDock reads `https://gatedock.org/demo/bridge-game/.well-known/gatedock/metadata.json`. Dock it as `--app bridge-game=https://gatedock.org/demo/bridge-game`.
 
 ## Local preview
 

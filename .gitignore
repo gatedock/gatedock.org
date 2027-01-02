@@ -1,6 +1,6 @@
 node_modules/
-bridge-game/node_modules/
-bridge-game/dist/
+demo-src/bridge-game/node_modules/
+demo-src/bridge-game/dist/
 .DS_Store
 .env
 .env.*
