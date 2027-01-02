@@ -2224,6 +2224,13 @@ body.nav-open {
   max-width: 42rem;
 }
 
+.gallery-tagline {
+  display: block;
+  margin-top: 0.7rem;
+  font-weight: 600;
+  color: var(--sky-700);
+}
+
 .gallery-stage {
   display: grid;
   gap: 1.15rem;
