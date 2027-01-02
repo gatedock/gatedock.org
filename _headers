@@ -6,3 +6,10 @@
 
 /demo/calc/ui/calc-static.js
   Content-Type: text/javascript; charset=utf-8
+
+/demo/bridge-game/.well-known/gatedock/metadata.json
+  Content-Type: application/json
+  Cache-Control: public, max-age=60
+
+/demo/bridge-game/assets/bridge-game.js
+  Content-Type: text/javascript; charset=utf-8

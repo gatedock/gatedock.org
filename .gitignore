@@ -1,4 +1,6 @@
 node_modules/
+demo-src/bridge-game/node_modules/
+demo-src/bridge-game/dist/
 scripts/screenshots/node_modules/
 scripts/screenshots/.cache/
 *.png

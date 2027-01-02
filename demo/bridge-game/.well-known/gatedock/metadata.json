@@ -1,0 +1,44 @@
+{
+  "name": "Bridge Game",
+  "version": "0.1.0",
+  "defaultUIMode": "server-rendered",
+  "navigation": [
+    {
+      "category": "Games",
+      "label": "Bridge Game",
+      "path": "/play",
+      "uiMode": "server-rendered",
+      "order": 20,
+      "icon": "anchor",
+      "requiredPermission": "/Routes/{app-id}/play"
+    }
+  ],
+  "permissions": [
+    "/Routes/{app-id}",
+    "/Routes/{app-id}/",
+    "/Routes/{app-id}/index.html",
+    "/Routes/{app-id}/play",
+    "/Routes/{app-id}/play/",
+    "/Routes/{app-id}/play.html",
+    "/Routes/{app-id}/play/index.html",
+    "/Routes/{app-id}/assets/bridge-game.js",
+    "/Routes/{app-id}/assets/bridge-game.css"
+  ],
+  "roles": [
+    {
+      "roleId": "player",
+      "name": "Player",
+      "permissions": [
+        "/Routes/{app-id}",
+        "/Routes/{app-id}/",
+        "/Routes/{app-id}/index.html",
+        "/Routes/{app-id}/play",
+        "/Routes/{app-id}/play/",
+        "/Routes/{app-id}/play.html",
+        "/Routes/{app-id}/play/index.html",
+        "/Routes/{app-id}/assets/bridge-game.js",
+        "/Routes/{app-id}/assets/bridge-game.css"
+      ]
+    }
+  ]
+}

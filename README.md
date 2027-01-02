@@ -17,8 +17,12 @@ This repository is intentionally **zero-build**: plain HTML, CSS, and brand asse
 | `assets/hero/` | Hero loop (WebM/MP4), poster stills, and OG image |
 | `assets/screenshots/` | Optimized WebP product screenshots for the homepage gallery |
 | `demo/calc/` | Vendored [calc-static](https://github.com/gatedock/example-docked-apps) release, served at `/demo/calc/` |
-| `_headers` | Content-Type and cache headers for the calculator metadata and bundle |
+| `demo/bridge-game/` | Committed Bridge Game static build, served at `/demo/bridge-game/` |
+| `demo-src/bridge-game/` | Bridge Game React + Vite source; not published |
+| `_headers` | Content-Type and cache headers for the calculator and Bridge Game metadata and bundles |
+| `_redirects` | Sends `/demo/bridge-game/play/` to `/demo/bridge-game/play` so relative assets stay at the app root |
 | `scripts/update-calc.sh` | Refresh `demo/calc/` from a calc-static GitHub release tag |
+| `scripts/build-bridge-game.sh` | Build `demo-src/bridge-game/` into `demo/bridge-game/` |
 | `scripts/screenshots/` | Seed a demo GateDock instance and recapture the homepage screenshots |
 
 ### Brand assets (`brand/`)
@@ -37,6 +41,16 @@ scripts/update-calc.sh calc-static-v0.1.0
 ```
 
 The script downloads the release zip, replaces `demo/calc/`, writes `VERSION`, and prints the git diff. GateDock reads `https://gatedock.org/demo/calc/.well-known/gatedock/metadata.json`.
+
+### Hosted Bridge Game
+
+The optional bonus Docked App is served at `https://gatedock.org/demo/bridge-game/`, next to the calculator. Source is the Vite app in `demo-src/bridge-game/`; Workers publishes the committed build in `demo/bridge-game/`. `demo/bridge-game/VERSION` records the app version.
+
+```bash
+scripts/build-bridge-game.sh
+```
+
+The script installs dependencies, builds with Vite (`base: './'`), writes the static output to `demo/bridge-game/`, writes `play.html` and `play/index.html` for the nav Page, and writes `VERSION`. GateDock reads `https://gatedock.org/demo/bridge-game/.well-known/gatedock/metadata.json`. Dock it as `--app bridge-game=https://gatedock.org/demo/bridge-game`.
 
 ## Local preview
 

@@ -8,6 +8,9 @@ wrangler.jsonc
 .gitignore
 scripts/
 
+# Bridge Game source stays out of the published site. The committed build is demo/bridge-game/.
+demo-src/
+
 # Repo docs and license text (not linked from the site)
 README.md
 LICENSE
