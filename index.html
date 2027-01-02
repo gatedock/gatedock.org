@@ -74,9 +74,9 @@
           <span></span>
         </button>
         <nav id="site-nav" class="site-nav" aria-label="Primary">
-          <a href="#quickstart">Quick Start</a>
           <a href="#why">Why GateDock</a>
           <a href="#architecture">Architecture</a>
+          <a href="#quickstart">Quick Start</a>
           <a href="#compare">Compare</a>
           <a href="#concepts">Concepts</a>
           <a href="#protocol">Protocol</a>
@@ -184,205 +184,6 @@
             >
             <a class="btn btn-secondary" href="#quickstart">Quick Start</a>
             <a class="btn btn-secondary" href="#architecture">See architecture</a>
-          </div>
-        </div>
-      </section>
-
-      <section id="quickstart" class="section quickstart">
-        <div class="container">
-          <div class="section-heading">
-            <p class="section-kicker">Learn</p>
-            <h2>Quick Start</h2>
-            <p>
-              Run GateDock locally, dock the hosted calculator, and grant access
-              in five short steps.
-            </p>
-          </div>
-
-          <div
-            class="qs-carousel"
-            id="qs-carousel"
-            role="region"
-            aria-roledescription="carousel"
-            aria-label="Quick Start"
-            tabindex="0"
-          >
-            <div class="qs-progress">
-              <svg class="qs-path" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path class="qs-path-base" fill="none"></path>
-                <path class="qs-path-line" fill="none"></path>
-                <polygon class="qs-path-arrow" points="0,-8 16,0 0,8"></polygon>
-              </svg>
-              <ol class="qs-nodes">
-                <li>
-                  <button class="qs-node is-active" type="button" aria-label="Go to step 1: Start GateDock" aria-current="step">1</button>
-                </li>
-                <li>
-                  <button class="qs-node" type="button" aria-label="Go to step 2: Create an App Administrator">2</button>
-                </li>
-                <li>
-                  <button class="qs-node" type="button" aria-label="Go to step 3: Dock the calculator">3</button>
-                </li>
-                <li>
-                  <button class="qs-node" type="button" aria-label="Go to step 4: Grant access">4</button>
-                </li>
-                <li>
-                  <button class="qs-node" type="button" aria-label="Go to step 5: See the trail">5</button>
-                </li>
-              </ol>
-            </div>
-
-            <div class="qs-viewport">
-              <div class="qs-track">
-                <article class="qs-slide qs-slide-1" aria-labelledby="qs-title-1">
-                  <svg class="qs-slide-path" viewBox="0 0 320 48" aria-hidden="true">
-                    <path d="M0 30 C70 8, 120 42, 180 22 S270 8, 320 24"></path>
-                  </svg>
-                  <p class="qs-kicker">
-                    <svg class="qs-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M8 20h8"></path><path d="M12 18v2"></path></svg>
-                    Step 1
-                  </p>
-                  <h3 id="qs-title-1" tabindex="-1">Start GateDock</h3>
-                  <div class="qs-code" tabindex="0" aria-label="GateDock docker command">
-                    <code>docker run --rm --pull always -p 8080:8080 -e GATEDOCK_DEV=true -v gatedock-data:/data ghcr.io/gatedock/gatedock:edge</code>
-                    <button
-                      class="qs-copy"
-                      type="button"
-                      data-copy="docker run --rm --pull always -p 8080:8080 -e GATEDOCK_DEV=true -v gatedock-data:/data ghcr.io/gatedock/gatedock:edge"
-                      data-copy-label="Copy docker command"
-                      aria-label="Copy docker command"
-                    >
-                      <svg class="qs-icon qs-icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                      <svg class="qs-icon qs-icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
-                    </button>
-                  </div>
-                  <p>
-                    Open
-                    <a href="http://localhost:8080" target="_blank" rel="noopener">http://localhost:8080</a>
-                    and sign in as <code>admin</code> / <code>admin</code>.
-                  </p>
-                  <p class="qs-note">Dev-mode credentials are for local demos only.</p>
-                </article>
-
-                <article class="qs-slide qs-slide-2" aria-labelledby="qs-title-2" aria-hidden="true" inert>
-                  <svg class="qs-slide-path" viewBox="0 0 320 48" aria-hidden="true">
-                    <path d="M0 24 C60 40, 110 6, 170 28 S260 42, 320 18"></path>
-                  </svg>
-                  <p class="qs-kicker">
-                    <svg class="qs-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M19 8v6"></path><path d="M22 11h-6"></path></svg>
-                    Step 2
-                  </p>
-                  <h3 id="qs-title-2" tabindex="-1">Create an App Administrator</h3>
-                  <p>
-                    In <strong>Admin → Users &amp; Permissions</strong> (IAM Admin),
-                    click <strong>Add</strong>, create user <code>alice</code>, and
-                    give her the <strong>App Administrator</strong> role.
-                  </p>
-                  <p>Sign out, then sign in as alice. A private window works too.</p>
-                </article>
-
-                <article class="qs-slide qs-slide-3" aria-labelledby="qs-title-3" aria-hidden="true" inert>
-                  <svg class="qs-slide-path" viewBox="0 0 320 48" aria-hidden="true">
-                    <path d="M0 18 C80 42, 130 8, 190 26 S270 40, 320 20"></path>
-                  </svg>
-                  <p class="qs-kicker">
-                    <svg class="qs-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><path d="M3.3 7 12 12l8.7-5"></path><path d="M12 22V12"></path></svg>
-                    Step 3
-                  </p>
-                  <h3 id="qs-title-3" tabindex="-1">Dock the calculator</h3>
-                  <p>
-                    Open <strong>Admin → Docked Apps</strong> (App Inventory),
-                    click <strong>Add Docked App</strong>, paste the Base URL, and
-                    set App ID to <code>calc</code>.
-                  </p>
-                  <div class="qs-code" tabindex="0" aria-label="Calculator URL">
-                    <code>https://gatedock.org/demo/calc/</code>
-                    <button
-                      class="qs-copy"
-                      type="button"
-                      data-copy="https://gatedock.org/demo/calc/"
-                      data-copy-label="Copy calculator URL"
-                      aria-label="Copy calculator URL"
-                    >
-                      <svg class="qs-icon qs-icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                      <svg class="qs-icon qs-icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
-                    </button>
-                  </div>
-                  <p class="qs-callout">
-                    The app is docked and healthy, but it is not in alice’s nav
-                    and <code>/apps/calc/</code> returns 403. Docking an app doesn't give anyone access. You decide who can use it.
-                  </p>
-                </article>
-
-                <article class="qs-slide qs-slide-4" aria-labelledby="qs-title-4" aria-hidden="true" inert>
-                  <svg class="qs-slide-path" viewBox="0 0 320 48" aria-hidden="true">
-                    <path d="M0 20 C50 6, 120 40, 180 18 S270 8, 320 28"></path>
-                  </svg>
-                  <p class="qs-kicker">
-                    <svg class="qs-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
-                    Step 4
-                  </p>
-                  <h3 id="qs-title-4" tabindex="-1">Grant access</h3>
-                  <p>
-                    Create group <code>calculator-users</code>, attach the app
-                    role <strong>Calculator User</strong> (<code>calc:user</code>),
-                    and add alice.
-                  </p>
-                  <p>
-                    Refresh. <strong>Calculators → Calculator</strong> appears.
-                    Try it.
-                  </p>
-                </article>
-
-                <article class="qs-slide qs-slide-5" aria-labelledby="qs-title-5" aria-hidden="true" inert>
-                  <svg class="qs-slide-path qs-slide-path-end" viewBox="0 0 320 48" aria-hidden="true">
-                    <path d="M0 28 C70 8, 130 40, 200 18 S270 10, 300 24"></path>
-                    <polygon points="296,16 318,24 296,32"></polygon>
-                  </svg>
-                  <p class="qs-kicker">
-                    <svg class="qs-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 12h-5"></path><path d="M15 8h-5"></path><path d="M19 17V5a2 2 0 0 0-2-2H4"></path><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"></path></svg>
-                    Step 5
-                  </p>
-                  <h3 id="qs-title-5" tabindex="-1">See the trail</h3>
-                  <p>
-                    Open <strong>Admin → Audit Log</strong> (Audit Log Viewer).
-                    The dock, the grant, the 403, and alice’s first visit are
-                    each attributed to a user.
-                  </p>
-                  <p class="qs-note">
-                    The calculator runs in the browser, so individual
-                    calculations are not logged. For app-action logging, see
-                    <a href="https://github.com/gatedock/example-docked-apps/tree/main/calc-react" rel="noopener noreferrer">calc-react</a>,
-                    which logs each addition with an audit note.
-                  </p>
-                  <p class="qs-done">Congratulations, you’ve docked your first app.</p>
-                  <p class="qs-more">When you’re ready, learn more:</p>
-                  <p class="qs-actions">
-                    <a class="qs-btn" href="https://github.com/gatedock" rel="noopener noreferrer">GitHub</a>
-                    <a class="qs-btn" href="https://github.com/gatedock/gatedock/tree/main/docs" rel="noopener noreferrer">Docs</a>
-                  </p>
-                </article>
-              </div>
-            </div>
-
-            <div class="qs-controls">
-              <button class="qs-back" type="button">
-                <svg class="qs-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
-                Back
-              </button>
-              <div class="qs-dots" role="tablist" aria-label="Quick Start steps">
-                <button class="qs-dot is-active" type="button" aria-label="Step 1: Start GateDock" aria-current="step"></button>
-                <button class="qs-dot" type="button" aria-label="Step 2: Create an App Administrator"></button>
-                <button class="qs-dot" type="button" aria-label="Step 3: Dock the calculator"></button>
-                <button class="qs-dot" type="button" aria-label="Step 4: Grant access"></button>
-                <button class="qs-dot" type="button" aria-label="Step 5: See the trail"></button>
-              </div>
-              <button class="qs-next" type="button">
-                Next
-                <svg class="qs-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
-              </button>
-            </div>
-            <p class="qs-live visually-hidden" id="qs-live" aria-live="polite"></p>
           </div>
         </div>
       </section>
@@ -733,6 +534,205 @@
                 and AI agents keep calling the exact same endpoint.
               </p>
             </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="quickstart" class="section quickstart">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Learn</p>
+            <h2>Quick Start</h2>
+            <p>
+              Run GateDock locally, dock the hosted calculator, and grant access
+              in five short steps.
+            </p>
+          </div>
+
+          <div
+            class="qs-carousel"
+            id="qs-carousel"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Quick Start"
+            tabindex="0"
+          >
+            <div class="qs-progress">
+              <svg class="qs-path" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path class="qs-path-base" fill="none"></path>
+                <path class="qs-path-line" fill="none"></path>
+                <polygon class="qs-path-arrow" points="0,-8 16,0 0,8"></polygon>
+              </svg>
+              <ol class="qs-nodes">
+                <li>
+                  <button class="qs-node is-active" type="button" aria-label="Go to step 1: Start GateDock" aria-current="step">1</button>
+                </li>
+                <li>
+                  <button class="qs-node" type="button" aria-label="Go to step 2: Create an App Administrator">2</button>
+                </li>
+                <li>
+                  <button class="qs-node" type="button" aria-label="Go to step 3: Dock the calculator">3</button>
+                </li>
+                <li>
+                  <button class="qs-node" type="button" aria-label="Go to step 4: Grant access">4</button>
+                </li>
+                <li>
+                  <button class="qs-node" type="button" aria-label="Go to step 5: See the trail">5</button>
+                </li>
+              </ol>
+            </div>
+
+            <div class="qs-viewport">
+              <div class="qs-track">
+                <article class="qs-slide qs-slide-1" aria-labelledby="qs-title-1">
+                  <svg class="qs-slide-path" viewBox="0 0 320 48" aria-hidden="true">
+                    <path d="M0 30 C70 8, 120 42, 180 22 S270 8, 320 24"></path>
+                  </svg>
+                  <p class="qs-kicker">
+                    <svg class="qs-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M8 20h8"></path><path d="M12 18v2"></path></svg>
+                    Step 1
+                  </p>
+                  <h3 id="qs-title-1" tabindex="-1">Start GateDock</h3>
+                  <div class="qs-code" tabindex="0" aria-label="GateDock docker command">
+                    <code>docker run --rm --pull always -p 8080:8080 -e GATEDOCK_DEV=true -v gatedock-data:/data ghcr.io/gatedock/gatedock:edge</code>
+                    <button
+                      class="qs-copy"
+                      type="button"
+                      data-copy="docker run --rm --pull always -p 8080:8080 -e GATEDOCK_DEV=true -v gatedock-data:/data ghcr.io/gatedock/gatedock:edge"
+                      data-copy-label="Copy docker command"
+                      aria-label="Copy docker command"
+                    >
+                      <svg class="qs-icon qs-icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                      <svg class="qs-icon qs-icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                    </button>
+                  </div>
+                  <p>
+                    Open
+                    <a href="http://localhost:8080" target="_blank" rel="noopener">http://localhost:8080</a>
+                    and sign in as <code>admin</code> / <code>admin</code>.
+                  </p>
+                  <p class="qs-note">Dev-mode credentials are for local demos only.</p>
+                </article>
+
+                <article class="qs-slide qs-slide-2" aria-labelledby="qs-title-2" aria-hidden="true" inert>
+                  <svg class="qs-slide-path" viewBox="0 0 320 48" aria-hidden="true">
+                    <path d="M0 24 C60 40, 110 6, 170 28 S260 42, 320 18"></path>
+                  </svg>
+                  <p class="qs-kicker">
+                    <svg class="qs-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M19 8v6"></path><path d="M22 11h-6"></path></svg>
+                    Step 2
+                  </p>
+                  <h3 id="qs-title-2" tabindex="-1">Create an App Administrator</h3>
+                  <p>
+                    In <strong>Admin → Users &amp; Permissions</strong> (IAM Admin),
+                    click <strong>Add</strong>, create user <code>alice</code>, and
+                    give her the <strong>App Administrator</strong> role.
+                  </p>
+                  <p>Sign out, then sign in as alice. A private window works too.</p>
+                </article>
+
+                <article class="qs-slide qs-slide-3" aria-labelledby="qs-title-3" aria-hidden="true" inert>
+                  <svg class="qs-slide-path" viewBox="0 0 320 48" aria-hidden="true">
+                    <path d="M0 18 C80 42, 130 8, 190 26 S270 40, 320 20"></path>
+                  </svg>
+                  <p class="qs-kicker">
+                    <svg class="qs-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><path d="M3.3 7 12 12l8.7-5"></path><path d="M12 22V12"></path></svg>
+                    Step 3
+                  </p>
+                  <h3 id="qs-title-3" tabindex="-1">Dock the calculator</h3>
+                  <p>
+                    Open <strong>Admin → Docked Apps</strong> (App Inventory),
+                    click <strong>Add Docked App</strong>, paste the Base URL, and
+                    set App ID to <code>calc</code>.
+                  </p>
+                  <div class="qs-code" tabindex="0" aria-label="Calculator URL">
+                    <code>https://gatedock.org/demo/calc/</code>
+                    <button
+                      class="qs-copy"
+                      type="button"
+                      data-copy="https://gatedock.org/demo/calc/"
+                      data-copy-label="Copy calculator URL"
+                      aria-label="Copy calculator URL"
+                    >
+                      <svg class="qs-icon qs-icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                      <svg class="qs-icon qs-icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                    </button>
+                  </div>
+                  <p class="qs-callout">
+                    The app is docked and healthy, but it is not in alice’s nav
+                    and <code>/apps/calc/</code> returns 403. Docking an app doesn't give anyone access. You decide who can use it.
+                  </p>
+                </article>
+
+                <article class="qs-slide qs-slide-4" aria-labelledby="qs-title-4" aria-hidden="true" inert>
+                  <svg class="qs-slide-path" viewBox="0 0 320 48" aria-hidden="true">
+                    <path d="M0 20 C50 6, 120 40, 180 18 S270 8, 320 28"></path>
+                  </svg>
+                  <p class="qs-kicker">
+                    <svg class="qs-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+                    Step 4
+                  </p>
+                  <h3 id="qs-title-4" tabindex="-1">Grant access</h3>
+                  <p>
+                    Create group <code>calculator-users</code>, attach the app
+                    role <strong>Calculator User</strong> (<code>calc:user</code>),
+                    and add alice.
+                  </p>
+                  <p>
+                    Refresh. <strong>Calculators → Calculator</strong> appears.
+                    Try it.
+                  </p>
+                </article>
+
+                <article class="qs-slide qs-slide-5" aria-labelledby="qs-title-5" aria-hidden="true" inert>
+                  <svg class="qs-slide-path qs-slide-path-end" viewBox="0 0 320 48" aria-hidden="true">
+                    <path d="M0 28 C70 8, 130 40, 200 18 S270 10, 300 24"></path>
+                    <polygon points="296,16 318,24 296,32"></polygon>
+                  </svg>
+                  <p class="qs-kicker">
+                    <svg class="qs-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 12h-5"></path><path d="M15 8h-5"></path><path d="M19 17V5a2 2 0 0 0-2-2H4"></path><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"></path></svg>
+                    Step 5
+                  </p>
+                  <h3 id="qs-title-5" tabindex="-1">See the trail</h3>
+                  <p>
+                    Open <strong>Admin → Audit Log</strong> (Audit Log Viewer).
+                    The dock, the grant, the 403, and alice’s first visit are
+                    each attributed to a user.
+                  </p>
+                  <p class="qs-note">
+                    The calculator runs in the browser, so individual
+                    calculations are not logged. For app-action logging, see
+                    <a href="https://github.com/gatedock/example-docked-apps/tree/main/calc-react" rel="noopener noreferrer">calc-react</a>,
+                    which logs each addition with an audit note.
+                  </p>
+                  <p class="qs-done">Congratulations, you’ve docked your first app.</p>
+                  <p class="qs-more">When you’re ready, learn more:</p>
+                  <p class="qs-actions">
+                    <a class="qs-btn" href="https://github.com/gatedock" rel="noopener noreferrer">GitHub</a>
+                    <a class="qs-btn" href="https://github.com/gatedock/gatedock/tree/main/docs" rel="noopener noreferrer">Docs</a>
+                  </p>
+                </article>
+              </div>
+            </div>
+
+            <div class="qs-controls">
+              <button class="qs-back" type="button">
+                <svg class="qs-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+                Back
+              </button>
+              <div class="qs-dots" role="tablist" aria-label="Quick Start steps">
+                <button class="qs-dot is-active" type="button" aria-label="Step 1: Start GateDock" aria-current="step"></button>
+                <button class="qs-dot" type="button" aria-label="Step 2: Create an App Administrator"></button>
+                <button class="qs-dot" type="button" aria-label="Step 3: Dock the calculator"></button>
+                <button class="qs-dot" type="button" aria-label="Step 4: Grant access"></button>
+                <button class="qs-dot" type="button" aria-label="Step 5: See the trail"></button>
+              </div>
+              <button class="qs-next" type="button">
+                Next
+                <svg class="qs-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+              </button>
+            </div>
+            <p class="qs-live visually-hidden" id="qs-live" aria-live="polite"></p>
           </div>
         </div>
       </section>
@@ -1299,9 +1299,9 @@
           return link.getAttribute("href").slice(1);
         });
         var sectionNav = {
-          quickstart: "quickstart",
           why: "why",
           architecture: "architecture",
+          quickstart: "quickstart",
           compare: "compare",
           "api-first": "compare",
           pillars: "compare",
@@ -1348,7 +1348,7 @@
 
         function pickActive() {
           var offset = spyOffset();
-          var first = document.getElementById("quickstart") || document.getElementById("why");
+          var first = document.getElementById("why");
           if (first && first.getBoundingClientRect().top > offset) {
             setActive("");
             return;

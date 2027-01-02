@@ -1218,7 +1218,7 @@ button:focus-visible,
 }
 
 .compare {
-  background: var(--white);
+  background: var(--slate-50);
   border-bottom: 1px solid var(--slate-200);
 }
 
@@ -1832,7 +1832,8 @@ body.nav-open {
 }
 
 .quickstart {
-  background: var(--slate-50);
+  background: var(--white);
+  border-bottom: 1px solid var(--slate-200);
 }
 
 .qs-carousel {
