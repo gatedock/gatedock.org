@@ -188,6 +188,155 @@
         </div>
       </section>
 
+      <section id="gallery" class="section gallery" aria-labelledby="gallery-heading">
+        <div class="container">
+          <div class="section-heading gallery-heading">
+            <p class="section-kicker">The product</p>
+            <h2 id="gallery-heading">See GateDock in use</h2>
+            <p>
+              One Web Console for any set of web tools, brand new or decades old, in any language or framework, with sign-on, permissions and a central audit log handled once by the Gateway. The IT tools shown here are just examples.
+              <span class="gallery-tagline">What will you build?</span>
+            </p>
+          </div>
+
+          <div
+            class="gallery-stage"
+            id="gallery-stage"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Product screenshots"
+          >
+            <figure class="gallery-window">
+              <div class="gallery-chrome" aria-hidden="true">
+                <span class="gallery-dot"></span>
+                <span class="gallery-dot"></span>
+                <span class="gallery-dot"></span>
+                <span class="gallery-url" id="gallery-url">console.examplecorp.com</span>
+              </div>
+              <div class="gallery-viewport">
+                <img
+                  class="gallery-main"
+                  id="gallery-main"
+                  src="/assets/screenshots/01-console-home.webp"
+                  alt="GateDock Web Console home with the sidebar listing Admin pages and Docked Apps such as Network, IP Addresses, and Kubernetes Clusters"
+                  width="1600"
+                  height="1000"
+                  decoding="async"
+                />
+              </div>
+              <figcaption class="gallery-caption-row">
+                <span class="gallery-caption" id="gallery-caption">
+                  The Web Console is the shared home for every Docked App.
+                </span>
+                <span class="gallery-meta">
+                  <button class="gallery-nav" type="button" id="gallery-prev" aria-label="Previous screenshot">‹</button>
+                  <span class="gallery-count" id="gallery-count">1 / 5</span>
+                  <button class="gallery-nav" type="button" id="gallery-next" aria-label="Next screenshot">›</button>
+                </span>
+              </figcaption>
+            </figure>
+
+            <div class="gallery-thumbs" role="tablist" aria-label="Choose a screenshot">
+              <button
+                class="gallery-thumb is-active"
+                type="button"
+                role="tab"
+                id="gallery-tab-1"
+                aria-controls="gallery-main"
+                aria-selected="true"
+                tabindex="0"
+              >
+                <img
+                  src="/assets/screenshots/01-console-home.webp"
+                  alt=""
+                  width="1600"
+                  height="1000"
+                  decoding="async"
+                />
+                <span>Web Console</span>
+              </button>
+              <button
+                class="gallery-thumb"
+                type="button"
+                role="tab"
+                id="gallery-tab-2"
+                aria-controls="gallery-main"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                <img
+                  src="/assets/screenshots/02-iam-admin.webp"
+                  alt=""
+                  width="1600"
+                  height="1000"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span>IAM Admin</span>
+              </button>
+              <button
+                class="gallery-thumb"
+                type="button"
+                role="tab"
+                id="gallery-tab-3"
+                aria-controls="gallery-main"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                <img
+                  src="/assets/screenshots/03-app-inventory.webp"
+                  alt=""
+                  width="1600"
+                  height="1000"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span>App Inventory</span>
+              </button>
+              <button
+                class="gallery-thumb"
+                type="button"
+                role="tab"
+                id="gallery-tab-4"
+                aria-controls="gallery-main"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                <img
+                  src="/assets/screenshots/04-audit-log.webp"
+                  alt=""
+                  width="1600"
+                  height="1000"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span>Audit Log</span>
+              </button>
+              <button
+                class="gallery-thumb"
+                type="button"
+                role="tab"
+                id="gallery-tab-5"
+                aria-controls="gallery-main"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                <img
+                  src="/assets/screenshots/05-ip-addresses.webp"
+                  alt=""
+                  width="1600"
+                  height="1000"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span>Docked App</span>
+              </button>
+            </div>
+            <p class="visually-hidden" id="gallery-live" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
       <section id="why" class="section why">
         <div class="container">
           <div class="section-heading why-heading">
@@ -1998,6 +2147,7 @@
         }
       })();
     </script>
+    <script src="/gallery.js"></script>
     <script src="/quickstart.js"></script>
   </body>
 </html>

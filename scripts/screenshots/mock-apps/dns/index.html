@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DNS</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <main class="page">
+      <div class="top">
+        <div>
+          <h1>DNS</h1>
+          <p class="lede">Authoritative zones for example.com and examplecorp.com.</p>
+        </div>
+        <div class="actions">
+          <button type="button">Import zone</button>
+          <button type="button" class="btn-primary">Add record</button>
+        </div>
+      </div>
+      <section class="stats">
+        <div class="stat"><div class="label">Zones</div><div class="value">3</div></div>
+        <div class="stat"><div class="label">Records</div><div class="value">146</div></div>
+        <div class="stat"><div class="label">Queries / min</div><div class="value">2,410</div></div>
+        <div class="stat"><div class="label">DNSSEC</div><div class="value">on</div></div>
+      </section>
+      <section class="card">
+        <h2>examplecorp.com</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Type</th>
+              <th>Value</th>
+              <th>TTL</th>
+              <th>State</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">console.examplecorp.com</td>
+              <td>A</td>
+              <td class="mono">192.0.2.10</td>
+              <td>300</td>
+              <td><span class="pill ok">published</span></td>
+            </tr>
+            <tr>
+              <td class="mono">vpn.examplecorp.com</td>
+              <td>A</td>
+              <td class="mono">198.51.100.12</td>
+              <td>300</td>
+              <td><span class="pill ok">published</span></td>
+            </tr>
+            <tr>
+              <td class="mono">sip.examplecorp.com</td>
+              <td>A</td>
+              <td class="mono">203.0.113.8</td>
+              <td>60</td>
+              <td><span class="pill ok">published</span></td>
+            </tr>
+            <tr>
+              <td class="mono">www.example.com</td>
+              <td>CNAME</td>
+              <td class="mono">edge.examplecorp.com</td>
+              <td>300</td>
+              <td><span class="pill ok">published</span></td>
+            </tr>
+            <tr>
+              <td class="mono">_sip._udp.examplecorp.com</td>
+              <td>SRV</td>
+              <td class="mono">10 5 5060 sip.examplecorp.com</td>
+              <td>300</td>
+              <td><span class="pill warn">pending</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </body>
+</html>

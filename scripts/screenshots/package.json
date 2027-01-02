@@ -1,0 +1,12 @@
+{
+  "name": "gatedock-org-screenshots",
+  "private": true,
+  "type": "module",
+  "description": "Capture homepage product screenshots from a seeded GateDock instance.",
+  "scripts": {
+    "capture": "node capture.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.49.1"
+  }
+}

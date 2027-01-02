@@ -11,9 +11,11 @@ This repository is intentionally **zero-build**: plain HTML, CSS, and brand asse
 | `index.html` | Site content |
 | `styles.css` | Layout and brand palette |
 | `quickstart.js` | Quick Start carousel |
+| `gallery.js` | Homepage product screenshot gallery |
 | `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Root favicons |
 | `brand/` | Official GateDock brand pack |
 | `assets/hero/` | Hero loop (WebM/MP4), poster stills, and OG image |
+| `assets/screenshots/` | Optimized WebP product screenshots for the homepage gallery |
 | `demo/calc/` | Vendored [calc-static](https://github.com/gatedock/example-docked-apps) release, served at `/demo/calc/` |
 | `demo/bridge-game/` | Committed Bridge Game static build, served at `/demo/bridge-game/` |
 | `demo-src/bridge-game/` | Bridge Game React + Vite source; not published |
@@ -21,6 +23,7 @@ This repository is intentionally **zero-build**: plain HTML, CSS, and brand asse
 | `_redirects` | Sends `/demo/bridge-game/play/` to `/demo/bridge-game/play` so relative assets stay at the app root |
 | `scripts/update-calc.sh` | Refresh `demo/calc/` from a calc-static GitHub release tag |
 | `scripts/build-bridge-game.sh` | Build `demo-src/bridge-game/` into `demo/bridge-game/` |
+| `scripts/screenshots/` | Seed a demo GateDock instance and recapture the homepage screenshots |
 
 ### Brand assets (`brand/`)
 

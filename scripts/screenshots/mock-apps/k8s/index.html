@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kubernetes Clusters</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <main class="page">
+      <div class="top">
+        <div>
+          <h1>Kubernetes Clusters</h1>
+          <p class="lede">Managed clusters for examplecorp.com workloads.</p>
+        </div>
+        <div class="actions">
+          <button type="button">Download kubeconfig</button>
+          <button type="button" class="btn-primary">Create cluster</button>
+        </div>
+      </div>
+      <section class="stats">
+        <div class="stat"><div class="label">Clusters</div><div class="value">3</div></div>
+        <div class="stat"><div class="label">Nodes</div><div class="value">28</div></div>
+        <div class="stat"><div class="label">Pods</div><div class="value">412</div></div>
+        <div class="stat"><div class="label">Control plane</div><div class="value">healthy</div></div>
+      </section>
+      <div class="toolbar">
+        <div class="search">Search clusters or node pools</div>
+        <button type="button">Region: all</button>
+      </div>
+      <section class="card">
+        <h2>Clusters</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Cluster</th>
+              <th>Region</th>
+              <th>Version</th>
+              <th>Nodes</th>
+              <th>CPU</th>
+              <th>State</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>prod-east</td>
+              <td>east.examplecorp.com</td>
+              <td class="mono">1.31.4</td>
+              <td>12 / 12 ready</td>
+              <td>
+                <div class="usage">
+                  <div class="bar"><span style="width: 64%"></span></div>
+                  64%
+                </div>
+              </td>
+              <td><span class="pill ok">running</span></td>
+            </tr>
+            <tr>
+              <td>prod-west</td>
+              <td>west.examplecorp.com</td>
+              <td class="mono">1.31.4</td>
+              <td>10 / 10 ready</td>
+              <td>
+                <div class="usage">
+                  <div class="bar warn"><span style="width: 81%"></span></div>
+                  81%
+                </div>
+              </td>
+              <td><span class="pill ok">running</span></td>
+            </tr>
+            <tr>
+              <td>staging</td>
+              <td>hq.examplecorp.com</td>
+              <td class="mono">1.32.0</td>
+              <td>6 / 6 ready</td>
+              <td>
+                <div class="usage">
+                  <div class="bar"><span style="width: 33%"></span></div>
+                  33%
+                </div>
+              </td>
+              <td><span class="pill info">upgrading</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </body>
+</html>

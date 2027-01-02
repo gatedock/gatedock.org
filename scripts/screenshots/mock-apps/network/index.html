@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Network</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <main class="page">
+      <div class="top">
+        <div>
+          <h1>Network</h1>
+          <p class="lede">Sites, VLANs, and overlay segments for examplecorp.com.</p>
+        </div>
+        <div class="actions">
+          <button type="button">Export</button>
+          <button type="button" class="btn-primary">Add VLAN</button>
+        </div>
+      </div>
+      <section class="stats">
+        <div class="stat"><div class="label">Sites</div><div class="value">3</div></div>
+        <div class="stat"><div class="label">VLANs</div><div class="value">18</div></div>
+        <div class="stat"><div class="label">VXLAN segments</div><div class="value">6</div></div>
+        <div class="stat"><div class="label">BGP sessions</div><div class="value">12 up</div></div>
+      </section>
+      <section class="card">
+        <h2>VLANs</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>VLAN</th>
+              <th>Name</th>
+              <th>Site</th>
+              <th>Subnet</th>
+              <th>Gateway</th>
+              <th>State</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">10</td>
+              <td>HQ users</td>
+              <td>hq.examplecorp.com</td>
+              <td class="mono">10.20.0.0/22</td>
+              <td class="mono">10.20.0.1</td>
+              <td><span class="pill ok">active</span></td>
+            </tr>
+            <tr>
+              <td class="mono">20</td>
+              <td>HQ servers</td>
+              <td>hq.examplecorp.com</td>
+              <td class="mono">10.20.16.0/22</td>
+              <td class="mono">10.20.16.1</td>
+              <td><span class="pill ok">active</span></td>
+            </tr>
+            <tr>
+              <td class="mono">30</td>
+              <td>East office</td>
+              <td>east.examplecorp.com</td>
+              <td class="mono">10.30.0.0/23</td>
+              <td class="mono">10.30.0.1</td>
+              <td><span class="pill ok">active</span></td>
+            </tr>
+            <tr>
+              <td class="mono">40</td>
+              <td>West lab</td>
+              <td>west.examplecorp.com</td>
+              <td class="mono">10.40.8.0/24</td>
+              <td class="mono">10.40.8.1</td>
+              <td><span class="pill warn">maintenance</span></td>
+            </tr>
+            <tr>
+              <td class="mono">100</td>
+              <td>Guest Wi-Fi</td>
+              <td>hq.examplecorp.com</td>
+              <td class="mono">10.20.100.0/24</td>
+              <td class="mono">10.20.100.1</td>
+              <td><span class="pill ok">active</span></td>
+            </tr>
+            <tr>
+              <td class="mono">200</td>
+              <td>Voice</td>
+              <td>hq.examplecorp.com</td>
+              <td class="mono">10.20.200.0/24</td>
+              <td class="mono">10.20.200.1</td>
+              <td><span class="pill ok">active</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </body>
+</html>
