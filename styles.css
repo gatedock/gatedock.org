@@ -1992,6 +1992,7 @@ body.nav-open {
 .qs-slide p,
 .qs-code,
 .qs-callout,
+.qs-bonus,
 .qs-actions {
   position: relative;
   z-index: 1;
@@ -2117,6 +2118,31 @@ body.nav-open {
 .qs-done {
   font-size: 1.15rem;
   font-weight: 700;
+}
+
+.qs-bonus {
+  margin: 0 0 1rem;
+  padding: 0.85rem 0.9rem 0.2rem;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.qs-bonus h4 {
+  margin: 0 0 0.45rem;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #e0f2fe;
+}
+
+.qs-bonus p {
+  margin-bottom: 0.7rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.qs-bonus .qs-code {
+  margin-bottom: 0.7rem;
 }
 
 .qs-more {
@@ -2428,6 +2454,10 @@ body.nav-open {
   .qs-slide {
     min-height: 26rem;
     padding: 1.35rem 1.1rem 1.4rem;
+  }
+
+  .qs-bonus {
+    padding: 0.75rem 0.75rem 0.15rem;
   }
 
   .qs-controls {
