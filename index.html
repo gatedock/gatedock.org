@@ -244,11 +244,11 @@
                   </p>
                   <h3 id="qs-title-1" tabindex="-1">Start GateDock</h3>
                   <div class="qs-code" tabindex="0" aria-label="GateDock docker command">
-                    <code>docker run --rm -p 8080:8080 -e GATEDOCK_DEV=true -v gatedock-data:/data ghcr.io/gatedock/gatedock:edge</code>
+                    <code>docker run --rm --pull always -p 8080:8080 -e GATEDOCK_DEV=true -v gatedock-data:/data ghcr.io/gatedock/gatedock:edge</code>
                     <button
                       class="qs-copy"
                       type="button"
-                      data-copy="docker run --rm -p 8080:8080 -e GATEDOCK_DEV=true -v gatedock-data:/data ghcr.io/gatedock/gatedock:edge"
+                      data-copy="docker run --rm --pull always -p 8080:8080 -e GATEDOCK_DEV=true -v gatedock-data:/data ghcr.io/gatedock/gatedock:edge"
                       data-copy-label="Copy docker command"
                       aria-label="Copy docker command"
                     >
