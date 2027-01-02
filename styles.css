@@ -1943,58 +1943,19 @@ body.nav-open {
 .qs-slide-4 { background: var(--sky-700); }
 .qs-slide-5 { background: var(--slate-900); }
 
-.qs-shapes,
+.qs-art,
 .qs-slide-path {
   position: absolute;
   pointer-events: none;
 }
 
-.qs-shapes { inset: 0; }
-
-.qs-shape { position: absolute; opacity: 0.14; }
-
-.qs-circle {
-  border-radius: 999px;
-  background: var(--white);
+.qs-art {
+  right: 0.7rem;
+  bottom: 2.1rem;
+  width: min(46%, 320px);
+  height: auto;
+  opacity: 0.9;
 }
-
-.qs-circle-lg { width: 220px; height: 220px; right: -60px; top: -70px; }
-.qs-circle-md { width: 140px; height: 140px; left: -40px; bottom: -30px; }
-.qs-circle-sm { width: 84px; height: 84px; left: 18%; bottom: 12%; }
-
-.qs-triangle {
-  width: 0;
-  height: 0;
-  border-left: 70px solid transparent;
-  border-right: 70px solid transparent;
-  border-bottom: 120px solid var(--white);
-  right: 8%;
-  bottom: 8%;
-  opacity: 0.1;
-}
-
-.qs-triangle-flip {
-  transform: rotate(180deg);
-  left: 6%;
-  right: auto;
-  top: 12%;
-  bottom: auto;
-}
-
-.qs-stripe {
-  width: 180%;
-  height: 28px;
-  left: -20%;
-  top: 42%;
-  background: repeating-linear-gradient(
-    -18deg,
-    rgba(255, 255, 255, 0.18) 0 14px,
-    transparent 14px 28px
-  );
-  opacity: 0.35;
-}
-
-.qs-stripe-alt { top: 68%; }
 
 .qs-slide-path {
   left: 0;
@@ -2018,7 +1979,7 @@ body.nav-open {
 .qs-slide p,
 .qs-code,
 .qs-callout,
-.qs-links {
+.qs-actions {
   position: relative;
   z-index: 1;
 }
@@ -2130,7 +2091,7 @@ body.nav-open {
 .qs-callout {
   padding: 0.75rem 0.85rem;
   border-radius: 10px;
-  background: rgba(15, 23, 42, 0.28);
+  background: rgba(15, 23, 42, 0.42);
 }
 
 .qs-callout { border-left: 4px solid #7dd3fc; }
@@ -2140,9 +2101,42 @@ body.nav-open {
   font-weight: 700;
 }
 
-.qs-links {
+.qs-more {
+  margin-bottom: 0.7rem;
+}
+
+.qs-actions {
   display: flex;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.qs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.55rem 1.05rem;
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--slate-950);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.qs-slide a.qs-btn {
+  color: var(--slate-950);
+  text-decoration: none;
+}
+
+.qs-slide a.qs-btn:hover {
+  background: #e0f2fe;
+  color: var(--slate-950);
+}
+
+.qs-btn:focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: 2px;
 }
 
 .qs-controls {
@@ -2205,6 +2199,13 @@ body.nav-open {
   .qs-slide {
     min-height: 26rem;
     padding: 1.35rem 1.1rem 1.4rem;
+  }
+
+  .qs-art {
+    right: 0.15rem;
+    bottom: 2.3rem;
+    width: min(58%, 210px);
+    opacity: 0.72;
   }
 
   .qs-controls {
