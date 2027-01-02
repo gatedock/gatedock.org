@@ -1,0 +1,131 @@
+(function () {
+  var stage = document.getElementById("gallery-stage");
+  if (!stage) return;
+
+  var main = document.getElementById("gallery-main");
+  var caption = document.getElementById("gallery-caption");
+  var live = document.getElementById("gallery-live");
+  var thumbs = Array.prototype.slice.call(stage.querySelectorAll(".gallery-thumb"));
+  if (!main || !caption || thumbs.length === 0) return;
+
+  var slides = [
+    {
+      src: "/assets/screenshots/01-console-home.webp",
+      alt: "GateDock Web Console home with the sidebar listing Admin pages, the Calculator, and the Sandbox Request Inspector",
+      caption: "The Web Console is the shared home for every Docked App.",
+    },
+    {
+      src: "/assets/screenshots/02-iam-admin.webp",
+      alt: "IAM Admin Manage Grants dialog for the Finance Analyst role, listing calculator, API, and accounting permission paths",
+      caption: "IAM Admin assigns roles and path grants to users and groups.",
+    },
+    {
+      src: "/assets/screenshots/03-app-inventory.webp",
+      alt: "App Inventory list of healthy Docked Apps with the Add Docked App dialog open",
+      caption: "App Inventory docks a new app from its URL and metadata.",
+    },
+    {
+      src: "/assets/screenshots/04-audit-log.webp",
+      alt: "Audit Log Viewer showing recent requests from several users, including a denied 403",
+      caption: "The Audit Log Viewer records allows and denies in one place.",
+    },
+    {
+      src: "/assets/screenshots/05-calculator.webp",
+      alt: "The hosted calculator mounted inside the GateDock Web Console",
+      caption: "A mounted Docked App runs inside the Web Console after SSO.",
+    },
+  ];
+
+  var index = 0;
+  var timer = 0;
+  var paused = false;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var intervalMs = 6500;
+
+  function announce() {
+    if (!live) return;
+    live.textContent = slides[index].caption;
+  }
+
+  function setIndex(next, focusThumb) {
+    index = (next + slides.length) % slides.length;
+    var slide = slides[index];
+    main.src = slide.src;
+    main.alt = slide.alt;
+    caption.textContent = slide.caption;
+    thumbs.forEach(function (thumb, i) {
+      var active = i === index;
+      thumb.classList.toggle("is-active", active);
+      thumb.setAttribute("aria-selected", active ? "true" : "false");
+      thumb.tabIndex = active ? 0 : -1;
+    });
+    announce();
+    if (focusThumb) thumbs[index].focus();
+  }
+
+  function stop() {
+    if (timer) {
+      window.clearInterval(timer);
+      timer = 0;
+    }
+  }
+
+  function start() {
+    stop();
+    if (reduce.matches || paused) return;
+    timer = window.setInterval(function () {
+      setIndex(index + 1, false);
+    }, intervalMs);
+  }
+
+  thumbs.forEach(function (thumb, i) {
+    thumb.addEventListener("click", function () {
+      setIndex(i, false);
+      start();
+    });
+  });
+
+  stage.addEventListener("keydown", function (event) {
+    var current = thumbs.indexOf(document.activeElement);
+    if (current < 0) return;
+    var next = current;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+      next = (current + 1) % thumbs.length;
+    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+      next = (current - 1 + thumbs.length) % thumbs.length;
+    } else if (event.key === "Home") {
+      next = 0;
+    } else if (event.key === "End") {
+      next = thumbs.length - 1;
+    } else {
+      return;
+    }
+    event.preventDefault();
+    setIndex(next, true);
+    start();
+  });
+
+  function pause() {
+    paused = true;
+    stop();
+  }
+
+  function resume() {
+    paused = false;
+    start();
+  }
+
+  stage.addEventListener("mouseenter", pause);
+  stage.addEventListener("mouseleave", resume);
+  stage.addEventListener("focusin", pause);
+  stage.addEventListener("focusout", function (event) {
+    if (!stage.contains(event.relatedTarget)) resume();
+  });
+
+  if (reduce.addEventListener) {
+    reduce.addEventListener("change", start);
+  }
+
+  setIndex(0, false);
+  start();
+})();

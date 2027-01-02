@@ -1,0 +1,11 @@
+node_modules/
+scripts/screenshots/node_modules/
+scripts/screenshots/.cache/
+*.png
+!brand/*.png
+!apple-touch-icon.png
+!favicon-32.png
+!assets/**/*.png
+.DS_Store
+.env
+.env.*
