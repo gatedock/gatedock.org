@@ -11,12 +11,17 @@
       <div class="top">
         <div>
           <h1>IP Addresses</h1>
-          <p class="lede">Prefix inventory with live allocation. Documentation ranges only.</p>
+          <p class="lede">Prefix inventory for examplecorp.com. Documentation ranges only.</p>
         </div>
         <div class="actions">
-          <button type="button">Filter</button>
+          <button type="button">Export CSV</button>
           <button type="button" class="btn-primary">Allocate IP</button>
         </div>
+      </div>
+      <div class="toolbar">
+        <div class="search">Search prefixes, hosts, or owners</div>
+        <button type="button">Site: all</button>
+        <button type="button">State: all</button>
       </div>
       <section class="stats">
         <div class="stat"><div class="label">Prefixes</div><div class="value">5</div></div>
@@ -31,8 +36,8 @@
             <thead>
               <tr>
                 <th>Prefix</th>
+                <th>VLAN</th>
                 <th>Role</th>
-                <th>Site</th>
                 <th>Usage</th>
                 <th>State</th>
               </tr>
@@ -40,60 +45,60 @@
             <tbody>
               <tr>
                 <td class="mono">10.20.0.0/22</td>
+                <td class="mono">10</td>
                 <td>HQ users</td>
-                <td>hq</td>
                 <td>
                   <div class="usage">
                     <div class="bar"><span style="width: 78%"></span></div>
-                    78%
+                    798 / 1022
                   </div>
                 </td>
                 <td><span class="pill ok">active</span></td>
               </tr>
               <tr>
                 <td class="mono">10.20.16.0/22</td>
+                <td class="mono">20</td>
                 <td>HQ servers</td>
-                <td>hq</td>
                 <td>
                   <div class="usage">
                     <div class="bar warn"><span style="width: 91%"></span></div>
-                    91%
+                    930 / 1022
                   </div>
                 </td>
                 <td><span class="pill warn">tight</span></td>
               </tr>
               <tr>
                 <td class="mono">192.0.2.0/24</td>
+                <td class="mono">edge</td>
                 <td>Public edge</td>
-                <td>hq</td>
                 <td>
                   <div class="usage">
                     <div class="bar"><span style="width: 42%"></span></div>
-                    42%
+                    106 / 254
                   </div>
                 </td>
                 <td><span class="pill ok">active</span></td>
               </tr>
               <tr>
                 <td class="mono">198.51.100.0/24</td>
+                <td class="mono">east</td>
                 <td>East transit</td>
-                <td>east</td>
                 <td>
                   <div class="usage">
                     <div class="bar"><span style="width: 27%"></span></div>
-                    27%
+                    68 / 254
                   </div>
                 </td>
                 <td><span class="pill ok">active</span></td>
               </tr>
               <tr>
                 <td class="mono">203.0.113.0/24</td>
+                <td class="mono">west</td>
                 <td>West transit</td>
-                <td>west</td>
                 <td>
                   <div class="usage">
                     <div class="bar bad"><span style="width: 96%"></span></div>
-                    96%
+                    244 / 254
                   </div>
                 </td>
                 <td><span class="pill bad">exhausted</span></td>
@@ -102,7 +107,17 @@
           </table>
         </section>
         <section class="card">
-          <h2>Recent allocations</h2>
+          <h2>Allocations today</h2>
+          <div class="chart" aria-hidden="true">
+            <span style="height: 28%"></span>
+            <span style="height: 42%"></span>
+            <span style="height: 36%"></span>
+            <span style="height: 58%"></span>
+            <span style="height: 51%"></span>
+            <span style="height: 74%"></span>
+            <span style="height: 63%"></span>
+            <span style="height: 88%"></span>
+          </div>
           <table>
             <thead>
               <tr>
@@ -111,11 +126,12 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td class="mono">10.20.16.44</td><td>k8s-prod-east</td></tr>
+              <tr><td class="mono">10.20.16.44</td><td>k8s-prod-east-07</td></tr>
               <tr><td class="mono">10.20.1.18</td><td>alice.laptop</td></tr>
               <tr><td class="mono">192.0.2.40</td><td>edge-https</td></tr>
               <tr><td class="mono">198.51.100.12</td><td>vpn.examplecorp.com</td></tr>
               <tr><td class="mono">10.20.200.21</td><td>sip-hq-01</td></tr>
+              <tr><td class="mono">10.20.16.51</td><td>dns-auth-02</td></tr>
             </tbody>
           </table>
           <p class="note"><strong>Next free:</strong> <span class="mono">10.20.1.19</span> in HQ users.</p>

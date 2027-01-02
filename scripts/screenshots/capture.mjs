@@ -381,10 +381,20 @@ async function capture() {
   for (let i = 0; i < 24; i += 1) {
     if (await page.getByText("deny", { exact: true }).count()) break;
     await grid.evaluate((el) => {
-      el.scrollTop += 280;
+      el.scrollTop += 220;
     });
     await page.waitForTimeout(150);
   }
+  await grid.evaluate((el) => {
+    const deny = Array.from(el.querySelectorAll("td, span")).find(
+      (node) => (node.textContent || "").trim() === "deny",
+    );
+    if (!deny) return;
+    const row = deny.closest("tr") || deny;
+    const wrapBox = el.getBoundingClientRect();
+    const rowBox = row.getBoundingClientRect();
+    el.scrollTop += rowBox.bottom - wrapBox.bottom + 18;
+  });
   await page.waitForTimeout(300);
   shots.push(["04-audit-log", path.join(tmp, "04-audit-log.png")]);
   await page.screenshot({ path: shots.at(-1)[1] });
@@ -407,6 +417,15 @@ async function capture() {
 
   await page.goto(`${BASE}/apps/inventory/`, { waitUntil: "domcontentloaded" });
   await page.waitForTimeout(1200);
+  await page.locator("th").first().click({ button: "right" });
+  await page.getByRole("menuitem", { name: "Columns", exact: true }).click();
+  for (const column of ["UI Mode", "Provides", "Requires", "Dependents", "Core"]) {
+    const hide = page.getByRole("button", { name: `Hide column ${column}` });
+    if (await hide.count()) await hide.click();
+  }
+  await page.keyboard.press("Escape");
+  await page.getByRole("heading", { name: "Docked Apps" }).click();
+  await page.waitForTimeout(400);
   shots.push(["03-app-inventory", path.join(tmp, "03-app-inventory.png")]);
   await page.screenshot({ path: shots.at(-1)[1] });
 

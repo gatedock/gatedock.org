@@ -194,8 +194,8 @@
             <p class="section-kicker">The product</p>
             <h2 id="gallery-heading">See GateDock in use</h2>
             <p>
-              One Web Console for people, with IAM, App Inventory, and a central
-              audit log behind the same Gateway.
+              One Web Console for the IT estate: networking, clusters, voice,
+              IAM, and a central audit log behind the same Gateway.
             </p>
           </div>
 
@@ -211,7 +211,7 @@
                 <span class="gallery-dot"></span>
                 <span class="gallery-dot"></span>
                 <span class="gallery-dot"></span>
-                <span class="gallery-url">console.examplecorp.com</span>
+                <span class="gallery-url" id="gallery-url">console.examplecorp.com</span>
               </div>
               <div class="gallery-viewport">
                 <img
@@ -224,8 +224,15 @@
                   decoding="async"
                 />
               </div>
-              <figcaption class="gallery-caption" id="gallery-caption">
-                The Web Console is the shared home for every Docked App.
+              <figcaption class="gallery-caption-row">
+                <span class="gallery-caption" id="gallery-caption">
+                  The Web Console is the shared home for every Docked App.
+                </span>
+                <span class="gallery-meta">
+                  <button class="gallery-nav" type="button" id="gallery-prev" aria-label="Previous screenshot">‹</button>
+                  <span class="gallery-count" id="gallery-count">1 / 5</span>
+                  <button class="gallery-nav" type="button" id="gallery-next" aria-label="Next screenshot">›</button>
+                </span>
               </figcaption>
             </figure>
 

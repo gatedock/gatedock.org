@@ -4,6 +4,10 @@
 
   var main = document.getElementById("gallery-main");
   var caption = document.getElementById("gallery-caption");
+  var urlBar = document.getElementById("gallery-url");
+  var count = document.getElementById("gallery-count");
+  var prev = document.getElementById("gallery-prev");
+  var next = document.getElementById("gallery-next");
   var live = document.getElementById("gallery-live");
   var thumbs = Array.prototype.slice.call(stage.querySelectorAll(".gallery-thumb"));
   if (!main || !caption || thumbs.length === 0) return;
@@ -11,26 +15,31 @@
   var slides = [
     {
       src: "/assets/screenshots/01-console-home.webp",
+      url: "console.examplecorp.com",
       alt: "GateDock Web Console home with the sidebar listing Admin pages and IT Docked Apps such as Network, IP Addresses, and Kubernetes Clusters",
       caption: "The Web Console is the shared home for every Docked App.",
     },
     {
       src: "/assets/screenshots/02-iam-admin.webp",
+      url: "console.examplecorp.com/apps/iam/",
       alt: "IAM Admin Manage Grants dialog for the Network Operator role, listing networking Docked App permission paths",
       caption: "IAM Admin assigns roles and path grants to users and groups.",
     },
     {
       src: "/assets/screenshots/03-app-inventory.webp",
+      url: "console.examplecorp.com/apps/inventory/",
       alt: "App Inventory listing healthy Docked Apps including the calculator and IT tools",
       caption: "App Inventory docks each app from its URL and metadata.",
     },
     {
       src: "/assets/screenshots/04-audit-log.webp",
+      url: "console.examplecorp.com/apps/audit/",
       alt: "Audit Log Viewer showing recent requests from several users, including a denied 403",
       caption: "The Audit Log Viewer records allows and denies in one place.",
     },
     {
       src: "/assets/screenshots/05-ip-addresses.webp",
+      url: "console.examplecorp.com/apps/ipam/",
       alt: "The IP Addresses Docked App open inside the GateDock Web Console, showing prefix usage bars",
       caption: "A Docked App such as IP Addresses runs inside the Web Console after SSO.",
     },
@@ -53,6 +62,8 @@
     main.src = slide.src;
     main.alt = slide.alt;
     caption.textContent = slide.caption;
+    if (urlBar) urlBar.textContent = slide.url;
+    if (count) count.textContent = index + 1 + " / " + slides.length;
     thumbs.forEach(function (thumb, i) {
       var active = i === index;
       thumb.classList.toggle("is-active", active);
@@ -113,6 +124,19 @@
   function resume() {
     paused = false;
     start();
+  }
+
+  if (prev) {
+    prev.addEventListener("click", function () {
+      setIndex(index - 1, false);
+      start();
+    });
+  }
+  if (next) {
+    next.addEventListener("click", function () {
+      setIndex(index + 1, false);
+      start();
+    });
   }
 
   stage.addEventListener("mouseenter", pause);
